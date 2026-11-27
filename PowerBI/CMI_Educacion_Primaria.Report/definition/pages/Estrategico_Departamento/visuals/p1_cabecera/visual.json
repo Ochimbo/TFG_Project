@@ -21,9 +21,9 @@
                   {
                     "value": "Cuadro de Mando Integral - Educación primaria de Cataluña",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
+                      "fontFamily": "Arial",
                       "fontSize": "16pt",
-                      "color": "#252423",
+                      "color": "#FFFFFF",
                       "fontWeight": "bold"
                     }
                   }
@@ -34,9 +34,9 @@
                   {
                     "value": "Visión estratégica (Departamento de Educación): resultados de la convocatoria seleccionada y evolución",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
+                      "fontFamily": "Arial",
                       "fontSize": "10pt",
-                      "color": "#605E5C"
+                      "color": "#FFFFFF"
                     }
                   }
                 ]
@@ -67,6 +67,37 @@
               "expr": {
                 "Literal": {
                   "Value": "'Cuadro de Mando Integral - Educación primaria de Cataluña. Visión estratégica (Departamento de Educación): resultados de la convocatoria seleccionada y evolución'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#BF0000'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

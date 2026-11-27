@@ -21,9 +21,9 @@
                   {
                     "value": "Visión táctica - Inspección educativa",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
+                      "fontFamily": "Arial",
                       "fontSize": "16pt",
-                      "color": "#252423",
+                      "color": "#FFFFFF",
                       "fontWeight": "bold"
                     }
                   }
@@ -34,9 +34,9 @@
                   {
                     "value": "Comparación territorial y equidad. Puntuaciones no equiparadas entre convocatorias; 2020 sin prueba (COVID-19) y 2021 se compara con 2019",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
+                      "fontFamily": "Arial",
                       "fontSize": "10pt",
-                      "color": "#605E5C"
+                      "color": "#FFFFFF"
                     }
                   }
                 ]
@@ -67,6 +67,37 @@
               "expr": {
                 "Literal": {
                   "Value": "'Visión táctica - Inspección educativa. Comparación territorial y equidad. Puntuaciones no equiparadas entre convocatorias; 2020 sin prueba (COVID-19) y 2021 se compara con 2019'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#BF0000'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

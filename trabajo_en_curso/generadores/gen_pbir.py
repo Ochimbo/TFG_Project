@@ -11,6 +11,15 @@ from pathlib import Path
 TRABAJO = Path(__file__).resolve().parents[1]
 REPORT = TRABAJO.parent / "PowerBI/CMI_Educacion_Primaria.Report"
 THEME_SRC = TRABAJO / "referencias_pbir/ejemplos/pbipdemo/r01/StaticResources/SharedResources/BaseThemes/CY24SU10.json"
+# Tema propio (RNF05): colores de la web del Departament d'Educació (rojo #BF0000, texto #333333, gris #666666,
+# bordes #DDDDDD, fondo #F5F5F5) y, en los gráficos, una paleta apta para daltonismo con contraste de 3:1 o más.
+CUSTOM_THEME_SRC = TRABAJO / "generadores/tema_educacio.json"
+CUSTOM_THEME = "CMI_Educacio_Generalitat.json"
+VERSION_IMPORT = {"visual": "1.8.95", "report": "2.0.95", "page": "1.3.95"}
+ROJO = "#BF0000"
+TEXTO = "#333333"
+TEXTO_SECUNDARIO = "#666666"
+FUENTE = "Arial"
 REFS_OUT = TRABAJO / "generadores/pbir_referencias.json"
 
 BASE = "https://developer.microsoft.com/json-schemas/fabric/item/report"
@@ -142,31 +151,35 @@ def card(name, pos, measure, title, subtitle=None, alt=None):
     return visual(name, pos, vis)
 
 
-def textbox(name, pos, paragraphs, alt):
+def textbox(name, pos, paragraphs, alt, fondo=None):
+    vco = {
+        "title": [{"properties": {"show": lit("false")}}],
+        "general": [{"properties": {"altText": lit(txt(alt))}}],
+    }
+    if fondo:
+        vco["background"] = [{"properties": {"show": lit("true"), "color": color(fondo), "transparency": lit("0D")}}]
     vis = {
         "visualType": "textbox",
         "objects": {"general": [{"properties": {"paragraphs": paragraphs}}]},
-        "visualContainerObjects": {
-            "title": [{"properties": {"show": lit("false")}}],
-            "general": [{"properties": {"altText": lit(txt(alt))}}],
-        },
+        "visualContainerObjects": vco,
         "drillFilterOtherVisuals": True,
     }
     return visual(name, pos, vis)
 
 
-def run(text, size, bold=False, colour="#252423"):
-    style = {"fontFamily": "Segoe UI", "fontSize": f"{size}pt", "color": colour}
+def run(text, size, bold=False, colour=TEXTO):
+    style = {"fontFamily": FUENTE, "fontSize": f"{size}pt", "color": colour}
     if bold:
         style["fontWeight"] = "bold"
     return {"value": text, "textStyle": style}
 
 
-def header(name, pos, title, subtitle):
+def header(name, pos, title, subtitle, size=16):
+    """Cabecera de cada panel: franja roja del Departament d'Educació con el texto en blanco (contraste 6,5:1)."""
     return textbox(name, pos, [
-        {"textRuns": [run(title, 16, bold=True)]},
-        {"textRuns": [run(subtitle, 10, colour="#605E5C")]},
-    ], alt=f"{title}. {subtitle}")
+        {"textRuns": [run(title, size, bold=True, colour="#FFFFFF")]},
+        {"textRuns": [run(subtitle, max(size - 6, 9), colour="#FFFFFF")]},
+    ], alt=f"{title}. {subtitle}", fondo=ROJO)
 
 
 def line_chart(name, pos, category, ys, title, series=None, subtitle=None, alt=None):
@@ -327,8 +340,8 @@ def page1():
         "drillFilterOtherVisuals": True,
     }))
     v.append(textbox("p1_aviso", L.pos(16, 658, 1248, 50), [
-        {"textRuns": [run("Aviso: ", 10, bold=True, colour="#A4262C"), run(AVISO, 10, bold=True)]},
-        {"textRuns": [run(AVISO_NIVELES, 9, colour="#605E5C")]},
+        {"textRuns": [run("Aviso: ", 10, bold=True, colour=ROJO), run(AVISO, 10, bold=True)]},
+        {"textRuns": [run(AVISO_NIVELES, 9, colour=TEXTO_SECUNDARIO)]},
     ], alt=AVISO))
     inter = [("p1_seg_anio", "p1_linea_k01_materia")]
     return pid, page(pid, "Estratégico - Departamento", v, inter), v
@@ -395,7 +408,8 @@ def page3():
     v = []
     v.append(header("p3_cabecera", L.pos(16, 8, 1248, 40),
                     "Visión operativa - Dirección de centro",
-                    "Seleccione el contexto del centro (área, titularidad, hábitat) para compararlo con Cataluña. " + AVISO))
+                    "Seleccione el contexto del centro (área, titularidad, hábitat) para compararlo con Cataluña. " + AVISO,
+                    size=13))
     w = 243.2
     xs = [16 + i * (w + 8) for i in range(5)]
     v.append(slicer("p3_seg_area", L.pos(round(xs[0], 1), 52, w, 60), f_area(), "Área territorial", "AreaTerritorial"))
@@ -484,16 +498,22 @@ def main():
     write(d / "version.json", {"$schema": SCH_VERSION, "version": "2.0.0"})
     write(d / "report.json", {
         "$schema": SCH_REPORT,
-        "themeCollection": {"baseTheme": {
-            "name": "CY24SU10",
-            "reportVersionAtImport": {"visual": "1.8.95", "report": "2.0.95", "page": "1.3.95"},
-            "type": "SharedResources",
-        }},
-        "resourcePackages": [{
-            "name": "SharedResources",
-            "type": "SharedResources",
-            "items": [{"name": "CY24SU10", "path": "BaseThemes/CY24SU10.json", "type": "BaseTheme"}],
-        }],
+        "themeCollection": {
+            "baseTheme": {"name": "CY24SU10", "reportVersionAtImport": VERSION_IMPORT, "type": "SharedResources"},
+            "customTheme": {"name": CUSTOM_THEME, "reportVersionAtImport": VERSION_IMPORT, "type": "RegisteredResources"},
+        },
+        "resourcePackages": [
+            {
+                "name": "SharedResources",
+                "type": "SharedResources",
+                "items": [{"name": "CY24SU10", "path": "BaseThemes/CY24SU10.json", "type": "BaseTheme"}],
+            },
+            {
+                "name": "RegisteredResources",
+                "type": "RegisteredResources",
+                "items": [{"name": CUSTOM_THEME, "path": CUSTOM_THEME, "type": "CustomTheme"}],
+            },
+        ],
         "settings": {
             "useStylableVisualContainerHeader": True,
             "exportDataMode": "AllowSummarized",
@@ -506,6 +526,9 @@ def main():
     theme_dst = REPORT / "StaticResources/SharedResources/BaseThemes/CY24SU10.json"
     theme_dst.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(THEME_SRC, theme_dst)
+    custom_dst = REPORT / "StaticResources/RegisteredResources" / CUSTOM_THEME
+    custom_dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(CUSTOM_THEME_SRC, custom_dst)
     order = []
     for builder in (page1, page2, page3):
         pid, pg, visuals = builder()

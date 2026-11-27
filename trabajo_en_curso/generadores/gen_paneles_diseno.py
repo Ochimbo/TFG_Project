@@ -26,7 +26,7 @@ TINTA = (40, 40, 40)
 GRIS = (110, 110, 110)
 CABECERA = (232, 232, 232)
 FONDO_VISUAL = (248, 248, 248)
-AVISO = (164, 38, 44)  # color del «Aviso:» del informe (#A4262C)
+AVISO = (191, 0, 0)  # color del «Aviso:» del informe (#BF0000, rojo del Departament d'Educació)
 
 TIPOS = {
     "card": "Tarjeta",

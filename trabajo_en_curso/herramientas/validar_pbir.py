@@ -163,8 +163,10 @@ def validar_estructura(report, inf):
         if not (defn / req).exists():
             inf.error(f"[estructura] falta definition/{req}")
     rep = cargar(defn / "report.json")
-    base = rep.get("themeCollection", {}).get("baseTheme")
-    if base:
+    temas = rep.get("themeCollection", {})
+    for base in (temas.get("baseTheme"), temas.get("customTheme")):
+        if not base:
+            continue
         tipo = base.get("type")
         paquetes = {p["name"]: p for p in rep.get("resourcePackages", [])}
         pk = paquetes.get(tipo)

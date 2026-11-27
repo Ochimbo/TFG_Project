@@ -1,0 +1,108 @@
+{
+  "name": "CMI Educació Generalitat",
+  "dataColors": [
+    "#332288",
+    "#1B9E77",
+    "#E66101",
+    "#000000",
+    "#7570B3",
+    "#A0522D",
+    "#01665E",
+    "#CC79A7"
+  ],
+  "foreground": "#333333",
+  "foregroundNeutralSecondary": "#666666",
+  "foregroundNeutralTertiary": "#999999",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F5F5F5",
+  "backgroundNeutral": "#DDDDDD",
+  "secondaryBackground": "#F5F5F5",
+  "tableAccent": "#BF0000",
+  "accent": "#BF0000",
+  "hyperlink": "#BF0000",
+  "visitedHyperlink": "#8A0000",
+  "good": "#1B9E77",
+  "neutral": "#666666",
+  "bad": "#E66101",
+  "maximum": "#332288",
+  "center": "#F5F5F5",
+  "minimum": "#E66101",
+  "textClasses": {
+    "callout": {"fontFace": "Arial", "fontSize": 22, "color": "#333333"},
+    "title": {"fontFace": "Arial", "fontSize": 11, "color": "#333333"},
+    "header": {"fontFace": "Arial", "fontSize": 12, "color": "#333333"},
+    "label": {"fontFace": "Arial", "fontSize": 9, "color": "#333333"}
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{"show": true, "color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
+        "border": [{"show": true, "color": {"solid": {"color": "#DDDDDD"}}, "radius": 4}],
+        "dropShadow": [{"show": false}],
+        "title": [{"show": true, "fontColor": {"solid": {"color": "#333333"}}, "fontFamily": "Arial", "fontSize": 11, "bold": true}],
+        "subTitle": [{"fontColor": {"solid": {"color": "#666666"}}, "fontFamily": "Arial", "fontSize": 9}]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{"color": {"solid": {"color": "#F5F5F5"}}, "transparency": 0}],
+        "outspace": [{"color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}]
+      }
+    },
+    "textbox": {
+      "*": {
+        "background": [{"show": false}],
+        "border": [{"show": false}]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [{"color": {"solid": {"color": "#333333"}}, "fontFamily": "Arial"}],
+        "categoryLabels": [{"color": {"solid": {"color": "#666666"}}, "fontFamily": "Arial"}]
+      }
+    },
+    "lineChart": {
+      "*": {
+        "lineStyles": [{"strokeWidth": 3, "showMarker": true, "markerSize": 5}],
+        "categoryAxis": [{"labelColor": {"solid": {"color": "#333333"}}, "fontFamily": "Arial"}],
+        "valueAxis": [{"labelColor": {"solid": {"color": "#333333"}}, "fontFamily": "Arial", "gridlineColor": {"solid": {"color": "#DDDDDD"}}}],
+        "legend": [{"labelColor": {"solid": {"color": "#333333"}}, "fontFamily": "Arial"}]
+      }
+    },
+    "clusteredBarChart": {
+      "*": {
+        "categoryAxis": [{"labelColor": {"solid": {"color": "#333333"}}, "fontFamily": "Arial"}],
+        "valueAxis": [{"labelColor": {"solid": {"color": "#333333"}}, "fontFamily": "Arial", "gridlineColor": {"solid": {"color": "#DDDDDD"}}}],
+        "labels": [{"color": {"solid": {"color": "#333333"}}, "fontFamily": "Arial"}],
+        "legend": [{"labelColor": {"solid": {"color": "#333333"}}, "fontFamily": "Arial"}]
+      }
+    },
+    "hundredPercentStackedBarChart": {
+      "*": {
+        "categoryAxis": [{"labelColor": {"solid": {"color": "#333333"}}, "fontFamily": "Arial"}],
+        "valueAxis": [{"labelColor": {"solid": {"color": "#333333"}}, "fontFamily": "Arial", "gridlineColor": {"solid": {"color": "#DDDDDD"}}}],
+        "legend": [{"labelColor": {"solid": {"color": "#333333"}}, "fontFamily": "Arial"}]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [{"fontColor": {"solid": {"color": "#333333"}}, "backColor": {"solid": {"color": "#F5F5F5"}}, "fontFamily": "Arial", "bold": true}],
+        "values": [{"fontColorPrimary": {"solid": {"color": "#333333"}}, "backColorPrimary": {"solid": {"color": "#FFFFFF"}}, "fontColorSecondary": {"solid": {"color": "#333333"}}, "backColorSecondary": {"solid": {"color": "#F5F5F5"}}, "fontFamily": "Arial"}],
+        "grid": [{"gridHorizontal": true, "gridHorizontalColor": {"solid": {"color": "#DDDDDD"}}, "outlineColor": {"solid": {"color": "#BF0000"}}}]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "columnHeaders": [{"fontColor": {"solid": {"color": "#333333"}}, "backColor": {"solid": {"color": "#F5F5F5"}}, "fontFamily": "Arial", "bold": true}],
+        "rowHeaders": [{"fontColor": {"solid": {"color": "#333333"}}, "fontFamily": "Arial"}],
+        "values": [{"fontColorPrimary": {"solid": {"color": "#333333"}}, "backColorPrimary": {"solid": {"color": "#FFFFFF"}}, "fontColorSecondary": {"solid": {"color": "#333333"}}, "backColorSecondary": {"solid": {"color": "#F5F5F5"}}, "fontFamily": "Arial"}],
+        "grid": [{"gridHorizontal": true, "gridHorizontalColor": {"solid": {"color": "#DDDDDD"}}, "outlineColor": {"solid": {"color": "#BF0000"}}}]
+      }
+    },
+    "slicer": {
+      "*": {
+        "items": [{"fontColor": {"solid": {"color": "#333333"}}, "fontFamily": "Arial"}]
+      }
+    }
+  }
+}
