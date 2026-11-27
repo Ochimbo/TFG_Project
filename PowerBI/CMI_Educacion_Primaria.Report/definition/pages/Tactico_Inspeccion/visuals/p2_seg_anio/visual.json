@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p2_seg_anio",
   "position": {
-    "x": 504,
+    "x": 640,
     "y": 8,
     "z": 2000,
-    "height": 60,
-    "width": 184,
+    "height": 64,
+    "width": 150,
     "tabOrder": 2000
   },
   "visual": {

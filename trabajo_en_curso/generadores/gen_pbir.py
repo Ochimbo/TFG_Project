@@ -351,14 +351,14 @@ def page2():
     L = Layout()
     pid = "Tactico_Inspeccion"
     v = []
-    v.append(header("p2_cabecera", L.pos(16, 8, 480, 60),
+    v.append(header("p2_cabecera", L.pos(16, 8, 616, 64),
                     "Visión táctica - Inspección educativa",
-                    "Comparación territorial y equidad. " + AVISO))
-    v.append(slicer_anio("p2_seg_anio", L.pos(504, 8, 184, 60)))
-    v.append(slicer("p2_seg_materia", L.pos(696, 8, 184, 60), f_materia(), ETQ_COMPETENCIA, "Materia"))
-    v.append(slicer("p2_seg_area", L.pos(888, 8, 184, 60), f_area(), "Área territorial", "AreaTerritorial"))
+                    "Comparación territorial y equidad. " + AVISO, size=13))
+    v.append(slicer_anio("p2_seg_anio", L.pos(640, 8, 150, 64)))
+    v.append(slicer("p2_seg_materia", L.pos(798, 8, 150, 64), f_materia(), ETQ_COMPETENCIA, "Materia"))
+    v.append(slicer("p2_seg_area", L.pos(956, 8, 150, 64), f_area(), "Área territorial", "AreaTerritorial"))
     # Filtro de género (RF06, CU05; D-15). K04 lo sustituye por diseño; afecta al resto de visuales del panel.
-    v.append(slicer("p2_seg_genero", L.pos(1080, 8, 184, 60), col("DimPerfilAlumno", "Genero"), "Género", "Genero"))
+    v.append(slicer("p2_seg_genero", L.pos(1114, 8, 150, 64), col("DimPerfilAlumno", "Genero"), "Género", "Genero"))
     cards = [
         ("p2_tarjeta_k04", "K04 Brecha de género (Niños - Niñas)", "Brecha de género: niños - niñas (K04)", "Puntos de diferencia"),
         ("p2_tarjeta_k05", "K05 Brecha pública - privada", "Brecha pública - privada (K05)", "Puntos de diferencia"),
@@ -367,7 +367,7 @@ def page2():
         ("p2_tarjeta_estado_k01", "Estado K01", "Estado de K01 (área frente a Cataluña)", "Umbral: ±1 punto"),
         ("p2_tarjeta_estado_k03", "Estado K03", "Estado de K03 (área frente a Cataluña)", "Umbral: ±2 puntos porcentuales"),
     ]
-    fila_tarjetas(L, v, cards, 76, 100)
+    fila_tarjetas(L, v, cards, 80, 100)
     v.append(bar_chart("p2_barras_k07_area", L.pos(16, 188, 410, 520),
                        (f_area(), "Área territorial"),
                        ("K07 Desviación respecto a Cataluña", "Desviación respecto a Cataluña (K07)"),
@@ -406,17 +406,17 @@ def page3():
     L = Layout()
     pid = "Operativo_Direccion_Centro"
     v = []
-    v.append(header("p3_cabecera", L.pos(16, 8, 1248, 40),
+    v.append(header("p3_cabecera", L.pos(16, 8, 1248, 50),
                     "Visión operativa - Dirección de centro",
                     "Seleccione el contexto del centro (área, titularidad, hábitat) para compararlo con Cataluña. " + AVISO,
                     size=13))
     w = 243.2
     xs = [16 + i * (w + 8) for i in range(5)]
-    v.append(slicer("p3_seg_area", L.pos(round(xs[0], 1), 52, w, 60), f_area(), "Área territorial", "AreaTerritorial"))
-    v.append(slicer("p3_seg_naturaleza", L.pos(round(xs[1], 1), 52, w, 60), col("DimContextoCentro", "Naturaleza"), ETQ_TITULARIDAD, "Naturaleza"))
-    v.append(slicer("p3_seg_habitat", L.pos(round(xs[2], 1), 52, w, 60), col("DimContextoCentro", "Habitat"), "Hábitat", "Habitat"))
-    v.append(slicer_anio("p3_seg_anio", L.pos(round(xs[3], 1), 52, w, 60)))
-    v.append(slicer("p3_seg_materia", L.pos(round(xs[4], 1), 52, w, 60), f_materia(), ETQ_COMPETENCIA, "Materia"))
+    v.append(slicer("p3_seg_area", L.pos(round(xs[0], 1), 64, w, 56), f_area(), "Área territorial", "AreaTerritorial"))
+    v.append(slicer("p3_seg_naturaleza", L.pos(round(xs[1], 1), 64, w, 56), col("DimContextoCentro", "Naturaleza"), ETQ_TITULARIDAD, "Naturaleza"))
+    v.append(slicer("p3_seg_habitat", L.pos(round(xs[2], 1), 64, w, 56), col("DimContextoCentro", "Habitat"), "Hábitat", "Habitat"))
+    v.append(slicer_anio("p3_seg_anio", L.pos(round(xs[3], 1), 64, w, 56)))
+    v.append(slicer("p3_seg_materia", L.pos(round(xs[4], 1), 64, w, 56), f_materia(), ETQ_COMPETENCIA, "Materia"))
     cards = [
         ("p3_tarjeta_k01", "K01 Puntuación media competencia", "Puntuación media del contexto (K01)", "Competencias globales"),
         ("p3_tarjeta_k07", "K07 Desviación respecto a Cataluña", "Desviación respecto a Cataluña (K07)", "Puntos de diferencia"),
@@ -424,7 +424,7 @@ def page3():
         ("p3_tarjeta_estado_k01", "Estado K01", "Estado de K01 (contexto frente a Cataluña)", "Umbral: ±1 punto; sin contexto, variación interanual (±0,5)"),
         ("p3_tarjeta_estado_k03", "Estado K03", "Estado de K03 (contexto frente a Cataluña)", "Umbral: ±2 puntos porcentuales"),
     ]
-    fila_tarjetas(L, v, cards, 120, 96)
+    fila_tarjetas(L, v, cards, 126, 94)
     v.append(bar_chart("p3_barras_k02_subcomp", L.pos(16, 228, 410, 480),
                        (col("DimCompetencia", "Subcompetencia"), "Subcompetencia"),
                        ("K02 Puntuación media subcompetencia", "Puntuación media (K02)"),

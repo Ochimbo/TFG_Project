@@ -5,8 +5,8 @@
     "x": 16,
     "y": 8,
     "z": 1000,
-    "height": 60,
-    "width": 480,
+    "height": 64,
+    "width": 616,
     "tabOrder": 1000
   },
   "visual": {
@@ -22,7 +22,7 @@
                     "value": "Visión táctica - Inspección educativa",
                     "textStyle": {
                       "fontFamily": "Arial",
-                      "fontSize": "16pt",
+                      "fontSize": "13pt",
                       "color": "#FFFFFF",
                       "fontWeight": "bold"
                     }
@@ -35,7 +35,7 @@
                     "value": "Comparación territorial y equidad. Puntuaciones no equiparadas entre convocatorias; 2020 sin prueba (COVID-19) y 2021 se compara con 2019",
                     "textStyle": {
                       "fontFamily": "Arial",
-                      "fontSize": "10pt",
+                      "fontSize": "9pt",
                       "color": "#FFFFFF"
                     }
                   }
