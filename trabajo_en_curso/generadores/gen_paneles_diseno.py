@@ -102,14 +102,22 @@ def escribir(d, x, y, ancho, texto, tam, peso="Regular", color=TINTA, interlinea
 
 def cuadro_texto(d, v, x, y, w, h):
     """Cuadro de texto (cabecera o aviso): se reproducen sus párrafos con el peso y el color del informe.
-    El texto que no cabe en la altura del cuadro se corta con «…», como hace el informe."""
+    El texto que no cabe en la altura del cuadro se corta con «…», como hace el informe. Si el cuadro tiene
+    color de fondo (la franja roja de las cabeceras), se dibuja y el texto va en blanco."""
+    fondo = None
+    for o in v["visual"].get("visualContainerObjects", {}).get("background", []):
+        valor = o.get("properties", {}).get("color", {}).get("solid", {}).get("color", {})
+        fondo = valor.get("expr", {}).get("Literal", {}).get("Value", "").strip("'") or None
+    if fondo:
+        d.rectangle(r(x, y, x + w, y + h), fill=fondo)
     yy = y + 4
     for par in v["visual"].get("objects", {}).get("general", [{}])[0].get("properties", {}).get("paragraphs", []):
         runs = par.get("textRuns", [])
         primero = runs[0] if runs else {}
         estilo = primero.get("textStyle", {})
         tam_pt = float(estilo.get("fontSize", "10pt").rstrip("pt"))
-        tam = 26 if tam_pt >= 14 else 17
+        # Las cabeceras con fondo siguen el tamaño real en puntos, para ver si el texto cabe en su altura
+        tam = round(tam_pt * 1.4) if fondo else (26 if tam_pt >= 14 else 17)
         caben = int((y + h - yy) // (tam * 1.25))
         if caben < 1:
             break
@@ -121,7 +129,9 @@ def cuadro_texto(d, v, x, y, w, h):
         else:
             texto = "".join(t["value"] for t in runs)
             peso = "Bold" if estilo.get("fontWeight") == "bold" else "Regular"
-            yy = escribir(d, x + 4, yy, w - 8, texto, tam, peso, TINTA if peso == "Bold" else GRIS, max_lineas=caben)
+            tinta = "white" if fondo else (TINTA if peso == "Bold" else GRIS)
+            yy = escribir(d, x + 4 + (6 if fondo else 0), yy, w - 8 - (6 if fondo else 0), texto, tam, peso, tinta,
+                          max_lineas=caben)
         yy += 2
 
 
