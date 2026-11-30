@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p2_seg_anio",
   "position": {
-    "x": 640,
-    "y": 8,
-    "z": 2000,
-    "height": 64,
-    "width": 150,
-    "tabOrder": 2000
+    "x": 16,
+    "y": 76,
+    "z": 4000,
+    "height": 58,
+    "width": 231.5,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "slicer",

@@ -405,7 +405,7 @@ def construir_dimensiones(con: duckdb.DuckDBPyConnection) -> None:
         "SELECT DISTINCT Anio FROM stg_evaluaciones ORDER BY 1").fetchall()]
     ultimo = max(anios_datos)
     indice = {a: i for i, a in enumerate(anios_datos, start=1)}   # 1..N solo con datos
-    filas = [(a, a, f"{a - 1}-{a}", a in indice, "Con prueba" if a in indice else "Sin prueba",
+    filas = [(a, a, f"{a - 1}-{a}", a in indice, "Solo años con prueba (sin 2020)" if a in indice else "Año sin prueba (2020)",
               indice.get(a), a == ultimo,
               NOTAS_CONVOCATORIA.get(a, "")) for a in range(2009, ultimo + 1)]
     _crear_tabla(con, "DimAnio", filas, pa.schema([

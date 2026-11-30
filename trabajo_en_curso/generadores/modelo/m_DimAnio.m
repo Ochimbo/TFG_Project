@@ -22,7 +22,7 @@ let
                     anio,
                     Text.From(anio - 1) & "-" & Text.From(anio),
                     TieneDatos,
-                    if TieneDatos then "Con prueba" else "Sin prueba",
+                    if TieneDatos then "Solo años con prueba (sin 2020)" else "Año sin prueba (2020)",
                     if TieneDatos then Posicion + 1 else null,
                     anio = UltimoAnio,
                     Record.FieldOrDefault(Notas, Text.From(anio), "")

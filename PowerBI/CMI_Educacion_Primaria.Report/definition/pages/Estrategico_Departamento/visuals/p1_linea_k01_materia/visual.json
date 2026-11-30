@@ -3,11 +3,11 @@
   "name": "p1_linea_k01_materia",
   "position": {
     "x": 16,
-    "y": 250,
-    "z": 12000,
-    "height": 400,
-    "width": 724,
-    "tabOrder": 12000
+    "y": 384,
+    "z": 16000,
+    "height": 324,
+    "width": 1248,
+    "tabOrder": 16000
   },
   "visual": {
     "visualType": "lineChart",
@@ -101,6 +101,26 @@
                   "Value": "'Categorical'"
                 }
               }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -119,6 +139,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

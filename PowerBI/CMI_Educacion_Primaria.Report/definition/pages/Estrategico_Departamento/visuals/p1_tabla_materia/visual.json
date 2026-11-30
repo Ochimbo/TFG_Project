@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p1_tabla_materia",
   "position": {
-    "x": 748,
-    "y": 188,
-    "z": 13000,
-    "height": 462,
-    "width": 516,
-    "tabOrder": 13000
+    "x": 166,
+    "y": 230,
+    "z": 15000,
+    "height": 142,
+    "width": 1094,
+    "tabOrder": 15000
   },
   "visual": {
     "visualType": "tableEx",
@@ -42,8 +42,8 @@
                 }
               },
               "queryRef": "_Medidas.K01 Puntuación media competencia",
-              "nativeQueryRef": "K01 Puntuación media",
-              "displayName": "K01 Puntuación media"
+              "nativeQueryRef": "Media (K01)",
+              "displayName": "Media (K01)"
             },
             {
               "field": {
@@ -57,8 +57,8 @@
                 }
               },
               "queryRef": "_Medidas.K10 Variación interanual",
-              "nativeQueryRef": "K10 Variación interanual",
-              "displayName": "K10 Variación interanual"
+              "nativeQueryRef": "Variación (K10)",
+              "displayName": "Variación (K10)"
             },
             {
               "field": {
@@ -72,8 +72,8 @@
                 }
               },
               "queryRef": "_Medidas.Estado K10",
-              "nativeQueryRef": "Estado K10",
-              "displayName": "Estado K10"
+              "nativeQueryRef": "Estado",
+              "displayName": "Estado"
             },
             {
               "field": {
@@ -87,8 +87,8 @@
                 }
               },
               "queryRef": "_Medidas.K11 Tendencia 5 convocatorias",
-              "nativeQueryRef": "K11 Tendencia (5 conv.)",
-              "displayName": "K11 Tendencia (5 conv.)"
+              "nativeQueryRef": "Tendencia (K11)",
+              "displayName": "Tendencia (K11)"
             },
             {
               "field": {
@@ -102,8 +102,8 @@
                 }
               },
               "queryRef": "_Medidas.K03 % alumnado nivel bajo",
-              "nativeQueryRef": "K03 % nivel bajo",
-              "displayName": "K03 % nivel bajo"
+              "nativeQueryRef": "Nivel bajo (K03)",
+              "displayName": "Nivel bajo (K03)"
             }
           ]
         }
@@ -133,34 +133,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Resumen por competencia'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Convocatoria seleccionada'"
+                  "Value": "false"
                 }
               }
             }
@@ -179,8 +152,148 @@
             }
           }
         }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "230D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DimCompetencia.Materia"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "168D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.K01 Puntuación media competencia"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "168D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.K10 Variación interanual"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "168D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Estado K10"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "168D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.K11 Tendencia 5 convocatorias"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "168D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.K03 % alumnado nivel bajo"
+          }
+        }
+      ]
+    }
   }
 }

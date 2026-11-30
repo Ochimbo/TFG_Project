@@ -87,7 +87,7 @@ La actualización ejecuta la consulta compartida `stg_Evaluaciones` (grupo *Stag
 |---|---|
 | Dimensiones | `DimAnio`, `DimContextoCentro`, `DimPerfilAlumno`, `DimCompetencia`, `DimNivelLogro`, `DimCalidadDato` |
 | Hechos | `FactEvaluacion`, `FactPuntuacion` |
-| Medidas | `_Medidas` (20 medidas DAX) |
+| Medidas | `_Medidas` (35 medidas DAX) |
 
 ### 3.2. Lista de comprobación tras la primera actualización
 
@@ -280,10 +280,10 @@ Validan los artefactos de Power BI sin necesidad de Power BI Desktop (se usaron 
 
 | Herramienta | Qué comprueba | Requisitos y uso |
 |---|---|---|
-| `tmdlcheck` | Deserializa la carpeta `definition` con la librería oficial de Microsoft (TOM), lista el modelo y ejecuta `Model.Validate()`. No valida la semántica DAX. Estado actual (12/11/2026): 20 medidas, 0 errores. | SDK de .NET 8 (en Windows se puede instalar en una carpeta temporal con `dotnet-install.ps1 -Channel 8.0 -InstallDir <carpeta>`). Copiar `trabajo_en_curso/herramientas/tmdlcheck` fuera del repositorio, `dotnet build -c Release -o out` y después `DOTNET_ROOT=<carpeta> out/tmdlcheck <ruta>/PowerBI/CMI_Educacion_Primaria.SemanticModel/definition`. |
+| `tmdlcheck` | Deserializa la carpeta `definition` con la librería oficial de Microsoft (TOM), lista el modelo y ejecuta `Model.Validate()`. No valida la semántica DAX. Estado actual (30/11/2026): 35 medidas, 0 errores. | SDK de .NET 8 (en Windows se puede instalar en una carpeta temporal con `dotnet-install.ps1 -Channel 8.0 -InstallDir <carpeta>`). Copiar `trabajo_en_curso/herramientas/tmdlcheck` fuera del repositorio, `dotnet build -c Release -o out` y después `DOTNET_ROOT=<carpeta> out/tmdlcheck <ruta>/PowerBI/CMI_Educacion_Primaria.SemanticModel/definition`. |
 | `tmdldump` | Volcado de una tabla y reserialización del modelo (prueba de ida y vuelta). | .NET 8, igual que la anterior. |
 | `mparser` + `validar_m.py` | Extrae todos los bloques M del TMDL (parámetros, `stg_Evaluaciones` y particiones) y los analiza con el parser oficial `@microsoft/powerquery-parser`. Solo detecta errores de sintaxis. Estado actual: 11/11 correctos. | Node.js. `cd trabajo_en_curso/herramientas/mparser && npm ci`; después `python trabajo_en_curso/herramientas/validar_m.py`. |
-| `validar_pbir.py` | Valida los JSON del informe contra los esquemas oficiales, la estructura de carpetas, las posiciones de los visuales, las referencias a columnas y medidas del modelo y las proyecciones de cada visual. Estado actual (12/11/2026): 49 ficheros, 41 visuales, 27 campos referenciados, 0 errores y 0 avisos. | Python con `jsonschema` y un clon disperso de `github.com/microsoft/json-schemas` (ver más abajo). `PBIR_SCHEMAS=~/json-schemas/fabric python trabajo_en_curso/herramientas/validar_pbir.py` o con `--schemas`. |
+| `validar_pbir.py` | Valida los JSON del informe contra los esquemas oficiales, la estructura de carpetas, las posiciones de los visuales, las referencias a columnas y medidas del modelo y las proyecciones de cada visual. Estado actual (30/11/2026): 59 ficheros, 51 visuales, 36 campos referenciados, 0 errores y 0 avisos. | Python con `jsonschema` y un clon disperso de `github.com/microsoft/json-schemas` (ver más abajo). `PBIR_SCHEMAS=~/json-schemas/fabric python trabajo_en_curso/herramientas/validar_pbir.py` o con `--schemas`. |
 | `verificar_claves.py` | Reconstruye las dimensiones estáticas a partir del M y las compara con los parquet de la réplica; enumera todas las combinaciones posibles de claves de staging y comprueba que no hay huérfanas. Estado actual: 0 fallos. | Requiere haber ejecutado antes `validacion/etl_referencia.py` y el `npm ci` de `mparser`. `python trabajo_en_curso/herramientas/verificar_claves.py`. |
 
 Instalación de .NET 8 en una carpeta local y obtención de los esquemas:
@@ -306,8 +306,8 @@ Si no se indica `--schemas` ni `PBIR_SCHEMAS`, `validar_pbir.py` busca los esque
 | Orden | Generador | Qué produce | Comando |
 |---|---|---|---|
 | 1 | `trabajo_en_curso/generadores/modelo/gen_modelo.py` | El modelo TMDL (salvo `_Medidas.tmdl`): `database`, `model`, `relationships`, `expressions` (parámetro `RutaDatos` y `stg_Evaluaciones`) y las 8 tablas, con el M tomado de `generadores/modelo/m_*.m`. También el `.pbip` y el `.gitignore` de `PowerBI/`. | `python trabajo_en_curso/generadores/modelo/gen_modelo.py PowerBI` |
-| 2 | `trabajo_en_curso/generadores/gen_medidas.py` | `_Medidas.tmdl` con las 20 medidas, sus carpetas de visualización, formatos y descripciones. | `python trabajo_en_curso/generadores/gen_medidas.py PowerBI/CMI_Educacion_Primaria.SemanticModel/definition/tables/_Medidas.tmdl` |
-| 3 | `trabajo_en_curso/generadores/gen_pbir.py` | El informe PBIR completo (3 páginas, 41 visuales) y `pbir_referencias.json` (campos del modelo que usa el informe, para `validar_pbir.py`). **Borra y recrea** `definition/`, `definition.pbir` y `StaticResources/` de `CMI_Educacion_Primaria.Report`; conserva `.platform` y `.pbi/`. Copia el tema base desde `trabajo_en_curso/referencias_pbir/`. | `python trabajo_en_curso/generadores/gen_pbir.py` |
+| 2 | `trabajo_en_curso/generadores/gen_medidas.py` | `_Medidas.tmdl` con las 35 medidas, sus carpetas de visualización, formatos y descripciones. | `python trabajo_en_curso/generadores/gen_medidas.py PowerBI/CMI_Educacion_Primaria.SemanticModel/definition/tables/_Medidas.tmdl` |
+| 3 | `trabajo_en_curso/generadores/gen_pbir.py` | El informe PBIR completo (3 páginas, 51 visuales) y `pbir_referencias.json` (campos del modelo que usa el informe, para `validar_pbir.py`). **Borra y recrea** `definition/`, `definition.pbir` y `StaticResources/` de `CMI_Educacion_Primaria.Report`; conserva `.platform` y `.pbi/`. Copia el tema base desde `trabajo_en_curso/referencias_pbir/`. | `python trabajo_en_curso/generadores/gen_pbir.py` |
 
 Los generadores respetan lo que Power BI Desktop añade al guardar el proyecto (decisión D-19): `gen_modelo.py` conserva `definition/cultures/` (y su `ref cultureInfo`), `.platform`, `.pbi/` y el valor actual de `RutaDatos`, y escribe `compatibilityLevel: 1606`, el nivel que fija Desktop.
 

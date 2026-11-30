@@ -3,11 +3,11 @@
   "name": "p1_tarjeta_k01",
   "position": {
     "x": 16,
-    "y": 76,
-    "z": 4000,
-    "height": 100,
+    "y": 142,
+    "z": 7000,
+    "height": 76,
     "width": 171.4,
-    "tabOrder": 4000
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "K01 Puntuación media competencia"
+                  "Property": "K01 Puntuación media competencia (tarjeta)"
                 }
               },
-              "queryRef": "_Medidas.K01 Puntuación media competencia",
-              "nativeQueryRef": "K01 Puntuación media competencia"
+              "queryRef": "_Medidas.K01 Puntuación media competencia (tarjeta)",
+              "nativeQueryRef": "K01 Puntuación media competencia (tarjeta)"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "18D"
                 }
               }
             },
@@ -82,7 +82,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Puntuación media (K01)'"
+                  "Value": "'Media (K01)'"
                 }
               }
             }
@@ -115,7 +115,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tarjeta: Puntuación media (K01)'"
+                  "Value": "'Tarjeta: puntuación media de las competencias globales (K01)'"
                 }
               }
             }

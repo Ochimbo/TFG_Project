@@ -93,6 +93,29 @@ table _Medidas
 		displayFolder: 1. Rendimiento académico
 		lineageTag: 9993eeb8-5b42-5423-b618-439d2333524c
 
+	/// Número de puntuaciones globales en el nivel de logro del contexto (DimNivelLogro en el eje o la leyenda), con las mismas exclusiones que K03: celdas censuradas (DimCalidadDato[Censurada]) y convocatorias con nivel no comparable (DimCalidadDato[NivelNoComparable]). BLANK si la competencia tiene menos de 30 puntuaciones globales en total, sumando todos los niveles (RF14). Es la base del gráfico de distribución por nivel: su tramo Bajo coincide con K03 por construcción. Niveles internos del TFG (cortes 55/70/85), no los niveles oficiales.
+	measure 'Puntuaciones por nivel de logro' =
+			VAR _total =
+			    CALCULATE (
+			        COUNTROWS ( FactPuntuacion ),
+			        KEEPFILTERS ( DimCompetencia[EsGlobal] = TRUE () ),
+			        KEEPFILTERS ( DimCalidadDato[Censurada] = FALSE () ),
+			        KEEPFILTERS ( DimCalidadDato[NivelNoComparable] = FALSE () ),
+			        REMOVEFILTERS ( DimNivelLogro )
+			    )
+			VAR _nivel =
+			    CALCULATE (
+			        COUNTROWS ( FactPuntuacion ),
+			        KEEPFILTERS ( DimCompetencia[EsGlobal] = TRUE () ),
+			        KEEPFILTERS ( DimCalidadDato[Censurada] = FALSE () ),
+			        KEEPFILTERS ( DimCalidadDato[NivelNoComparable] = FALSE () )
+			    )
+			RETURN
+			    IF ( _total >= 30, _nivel )
+		formatString: #,0
+		displayFolder: 1. Rendimiento académico
+		lineageTag: 58ea587f-4ba5-5009-8f0d-29ea7fd32148
+
 	/// K04. Diferencia de K01 entre niños y niñas (Niño - Niña). Sustituye cualquier filtro de género del contexto (DimPerfilAlumno[Genero] y su columna de orden GeneroCodigo). Positivo: los niños puntúan más. BLANK si alguno de los dos grupos no llega al mínimo de 30 puntuaciones globales.
 	measure 'K04 Brecha de género (Niños - Niñas)' =
 			VAR _ninos =
@@ -400,28 +423,140 @@ table _Medidas
 		displayFolder: 5. Estado de los KPIs
 		lineageTag: aa48fe15-95f5-5051-a862-3e6b6d073aa7
 
-	/// Número de puntuaciones globales en el nivel de logro del contexto (DimNivelLogro en el eje o la leyenda), con las mismas exclusiones que K03: celdas censuradas (DimCalidadDato[Censurada]) y convocatorias con nivel no comparable (DimCalidadDato[NivelNoComparable]). BLANK si la competencia tiene menos de 30 puntuaciones globales en total, sumando todos los niveles (RF14). Es la base del gráfico de distribución por nivel: su tramo Bajo coincide con K03 por construcción. Niveles internos del TFG (cortes 55/70/85), no los niveles oficiales.
-	measure 'Puntuaciones por nivel de logro' =
-			VAR _total =
-			    CALCULATE (
-			        COUNTROWS ( FactPuntuacion ),
-			        KEEPFILTERS ( DimCompetencia[EsGlobal] = TRUE () ),
-			        KEEPFILTERS ( DimCalidadDato[Censurada] = FALSE () ),
-			        KEEPFILTERS ( DimCalidadDato[NivelNoComparable] = FALSE () ),
-			        REMOVEFILTERS ( DimNivelLogro )
-			    )
-			VAR _nivel =
-			    CALCULATE (
-			        COUNTROWS ( FactPuntuacion ),
-			        KEEPFILTERS ( DimCompetencia[EsGlobal] = TRUE () ),
-			        KEEPFILTERS ( DimCalidadDato[Censurada] = FALSE () ),
-			        KEEPFILTERS ( DimCalidadDato[NivelNoComparable] = FALSE () )
-			    )
+	/// Texto de «Alumnos evaluados» para su tarjeta: el valor con su formato o un guion («—») cuando la medida está en blanco, para que la tarjeta no muestre «(En blanco)». Es texto; para cálculos usar la medida original.
+	measure 'Alumnos evaluados (tarjeta)' =
+			VAR _valor = [Alumnos evaluados]
 			RETURN
-			    IF ( _total >= 30, _nivel )
-		formatString: #,0
-		displayFolder: 1. Rendimiento académico
-		lineageTag: 58ea587f-4ba5-5009-8f0d-29ea7fd32148
+			    IF ( ISBLANK ( _valor ), "—", FORMAT ( _valor, "#,0" ) )
+		isHidden
+		displayFolder: 6. Tarjetas
+		lineageTag: 17a8fac3-4d4f-55ac-8d29-f02666902684
+
+	/// Texto de «Puntuación media Cataluña» para su tarjeta: el valor con su formato o un guion («—») cuando la medida está en blanco, para que la tarjeta no muestre «(En blanco)». Es texto; para cálculos usar la medida original.
+	measure 'Puntuación media Cataluña (tarjeta)' =
+			VAR _valor = [Puntuación media Cataluña]
+			RETURN
+			    IF ( ISBLANK ( _valor ), "—", FORMAT ( _valor, "0.0" ) )
+		isHidden
+		displayFolder: 6. Tarjetas
+		lineageTag: b6f71ebd-7f15-5df2-acd9-e91572303573
+
+	/// Texto de «K01 Puntuación media competencia» para su tarjeta: el valor con su formato o un guion («—») cuando la medida está en blanco, para que la tarjeta no muestre «(En blanco)». Es texto; para cálculos usar la medida original.
+	measure 'K01 Puntuación media competencia (tarjeta)' =
+			VAR _valor = [K01 Puntuación media competencia]
+			RETURN
+			    IF ( ISBLANK ( _valor ), "—", FORMAT ( _valor, "0.0" ) )
+		isHidden
+		displayFolder: 6. Tarjetas
+		lineageTag: 3f3126d1-181d-575e-95df-4fa689ef394d
+
+	/// Texto de «K03 % alumnado nivel bajo» para su tarjeta: el valor con su formato o un guion («—») cuando la medida está en blanco, para que la tarjeta no muestre «(En blanco)». Es texto; para cálculos usar la medida original.
+	measure 'K03 % alumnado nivel bajo (tarjeta)' =
+			VAR _valor = [K03 % alumnado nivel bajo]
+			RETURN
+			    IF ( ISBLANK ( _valor ), "—", FORMAT ( _valor, "0.0%" ) )
+		isHidden
+		displayFolder: 6. Tarjetas
+		lineageTag: 052c35e9-fe71-5060-895e-3bf8abc7d31c
+
+	/// Texto de «K04 Brecha de género (Niños - Niñas)» para su tarjeta: el valor con su formato o un guion («—») cuando la medida está en blanco, para que la tarjeta no muestre «(En blanco)». Es texto; para cálculos usar la medida original.
+	measure 'K04 Brecha de género (Niños - Niñas) (tarjeta)' =
+			VAR _valor = [K04 Brecha de género (Niños - Niñas)]
+			RETURN
+			    IF ( ISBLANK ( _valor ), "—", FORMAT ( _valor, "+0.0;-0.0;0.0" ) )
+		isHidden
+		displayFolder: 6. Tarjetas
+		lineageTag: 6fbdfef1-e803-5048-ad58-ab3e09cc3245
+
+	/// Texto de «K05 Brecha pública - privada» para su tarjeta: el valor con su formato o un guion («—») cuando la medida está en blanco, para que la tarjeta no muestre «(En blanco)». Es texto; para cálculos usar la medida original.
+	measure 'K05 Brecha pública - privada (tarjeta)' =
+			VAR _valor = [K05 Brecha pública - privada]
+			RETURN
+			    IF ( ISBLANK ( _valor ), "—", FORMAT ( _valor, "+0.0;-0.0;0.0" ) )
+		isHidden
+		displayFolder: 6. Tarjetas
+		lineageTag: e1b2eb80-dd2b-5fac-9db6-00945905d82b
+
+	/// Texto de «K06 Dispersión de resultados» para su tarjeta: el valor con su formato o un guion («—») cuando la medida está en blanco, para que la tarjeta no muestre «(En blanco)». Es texto; para cálculos usar la medida original.
+	measure 'K06 Dispersión de resultados (tarjeta)' =
+			VAR _valor = [K06 Dispersión de resultados]
+			RETURN
+			    IF ( ISBLANK ( _valor ), "—", FORMAT ( _valor, "0.0" ) )
+		isHidden
+		displayFolder: 6. Tarjetas
+		lineageTag: 6e76a449-47b4-5642-827b-577aec80de52
+
+	/// Texto de «K07 Desviación respecto a Cataluña» para su tarjeta: el valor con su formato o un guion («—») cuando la medida está en blanco, para que la tarjeta no muestre «(En blanco)». Es texto; para cálculos usar la medida original.
+	measure 'K07 Desviación respecto a Cataluña (tarjeta)' =
+			VAR _valor = [K07 Desviación respecto a Cataluña]
+			RETURN
+			    IF ( ISBLANK ( _valor ), "—", FORMAT ( _valor, "+0.0;-0.0;0.0" ) )
+		isHidden
+		displayFolder: 6. Tarjetas
+		lineageTag: f1923f79-4ebe-5c1a-b97b-025b0595fee8
+
+	/// Texto de «K08 Diferencia urbano - rural» para su tarjeta: el valor con su formato o un guion («—») cuando la medida está en blanco, para que la tarjeta no muestre «(En blanco)». Es texto; para cálculos usar la medida original.
+	measure 'K08 Diferencia urbano - rural (tarjeta)' =
+			VAR _valor = [K08 Diferencia urbano - rural]
+			RETURN
+			    IF ( ISBLANK ( _valor ), "—", FORMAT ( _valor, "+0.0;-0.0;0.0" ) )
+		isHidden
+		displayFolder: 6. Tarjetas
+		lineageTag: 82e6c25c-5a97-5227-8674-8612897ba5c8
+
+	/// Texto de «K09 Posición del área» para su tarjeta: el valor con su formato o un guion («—») cuando la medida está en blanco, para que la tarjeta no muestre «(En blanco)». Es texto; para cálculos usar la medida original.
+	measure 'K09 Posición del área (tarjeta)' =
+			VAR _valor = [K09 Posición del área]
+			RETURN
+			    IF ( ISBLANK ( _valor ), "—", FORMAT ( _valor, "0" ) )
+		isHidden
+		displayFolder: 6. Tarjetas
+		lineageTag: 62cf1f1d-5017-5059-89e3-acaf829691be
+
+	/// Texto de «K10 Variación interanual» para su tarjeta: el valor con su formato o un guion («—») cuando la medida está en blanco, para que la tarjeta no muestre «(En blanco)». Es texto; para cálculos usar la medida original.
+	measure 'K10 Variación interanual (tarjeta)' =
+			VAR _valor = [K10 Variación interanual]
+			RETURN
+			    IF ( ISBLANK ( _valor ), "—", FORMAT ( _valor, "+0.0;-0.0;0.0" ) )
+		isHidden
+		displayFolder: 6. Tarjetas
+		lineageTag: 4875ce0d-2b84-5e92-89a0-f34cb6f58327
+
+	/// Texto de «K12 % competencias que mejoran» para su tarjeta: el valor con su formato o un guion («—») cuando la medida está en blanco, para que la tarjeta no muestre «(En blanco)». Es texto; para cálculos usar la medida original.
+	measure 'K12 % competencias que mejoran (tarjeta)' =
+			VAR _valor = [K12 % competencias que mejoran]
+			RETURN
+			    IF ( ISBLANK ( _valor ), "—", FORMAT ( _valor, "0.0%" ) )
+		isHidden
+		displayFolder: 6. Tarjetas
+		lineageTag: d6b667ed-4bb8-5172-8413-0a740be3f985
+
+	/// Texto de «Estado K01» para su tarjeta: el valor con su formato o un guion («—») cuando la medida está en blanco, para que la tarjeta no muestre «(En blanco)». Es texto; para cálculos usar la medida original.
+	measure 'Estado K01 (tarjeta)' =
+			VAR _valor = [Estado K01]
+			RETURN
+			    IF ( ISBLANK ( _valor ), "—", FORMAT ( _valor, """▲ Favorable"";""▼ Desfavorable"";""● Neutro""" ) )
+		isHidden
+		displayFolder: 6. Tarjetas
+		lineageTag: 5e95929e-36f6-55b9-96a6-dfc27b0cd0bf
+
+	/// Texto de «Estado K03» para su tarjeta: el valor con su formato o un guion («—») cuando la medida está en blanco, para que la tarjeta no muestre «(En blanco)». Es texto; para cálculos usar la medida original.
+	measure 'Estado K03 (tarjeta)' =
+			VAR _valor = [Estado K03]
+			RETURN
+			    IF ( ISBLANK ( _valor ), "—", FORMAT ( _valor, """▲ Favorable"";""▼ Desfavorable"";""● Neutro""" ) )
+		isHidden
+		displayFolder: 6. Tarjetas
+		lineageTag: 3c12f6c6-e9fa-566a-bc5c-dc46eaf5ef47
+
+	/// Texto de «Estado K10» para su tarjeta: el valor con su formato o un guion («—») cuando la medida está en blanco, para que la tarjeta no muestre «(En blanco)». Es texto; para cálculos usar la medida original.
+	measure 'Estado K10 (tarjeta)' =
+			VAR _valor = [Estado K10]
+			RETURN
+			    IF ( ISBLANK ( _valor ), "—", FORMAT ( _valor, """▲ Favorable"";""▼ Desfavorable"";""● Neutro""" ) )
+		isHidden
+		displayFolder: 6. Tarjetas
+		lineageTag: 8923760e-6b33-5da5-945c-8259d06552fb
 
 	column Columna
 		dataType: string
@@ -437,4 +572,3 @@ table _Medidas
 				    Origen = #table(type table [Columna = text], {})
 				in
 				    Origen
-

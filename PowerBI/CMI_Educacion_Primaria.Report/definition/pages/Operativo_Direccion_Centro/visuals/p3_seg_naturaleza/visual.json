@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p3_seg_naturaleza",
   "position": {
-    "x": 267.2,
-    "y": 64,
-    "z": 3000,
-    "height": 56,
-    "width": 243.2,
-    "tabOrder": 3000
+    "x": 207.6,
+    "y": 76,
+    "z": 5000,
+    "height": 58,
+    "width": 183.6,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "slicer",

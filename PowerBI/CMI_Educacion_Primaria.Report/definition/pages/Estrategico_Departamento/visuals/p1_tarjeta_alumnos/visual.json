@@ -3,11 +3,11 @@
   "name": "p1_tarjeta_alumnos",
   "position": {
     "x": 1092.6,
-    "y": 76,
-    "z": 10000,
-    "height": 100,
+    "y": 142,
+    "z": 13000,
+    "height": 76,
     "width": 171.4,
-    "tabOrder": 10000
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Alumnos evaluados"
+                  "Property": "Alumnos evaluados (tarjeta)"
                 }
               },
-              "queryRef": "_Medidas.Alumnos evaluados",
-              "nativeQueryRef": "Alumnos evaluados"
+              "queryRef": "_Medidas.Alumnos evaluados (tarjeta)",
+              "nativeQueryRef": "Alumnos evaluados (tarjeta)"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "18D"
                 }
               }
             },
@@ -102,7 +102,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Registros de evaluación'"
+                  "Value": "'En la convocatoria'"
                 }
               }
             }
@@ -115,7 +115,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tarjeta: Alumnos evaluados'"
+                  "Value": "'Tarjeta: alumnos evaluados en la convocatoria'"
                 }
               }
             }

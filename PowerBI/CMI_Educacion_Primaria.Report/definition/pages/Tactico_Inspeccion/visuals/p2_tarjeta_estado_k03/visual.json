@@ -3,11 +3,11 @@
   "name": "p2_tarjeta_estado_k03",
   "position": {
     "x": 1062.7,
-    "y": 80,
-    "z": 11000,
-    "height": 100,
+    "y": 142,
+    "z": 14000,
+    "height": 76,
     "width": 201.3,
-    "tabOrder": 11000
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Estado K03"
+                  "Property": "Estado K03 (tarjeta)"
                 }
               },
-              "queryRef": "_Medidas.Estado K03",
-              "nativeQueryRef": "Estado K03"
+              "queryRef": "_Medidas.Estado K03 (tarjeta)",
+              "nativeQueryRef": "Estado K03 (tarjeta)"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "15D"
                 }
               }
             },
@@ -82,7 +82,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Estado de K03 (área frente a Cataluña)'"
+                  "Value": "'Estado de K03'"
                 }
               }
             }
@@ -102,7 +102,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Umbral: ±2 puntos porcentuales'"
+                  "Value": "'Área frente a Cataluña, ±2 p.p.'"
                 }
               }
             }
@@ -115,7 +115,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tarjeta: Estado de K03 (área frente a Cataluña)'"
+                  "Value": "'Tarjeta: estado de K03 del área frente a Cataluña, umbral de 2 puntos porcentuales'"
                 }
               }
             }

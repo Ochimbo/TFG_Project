@@ -3,11 +3,11 @@
   "name": "p3_tarjeta_estado_k01",
   "position": {
     "x": 769.6,
-    "y": 126,
-    "z": 10000,
-    "height": 94,
+    "y": 142,
+    "z": 13000,
+    "height": 76,
     "width": 243.2,
-    "tabOrder": 10000
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Estado K01"
+                  "Property": "Estado K01 (tarjeta)"
                 }
               },
-              "queryRef": "_Medidas.Estado K01",
-              "nativeQueryRef": "Estado K01"
+              "queryRef": "_Medidas.Estado K01 (tarjeta)",
+              "nativeQueryRef": "Estado K01 (tarjeta)"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "15D"
                 }
               }
             },
@@ -82,7 +82,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Estado de K01 (contexto frente a Cataluña)'"
+                  "Value": "'Estado de K01'"
                 }
               }
             }
@@ -102,7 +102,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Umbral: ±1 punto; sin contexto, variación interanual (±0,5)'"
+                  "Value": "'±1 frente a Cataluña (sin contexto: K10)'"
                 }
               }
             }
@@ -115,7 +115,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tarjeta: Estado de K01 (contexto frente a Cataluña)'"
+                  "Value": "'Tarjeta: estado de K01 del contexto frente a Cataluña, umbral de 1 punto; sin contexto, variación interanual'"
                 }
               }
             }

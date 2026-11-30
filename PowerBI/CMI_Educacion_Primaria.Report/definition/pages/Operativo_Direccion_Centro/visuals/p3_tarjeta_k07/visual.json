@@ -3,11 +3,11 @@
   "name": "p3_tarjeta_k07",
   "position": {
     "x": 267.2,
-    "y": 126,
-    "z": 8000,
-    "height": 94,
+    "y": 142,
+    "z": 11000,
+    "height": 76,
     "width": 243.2,
-    "tabOrder": 8000
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "K07 Desviación respecto a Cataluña"
+                  "Property": "K07 Desviación respecto a Cataluña (tarjeta)"
                 }
               },
-              "queryRef": "_Medidas.K07 Desviación respecto a Cataluña",
-              "nativeQueryRef": "K07 Desviación respecto a Cataluña"
+              "queryRef": "_Medidas.K07 Desviación respecto a Cataluña (tarjeta)",
+              "nativeQueryRef": "K07 Desviación respecto a Cataluña (tarjeta)"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "18D"
                 }
               }
             },
@@ -82,7 +82,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Desviación respecto a Cataluña (K07)'"
+                  "Value": "'Diferencia con Cataluña (K07)'"
                 }
               }
             }
@@ -102,7 +102,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Puntos de diferencia'"
+                  "Value": "'En puntos'"
                 }
               }
             }
@@ -115,7 +115,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tarjeta: Desviación respecto a Cataluña (K07)'"
+                  "Value": "'Tarjeta: desviación respecto a Cataluña (K07)'"
                 }
               }
             }

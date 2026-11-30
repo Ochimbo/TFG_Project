@@ -26,6 +26,7 @@ TINTA = (40, 40, 40)
 GRIS = (110, 110, 110)
 CABECERA = (232, 232, 232)
 FONDO_VISUAL = (248, 248, 248)
+ANCHO_TITULO_TABLA = 190  # columna del título a la izquierda de las tablas (gen_pbir.py)
 AVISO = (191, 0, 0)  # color del «Aviso:» del informe (#BF0000, rojo del Departament d'Educació)
 
 TIPOS = {
@@ -108,30 +109,47 @@ def cuadro_texto(d, v, x, y, w, h):
     for o in v["visual"].get("visualContainerObjects", {}).get("background", []):
         valor = o.get("properties", {}).get("color", {}).get("solid", {}).get("color", {})
         fondo = valor.get("expr", {}).get("Literal", {}).get("Value", "").strip("'") or None
+    borde = literal(v["visual"].get("visualContainerObjects", {}), "border", "show") == "true"
     if fondo:
-        d.rectangle(r(x, y, x + w, y + h), fill=fondo)
+        d.rectangle(r(x, y, x + w, y + h), fill=fondo, outline=TINTA if borde else None, width=E + 1)
+    # Texto blanco solo sobre fondo oscuro (la franja roja); sobre fondos claros (caja del título de una tabla,
+    # caja del aviso), oscuro
+    oscuro = bool(fondo) and sum(int(fondo[i:i + 2], 16) for i in (1, 3, 5)) < 3 * 128
+    titulo_tabla = v["name"].endswith("_titulo")
     yy = y + 4
     for par in v["visual"].get("objects", {}).get("general", [{}])[0].get("properties", {}).get("paragraphs", []):
         runs = par.get("textRuns", [])
         primero = runs[0] if runs else {}
         estilo = primero.get("textStyle", {})
         tam_pt = float(estilo.get("fontSize", "10pt").rstrip("pt"))
-        # Las cabeceras con fondo siguen el tamaño real en puntos, para ver si el texto cabe en su altura
-        tam = round(tam_pt * 1.4) if fondo else (26 if tam_pt >= 14 else 17)
-        caben = int((y + h - yy) // (tam * 1.25))
+        # Las cabeceras con fondo siguen el tamaño real (1 pt = 4/3 px, interlineado 1,2), para ver si el texto
+        # cabe en su altura como en Power BI
+        real = bool(fondo) and not titulo_tabla  # cabecera y caja del aviso: tamaño real, para ver si cabe
+        if real:
+            tam = round(tam_pt * 4 / 3)
+        elif fondo:  # caja del título de una tabla: mismos tamaños que los títulos de los demás visuales
+            tam = 19 if tam_pt >= 11 else 16
+        else:
+            tam = 26 if tam_pt >= 14 else 17
+        il = 1.2 if real else 1.25
+        caben = int((y + h - yy) // (tam * il))
         if caben < 1:
             break
-        if primero.get("value", "").startswith("Aviso"):
+        if primero.get("value", "").startswith("Aviso:"):
             d.text(r(x + 4, yy), "Aviso:", font=fuente(tam, "Bold"), fill=AVISO)
             resto = " ".join(t["value"].strip() for t in runs[1:])
             ancho_aviso = fuente(tam, "Bold").getlength("Aviso: ") / E
-            yy = escribir(d, x + 4 + ancho_aviso, yy, w - 8 - ancho_aviso, resto, tam, "Bold", max_lineas=caben)
+            peso_resto = "Bold" if runs[-1].get("textStyle", {}).get("fontWeight") == "bold" else "Regular"
+            yy = escribir(d, x + 4 + ancho_aviso, yy, w - 8 - ancho_aviso, resto, tam, peso_resto, interlinea=il,
+                          max_lineas=caben)
         else:
             texto = "".join(t["value"] for t in runs)
-            peso = "Bold" if estilo.get("fontWeight") == "bold" else "Regular"
-            tinta = "white" if fondo else (TINTA if peso == "Bold" else GRIS)
-            yy = escribir(d, x + 4 + (6 if fondo else 0), yy, w - 8 - (6 if fondo else 0), texto, tam, peso, tinta,
-                          max_lineas=caben)
+            peso = ("Bold" if estilo.get("fontWeight") == "bold"
+                    else "Italic" if estilo.get("fontStyle") == "italic" else "Regular")
+            tinta = "white" if oscuro else (TINTA if peso == "Bold" else GRIS)
+            margen = 6 if fondo else 0
+            ancho = (ANCHO_TITULO_TABLA - 16) if titulo_tabla else (w - 8 - margen)
+            yy = escribir(d, x + 4 + margen, yy, ancho, texto, tam, peso, tinta, interlinea=il, max_lineas=caben)
         yy += 2
 
 
@@ -145,11 +163,31 @@ def visual(d, v):
     contenedor = v["visual"].get("visualContainerObjects", {})
     titulo = literal(contenedor, "title", "text") or ""
     subtitulo = literal(contenedor, "subTitle", "text")
-    d.rectangle(r(x + 2, y + 2, x + w - 2, y + h - 2), fill=FONDO_VISUAL, outline=TINTA, width=E + 1)
+    sin_borde = literal(contenedor, "border", "show") == "false"  # tabla dentro de la caja de su título
+    d.rectangle(r(x + 2, y + 2, x + w - 2, y + h - 2), fill=FONDO_VISUAL, outline=None if sin_borde else TINTA,
+                width=E + 1)
     if tipo == "slicer":
-        escribir(d, x + 10, y + 6, w - 20, titulo, 19, "Bold", max_lineas=1)
-        d.rectangle(r(x + 10, y + 34, x + w - 10, y + h - 8), fill="white", outline=GRIS, width=E)
-        d.polygon(r(x + w - 30, y + 38, x + w - 18, y + 38, x + w - 24, y + 45), fill=GRIS)
+        tam_titulo = 19
+        while tam_titulo > 13 and fuente(tam_titulo, "Bold").getlength(titulo) / E > w - 20:
+            tam_titulo -= 1  # el título del segmentador se reduce hasta caber, como en Power BI con su letra
+        escribir(d, x + 10, y + 6, w - 20, titulo, tam_titulo, "Bold", max_lineas=1)
+        if literal(v["visual"].get("objects", {}), "data", "mode") == "Basic":
+            # Lista con casillas: se dibuja una casilla vacía por cada valor que deja el filtro del segmentador
+            valores = [val[0]["Literal"]["Value"].strip("'")
+                       for f in v.get("filterConfig", {}).get("filters", [])
+                       for c in f.get("filter", {}).get("Where", [])
+                       for val in c["Condition"].get("In", {}).get("Values", [])]
+            xx = x + 10
+            for valor in valores or ["(valores)"]:
+                tam = 16
+                while tam > 10 and xx + 17 + fuente(tam).getlength(valor) / E > x + w - 8:
+                    tam -= 1  # la etiqueta de la casilla se reduce hasta caber en el segmentador
+                d.rectangle(r(xx, y + 29, xx + 11, y + 40), fill="white", outline=GRIS, width=E)
+                d.text(r(xx + 17, y + 25), valor, font=fuente(tam), fill=TINTA)
+                xx += 30 + fuente(tam).getlength(valor) / E
+        else:
+            d.rectangle(r(x + 10, y + 34, x + w - 10, y + h - 8), fill="white", outline=GRIS, width=E)
+            d.polygon(r(x + w - 30, y + 38, x + w - 18, y + 38, x + w - 24, y + 45), fill=GRIS)
         return
     yy = escribir(d, x + 10, y + 7, w - 20, titulo, 19, "Bold", max_lineas=3)
     if subtitulo:

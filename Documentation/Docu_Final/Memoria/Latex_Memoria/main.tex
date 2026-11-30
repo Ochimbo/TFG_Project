@@ -1362,7 +1362,7 @@ Requisitos & RF06, RF10, RF11, RF14, RNF01. \\ \bottomrule
 \textbf{CU06} & \textbf{Consultar la evolución temporal} \\ \midrule
 Actor principal & Usuario del CMI (E, T u O). \\ \addlinespace
 Precondición & El usuario tiene abierto uno de los tres paneles. \\ \addlinespace
-Flujo principal & 1. El usuario consulta el gráfico de evolución del panel.\newline 2. El sistema muestra el indicador en todas las convocatorias disponibles, sea cual sea la convocatoria seleccionada en los filtros.\newline 3. El sistema marca 2020 como un hueco, porque ese año no hubo prueba, y muestra junto al gráfico el aviso de que las puntuaciones no están equiparadas entre convocatorias. \\ \addlinespace
+Flujo principal & 1. El usuario consulta el gráfico de evolución del panel.\newline 2. El sistema muestra el indicador en todas las convocatorias disponibles, sea cual sea la convocatoria seleccionada en los filtros.\newline 3. El sistema marca 2020 como un hueco, porque ese año no hubo prueba, y muestra en la cabecera del panel el aviso de que las puntuaciones no están equiparadas entre convocatorias. \\ \addlinespace
 Extensiones & 2a. El usuario ha filtrado un área o un contexto: la evolución se calcula para esa selección y las convocatorias con menos de 30 puntuaciones quedan en blanco.\newline 2b. El gráfico compara áreas territoriales: las áreas que cambiaron con la reorganización de 2024 se muestran agrupadas en series comparables.\newline 3a. El usuario elige solo los años con prueba: 2020 desaparece del eje y la línea une 2019 con 2021. \\ \addlinespace
 Postcondición & Ninguna: la consulta no modifica los datos. \\ \addlinespace
 Requisitos & RF08, RF14, RF15. \\ \bottomrule
@@ -1720,7 +1720,7 @@ La Tabla~\ref{tab:diccionario} recoge las columnas visibles de las dimensiones, 
 \texttt{Anio} & Entero & Año de la convocatoria (2009--2025). \\
 \texttt{Curso} & Texto & Curso escolar, por ejemplo \guillemotleft{}2024-2025\guillemotright{}. \\
 \texttt{TieneConvocatoria} & Booleano & Falso en 2020, año sin prueba. \\
-\texttt{TipoConvocatoria} & Texto & \guillemotleft{}Con prueba\guillemotright{} o \guillemotleft{}Sin prueba\guillemotright{} (2020); permite quitar 2020 de los gráficos de evolución. \\
+\texttt{TipoConvocatoria} & Texto & \guillemotleft{}Solo años con prueba (sin 2020)\guillemotright{} o \guillemotleft{}Año sin prueba (2020)\guillemotright{}; es el texto de la casilla que quita 2020 de los gráficos de evolución. \\
 \texttt{EsUltimaConvocatoria} & Booleano & Verdadero en la última convocatoria cargada. \\
 \texttt{NotaConvocatoria} & Texto & Aviso de 2020 y de 2021; vacío en el resto. \\ \addlinespace
 \multicolumn{3}{@{}l}{\textit{DimContextoCentro}} \\
@@ -1824,7 +1824,7 @@ Las reglas que solo añaden marcas informativas por registro quedan fuera del al
 
 \section{Diseño de la lógica analítica}
 \label{sec:diseno_dax}
-La lógica analítica calcula los KPIs del catálogo (Tabla~\ref{tab:kpis}) con medidas DAX, el lenguaje de cálculo de Power BI \cite{ferrari2019definitive}. Una medida no guarda ningún valor: se evalúa cada vez que cambia un filtro, con el contexto que define la selección del usuario (RF11). El modelo tiene 20 medidas en una tabla sin datos, \texttt{\_Medidas}, repartidas en carpetas: una con las medidas base (alumnos evaluados, número de puntuaciones y medias), una por cada perspectiva del CMI y una con el estado de los KPIs.
+La lógica analítica calcula los KPIs del catálogo (Tabla~\ref{tab:kpis}) con medidas DAX, el lenguaje de cálculo de Power BI \cite{ferrari2019definitive}. Una medida no guarda ningún valor: se evalúa cada vez que cambia un filtro, con el contexto que define la selección del usuario (RF11). El modelo tiene 35 medidas en una tabla sin datos, \texttt{\_Medidas}, repartidas en carpetas: una con las medidas base (alumnos evaluados, número de puntuaciones y medias), una por cada perspectiva del CMI, una con el estado de los KPIs y una, oculta, con las medidas de texto que muestran las tarjetas (Sección~\ref{sec:impl_dax}).
 
 Todas las medidas siguen las mismas reglas:
 \begin{itemize}
@@ -1966,19 +1966,20 @@ La interfaz es el informe de Power BI con los tres paneles, uno por perfil (RF16
 
 \subsection{Estructura común y navegación}
 \label{sec:estructura_comun}
-Los tres paneles mantienen la estructura del prototipo para que el usuario no tenga que aprender una disposición nueva en cada uno:
+Los tres paneles comparten la misma cuadrícula, para que el usuario no tenga que aprender una disposición nueva en cada uno y los elementos equivalentes estén siempre en el mismo sitio:
 \begin{itemize}
-    \item Arriba, una cabecera con el título del panel y, en la misma franja, los segmentadores desplegables.
-    \item Debajo, una fila de tarjetas con los KPIs principales y su estado.
-    \item En el centro, los gráficos y las tablas, que ocupan el resto del lienzo.
-    \item Un aviso fijo sobre las limitaciones de los datos (RF15): las puntuaciones no están equiparadas, 2020 no tuvo prueba y 2021 se compara con 2019. En el panel estratégico va al pie, junto con la advertencia de que los niveles de logro son internos del TFG; en los otros dos, en el subtítulo de la cabecera.
+    \item Arriba, una cabecera a todo el ancho con el título del panel.
+    \item Debajo, una fila con todos los segmentadores del panel. Los desplegables tienen el mismo ancho; la casilla que quita 2020 de los gráficos de evolución, la última de la fila, tiene al menos 290 píxeles para que su texto se lea entero.
+    \item Después, una fila de tarjetas con los KPIs principales y su estado. Los títulos de las tarjetas son cortos para que quepan en una línea; el nombre completo de cada KPI está en su texto alternativo.
+    \item Al final, los gráficos y las tablas, que ocupan el resto del lienzo y empiezan y terminan a la misma altura.
+    \item Un aviso fijo sobre las limitaciones de los datos (RF15) en la cabecera de los tres paneles, a la derecha del título: las puntuaciones no están equiparadas, 2020 no tuvo prueba y 2021 se compara con 2019. Va en una caja titulada \guillemotleft{}Avisos\guillemotright{}, de fondo claro y con una barra granate a la izquierda, como un comentario en un documento. Los paneles estratégico y operativo, que muestran niveles de logro, añaden en cursiva la advertencia de que esos niveles son internos del TFG.
 \end{itemize}
 
 Cada página tiene un lienzo de 1280 $\times$ 720 píxeles y todos los elementos quedan dentro: el borde derecho más alejado está en el píxel 1264 y el inferior en el 708 (RNF03). Para cambiar de panel se usan las pestañas de página de Power BI (CU10).
 
-Los segmentadores de una misma columna están sincronizados entre los paneles: al cambiar de panel se conservan el año, la competencia, el área territorial, la titularidad, el hábitat y el género elegidos (RF10). El año es de selección única, se abre en la última convocatoria, 2025, y su lista solo ofrece los años con prueba, así que 2020 no se puede elegir. Dentro de cada panel, seleccionar un elemento de un gráfico filtra o resalta los demás (CU05). Hay dos excepciones, configuradas en las interacciones del informe. El segmentador de año no filtra los gráficos de evolución, que muestran siempre todas las convocatorias (RF08). El segmentador de área no filtra las barras de desviación por área, que muestran siempre todas las áreas (RF09). En los gráficos de evolución el eje muestra también los años sin datos, de modo que 2020 aparece como un hueco y la línea no une 2019 con 2021. Encima de cada uno, el segmentador \guillemotleft{}Años en la evolución\guillemotright{} permite quedarse solo con los años con prueba: entonces 2020 desaparece del eje. Este filtro solo cambia lo que se dibuja. Los KPIs que comparan convocatorias (K10, K11 y K12) ya saltan 2020 en cualquier caso, porque buscan la convocatoria anterior por el índice de convocatoria y no por el año anterior; por ejemplo, la variación de 2021 se calcula respecto a 2019.
+Los segmentadores de una misma columna están sincronizados entre los paneles: al cambiar de panel se conservan el año, la competencia, el área territorial, la titularidad, el hábitat y el género elegidos (RF10). El año es de selección única, se abre en la última convocatoria, 2025, y su lista solo ofrece los años con prueba, así que 2020 no se puede elegir. Dentro de cada panel, seleccionar un elemento de un gráfico filtra o resalta los demás (CU05). Hay dos excepciones, configuradas en las interacciones del informe. El segmentador de año no filtra los gráficos de evolución, que muestran siempre todas las convocatorias (RF08). El segmentador de área no filtra las barras de desviación por área, que muestran siempre todas las áreas (RF09). En los gráficos de evolución el eje muestra también los años sin datos, de modo que 2020 aparece como un hueco y la línea no une 2019 con 2021. En la fila de segmentadores de cada panel, el segmentador \guillemotleft{}Gráficos de evolución\guillemotright{} es una sola casilla, \guillemotleft{}Solo años con prueba (sin 2020)\guillemotright{}: al marcarla, los gráficos se quedan con los años con prueba y 2020 desaparece del eje. Este filtro solo cambia lo que se dibuja. Los KPIs que comparan convocatorias (K10, K11 y K12) ya saltan 2020 en cualquier caso, porque buscan la convocatoria anterior por el índice de convocatoria y no por el año anterior; por ejemplo, la variación de 2021 se calcula respecto a 2019.
 
-El informe usa un tema propio con los colores de la web del Departament d'Educació. La cabecera de cada panel es una franja roja (\#BF0000) con el texto en blanco, y los elementos visuales son cajas blancas con un borde gris claro sobre el fondo gris de la página. El texto va en gris oscuro (\#333333), los subtítulos en un gris más claro (\#666666) y la palabra \guillemotleft{}Aviso\guillemotright{} en el mismo rojo de la cabecera. La fuente es Arial.
+El informe usa un tema propio con los colores de la web del Departament d'Educació. La cabecera de cada panel es una franja roja (\#BF0000) con el texto en blanco, y los elementos visuales son cajas blancas con un borde gris claro sobre el fondo gris de la página. El texto va en gris oscuro (\#333333), y los subtítulos en un gris más claro (\#666666). La fuente es Arial.
 
 Para la accesibilidad (RNF05), los gráficos no usan los colores corporativos, sino una paleta de ocho colores que se distinguen con daltonismo y contrastan lo suficiente con el fondo blanco (Sección~\ref{sec:val_usabilidad}). Las líneas de los gráficos de evolución llevan marcadores. Los cuatro niveles de logro usan una paleta divergente de naranja a violeta de ColorBrewer (PuOr) \cite{harrower2003colorbrewer}, que se distingue con deuteranopía y con protanopía. El estado de los KPIs se lee por el símbolo y la palabra (Sección~\ref{sec:semaforos}), y no solo por el color, y cada elemento visual tiene un texto alternativo para los lectores de pantalla. Toda la interfaz está en castellano, con los términos de los informes oficiales (RNF04).
 
@@ -2013,7 +2014,7 @@ El panel táctico (Figura~\ref{fig:panel_tactico}) añade los segmentadores de �
 \label{fig:panel_operativo}
 \end{figure}
 
-El panel operativo (Figura~\ref{fig:panel_operativo}) tiene cinco segmentadores en una fila propia, porque el contexto del centro necesita tres (área, titularidad y hábitat) además del año y la competencia. Las tarjetas comparan K01 del contexto con la media de Cataluña, con la desviación (K07) y el estado de K01 y K03. Los gráficos muestran K02 por subcompetencia, la distribución por nivel de logro y la evolución del contexto frente a la de Cataluña.
+El panel operativo (Figura~\ref{fig:panel_operativo}) es el que tiene más segmentadores, porque el contexto del centro necesita tres (área, titularidad y hábitat) además del año y la competencia. Las tarjetas comparan K01 del contexto con la media de Cataluña, con la desviación (K07) y el estado de K01 y K03. Los gráficos muestran K02 por subcompetencia, la distribución por nivel de logro y la evolución del contexto frente a la de Cataluña.
 
 El diseño final cambia el prototipo en los puntos siguientes. Todos se deben a lo que se aprendió al construir las medidas y al revisar el informe con los requisitos:
 \begin{enumerate}
@@ -2021,10 +2022,12 @@ El diseño final cambia el prototipo en los puntos siguientes. Todos se deben a 
     \item El panel táctico añade dos tarjetas con el estado de K01 y K03 del área y un segmentador de género, porque es el panel de la equidad. K04 ignora este filtro, ya que compara los dos géneros.
     \item La titularidad y el hábitat solo tienen segmentador en el panel operativo, y el género, en el táctico. RF06 los pedía en los tres paneles; en los demás se pueden aplicar desde el panel de filtros de Power BI, y con la sincronización se conservan al volver al panel que los tiene.
     \item La distribución por nivel de logro solo está en el panel operativo (RF12). El estratégico muestra K03 en una tarjeta y en la tabla por competencia; K03 es el tramo bajo de esa distribución.
-    \item En los paneles táctico y operativo el aviso está en la cabecera y no al pie, para dejar más altura a los gráficos.
+    \item En los tres paneles el aviso está en la cabecera y no al pie, para dejar más altura a los gráficos.
+    \item Los gráficos se reparten según el espacio que necesita cada uno. En el panel estratégico, la tabla por competencia ocupa todo el ancho y el gráfico de evolución queda debajo, también a todo el ancho. En los paneles táctico y operativo, el gráfico de barras ocupa toda la altura a la izquierda y los otros dos se apilan a la derecha, con ancho suficiente para la matriz, la distribución por nivel y la leyenda de las evoluciones. La tabla del panel estratégico y la matriz del táctico llevan el título a la izquierda y no encima, para ocupar menos altura, y si sus filas no caben se desplazan hacia abajo. La fila de total queda fija al pie mientras las demás filas se desplazan, porque Power BI no permite que se desplace con ellas.
     \item Al seleccionar un área en el panel táctico, las barras de desviación siguen mostrando todas las áreas y no destacan la elegida. La posición y el estado del área aparecen en las tarjetas. Destacar la barra exigiría reglas de formato condicional que no se pueden comprobar fuera de Power BI Desktop.
     \item Sin ningún área ni contexto seleccionado, la desviación respecto a Cataluña vale 0, porque la selección es toda Cataluña, y el estado de K01 pasa a indicar la variación respecto a la convocatoria anterior.
-    \item Cada gráfico de evolución tiene encima un segmentador para quitar 2020 del eje (Sección~\ref{sec:estructura_comun}), que el prototipo no tenía.
+    \item Cada panel tiene una casilla para quitar 2020 de los gráficos de evolución (Sección~\ref{sec:estructura_comun}), que el prototipo no tenía.
+    \item Los segmentadores tienen una fila propia en los tres paneles y la cabecera ocupa todo el ancho. En el prototipo compartían franja con la cabecera, y en el panel táctico el aviso de la cabecera no cabía en una línea.
 \end{enumerate}
 
 % ------------------------------------------
@@ -2051,7 +2054,7 @@ TFG_Project/
   PowerBI/                     proyecto de Power BI en formato .pbip (generado)
     CMI_Educacion_Primaria.SemanticModel/   modelo semántico en TMDL: tablas,
                                             consultas M, relaciones y medidas
-    CMI_Educacion_Primaria.Report/          informe en PBIR: 3 páginas y 44 visuales
+    CMI_Educacion_Primaria.Report/          informe en PBIR: 3 páginas y 51 visuales
   trabajo_en_curso/
     generadores/               scripts que generan el modelo, las medidas,
                                el informe y las figuras de la memoria
@@ -2087,10 +2090,10 @@ La Tabla~\ref{tab:codigo} resume el código del proyecto. Los generadores y las 
 \textbf{Ficheros} & \textbf{Lenguaje} & \textbf{Función} \\ \midrule
 \texttt{modelo/m\_*.m} (9 ficheros) & Power Query M & Consultas de la ETL: la tabla intermedia, las seis dimensiones y las dos tablas de hechos (684 líneas). \\ \addlinespace
 \texttt{gen\_modelo.py} & Python & Escribe el modelo en TMDL a partir de las consultas M (254 líneas). \\ \addlinespace
-\texttt{gen\_medidas.py} & Python y DAX & Contiene las 20 medidas y escribe la tabla \texttt{\_Medidas} (628 líneas). \\ \addlinespace
-\texttt{gen\_pbir.py} & Python & Escribe el informe: páginas, elementos visuales, filtros e interacciones (525 líneas). \\ \addlinespace
+\texttt{gen\_medidas.py} & Python y DAX & Contiene las 35 medidas y escribe la tabla \texttt{\_Medidas} (671 líneas). \\ \addlinespace
+\texttt{gen\_pbir.py} & Python & Escribe el informe: páginas, elementos visuales, filtros e interacciones (724 líneas). \\ \addlinespace
 \texttt{validacion/} (3 ficheros) & Python y SQL (DuckDB) & Réplica de la ETL, pruebas de integridad y KPIs de referencia (1.662 líneas). \\ \addlinespace
-\texttt{herramientas/} & Python, C\# y JavaScript & Comprobación del modelo con TOM, de las consultas M, del informe y de las claves (855 líneas). \\ \bottomrule
+\texttt{herramientas/} & Python, C\# y JavaScript & Comprobación del modelo con TOM, de las consultas M, del informe y de las claves (868 líneas). \\ \bottomrule
 \end{tabularx}
 \caption{Código del proyecto por función.}
 \label{tab:codigo}
@@ -2158,7 +2161,7 @@ Las seis dimensiones se implementan de dos formas. Las cinco estáticas escriben
 
 \section{Implementación de la lógica analítica}
 \label{sec:impl_dax}
-Las 20 medidas DAX están en \texttt{gen\_medidas.py}, cada una con su nombre, su carpeta, su cadena de formato, su descripción y su expresión. El generador escribe con ellas la tabla \texttt{\_Medidas} del modelo. Las partes que se repiten en varias medidas, como la búsqueda del índice de la convocatoria o la lista de atributos del área que hay que liberar en K09, se escriben una sola vez en el generador y se insertan en cada medida, de modo que una regla común no puede quedar distinta en dos medidas.
+Las 35 medidas DAX están en \texttt{gen\_medidas.py}, cada una con su nombre, su carpeta, su cadena de formato, su descripción y su expresión. El generador escribe con ellas la tabla \texttt{\_Medidas} del modelo. Las partes que se repiten en varias medidas, como la búsqueda del índice de la convocatoria o la lista de atributos del área que hay que liberar en K09, se escriben una sola vez en el generador y se insertan en cada medida, de modo que una regla común no puede quedar distinta en dos medidas.
 
 Las expresiones de K01 y K10 están en la Sección~\ref{sec:fichas_kpis}. El estado de un KPI es la medida más corta: compara el valor con el umbral y devuelve 1, 0 o $-1$.
 
@@ -2179,11 +2182,13 @@ RETURN
 
 La palabra que ve el usuario la pone la cadena de formato de la medida, que tiene una sección para los valores positivos, otra para los negativos y otra para el cero. La primera validación del modelo con TOM falló por esta cadena: contiene comillas dobles, y TMDL exige escribirlas duplicadas y con todo el valor entre comillas. El generador escribe ahora así cualquier propiedad que contenga comillas.
 
+De las 35 medidas, 15 no calculan ningún KPI: solo preparan el valor de una tarjeta. Cuando una medida queda en blanco (por ejemplo, K09 sin un área seleccionada o K10 en la primera convocatoria), la tarjeta de Power BI muestra el texto \guillemotleft{}(En blanco)\guillemotright{}, que no se puede cambiar. Por eso cada tarjeta muestra una medida de texto, \texttt{<medida> (tarjeta)}, que devuelve un guion en ese caso y, en el resto, el valor con la misma cadena de formato que la medida original. El generador las crea a partir de la lista de medidas de las tarjetas y las oculta en una carpeta propia. Las medidas originales no cambian, porque las usan las tablas, los gráficos y la validación.
+
 Las descripciones de las medidas explican qué calcula cada una, qué filtros sustituye, qué puntuaciones excluye y cuándo queda en blanco. Se ven en Power BI junto al campo, y las de K10, K11 y K12 incluyen la advertencia de que las puntuaciones no están equiparadas entre convocatorias. Las medidas se han contrastado una a una con la réplica en Python, que las calcula con otra implementación (Sección~\ref{sec:val_kpis}).
 
 \section{Implementación de la interfaz}
 \label{sec:impl_interfaz}
-El informe se guarda en PBIR: cada página tiene un fichero \texttt{page.json}, y cada elemento visual, un fichero \texttt{visual.json}. Tiene 3 páginas y 44 elementos visuales (14 en el panel estratégico y 15 en cada uno de los otros dos): 18 tarjetas, 14 segmentadores, 4 cuadros de texto, 3 gráficos de líneas, 3 gráficos de barras, una matriz y una tabla.
+El informe se guarda en PBIR: cada página tiene un fichero \texttt{page.json}, y cada elemento visual, un fichero \texttt{visual.json}. Tiene 3 páginas y 51 elementos visuales (16 en el panel estratégico, 18 en el táctico y 17 en el operativo): 18 tarjetas, 14 segmentadores, 11 cuadros de texto (las tres cabeceras, la caja y la barra de los tres avisos y los títulos de la tabla y la matriz), 3 gráficos de líneas, 3 gráficos de barras, una matriz y una tabla.
 
 \texttt{gen\_pbir.py} tiene una función para cada tipo de elemento visual (tarjeta, segmentador, gráfico de líneas, de barras, tabla y cuadro de texto) que recibe la posición, los campos y los textos, y añade a todos el título y el texto alternativo. La posición se fija en píxeles sobre el lienzo de 1280 $\times$ 720, y el generador asigna el orden de tabulación en el mismo orden en que se colocan los elementos. Cada página guarda también sus interacciones; por ejemplo, la del panel estratégico indica que el segmentador de año no filtra el gráfico de evolución (RF08).
 
@@ -2200,7 +2205,9 @@ def slicer_anio(name, pos):
 
 Este segmentador tuvo un error que solo se vio al abrir el informe en Power BI Desktop: la lista ofrecía únicamente 2025. La selección inicial se había guardado como filtro del propio segmentador, y un filtro sobre un segmentador limita los valores de su lista en lugar de seleccionarlos. Se corrigió siguiendo los ejemplos oficiales de PBIR: la selección inicial se guarda como estado del segmentador (\texttt{default\_in}), y el filtro solo quita los años sin prueba (\texttt{solo}). Así la lista ofrece de 2009 a 2025 sin 2020 y el informe se abre en 2025.
 
-El generador anota además los campos del modelo que usa el informe, 29 en total (11 columnas y 18 medidas). La comprobación del informe confirma que todos existen en el modelo, de modo que cambiar el nombre de una medida sin actualizar el informe se detecta antes de abrirlo en Power BI.
+El mismo comportamiento se aprovecha en el segmentador \guillemotleft{}Gráficos de evolución\guillemotright{}. Su filtro deja en la lista solo el valor \guillemotleft{}Solo años con prueba (sin 2020)\guillemotright{}, y el segmentador se muestra como una lista con casillas, sin la opción de seleccionar todo. El usuario ve así una única casilla que, marcada, quita 2020 de los gráficos de evolución.
+
+El generador anota además los campos del modelo que usa el informe, 36 en total (11 columnas y 25 medidas). La comprobación del informe confirma que todos existen en el modelo, de modo que cambiar el nombre de una medida sin actualizar el informe se detecta antes de abrirlo en Power BI.
 
 Cuando se guarda el proyecto desde Power BI Desktop, el programa reescribe algunos ficheros del informe: actualiza la versión de sus esquemas, cambia el orden de algunas propiedades y añade al panel de filtros los campos de cada elemento visual sin ninguna condición. Esos cambios no afectan a los datos ni a las medidas, y se revisan con el historial de Git antes de guardarlos. Si se regenera el informe, el generador vuelve a escribir su versión.
 
@@ -2245,9 +2252,9 @@ Una segunda comprobación enlaza la réplica con el código M del modelo. Extrae
 
 Los ficheros del proyecto se comprueban con las bibliotecas y los esquemas oficiales de Microsoft:
 \begin{itemize}
-    \item \textbf{Modelo:} la biblioteca TOM lo deserializa y lo valida sin errores, con 9 tablas, 20 medidas y 9 relaciones de muchos a uno.
+    \item \textbf{Modelo:} la biblioteca TOM lo deserializa y lo valida sin errores, con 9 tablas, 35 medidas y 9 relaciones de muchos a uno.
     \item \textbf{Consultas M:} el analizador oficial de Power Query reconoce los 11 bloques de código M sin errores de sintaxis.
-    \item \textbf{Informe:} los 52 ficheros del informe que escribe el generador cumplen sus esquemas JSON, con 3 páginas y 44 elementos visuales, y los 29 campos que usan existen en el modelo. Los ficheros guardados por Power BI Desktop declaran una versión de esquema más reciente que Microsoft todavía no ha publicado, así que se valida la versión del generador.
+    \item \textbf{Informe:} los 59 ficheros del informe que escribe el generador cumplen sus esquemas JSON, con 3 páginas y 51 elementos visuales, y los 36 campos que usan existen en el modelo. Los ficheros guardados por Power BI Desktop declaran una versión de esquema más reciente que Microsoft todavía no ha publicado, así que se valida la versión del generador.
 \end{itemize}
 
 Las reglas de limpieza se pueden reproducir (RNF07): cada una está en el informe de calidad con las filas a las que afecta, la réplica las aplica con otra implementación y las pruebas de la Tabla~\ref{tab:pruebas} comprueban su efecto.
@@ -2303,7 +2310,7 @@ Los otros tres requisitos de usabilidad se comprueban sin usuarios:
 \begin{itemize}
     \item \textbf{Un panel por pantalla (RNF03):} las tres páginas miden 1280 $\times$ 720 píxeles y todos los elementos visuales quedan dentro, con el borde derecho más alejado en el píxel 1264 y el inferior en el 708. El generador guarda las páginas con la vista ajustada a la página, de modo que el panel completo cabe en la ventana sin barras de desplazamiento.
     \item \textbf{Idioma y nombres oficiales (RNF04):} toda la interfaz está en castellano, y las competencias y las áreas usan los nombres de los informes oficiales. La revisión de todos los textos con la lista de comprobación se hará sobre la versión final de los paneles.
-    \item \textbf{Accesibilidad (RNF05):} el informe usa un tema propio con los colores de la web del Departament d'Educació. Sobre el fondo blanco de los elementos visuales, el texto principal (\#333333) tiene una razón de contraste de 12,6:1 y los subtítulos (\#666666), de 5,7:1. El texto blanco de las cabeceras sobre el rojo \#BF0000 llega a 6,5:1, y el aviso, que está sobre el gris claro de la página, a 5,3:1 o más. Todas superan el mínimo de 4,5:1 de WCAG 2.1 \cite{w3c_wcag21}. Los gráficos no usan los colores corporativos, sino una paleta de ocho colores con un contraste de 3:1 o más sobre blanco, el mínimo de WCAG 2.1 para los elementos gráficos. Con una simulación de protanopía, deuteranopía y tritanopía, la diferencia de color entre dos cualesquiera de ellos ($\Delta E$ en CIELAB) es de 16 o más. Las líneas de los gráficos de evolución llevan marcadores, el estado de los KPIs se lee por el símbolo y la palabra, los niveles de logro usan una paleta apta para daltonismo y cada elemento visual tiene un texto alternativo. Falta revisar capturas de los tres paneles con un simulador de daltonismo.
+    \item \textbf{Accesibilidad (RNF05):} el informe usa un tema propio con los colores de la web del Departament d'Educació. Sobre el fondo blanco de los elementos visuales, el texto principal (\#333333) tiene una razón de contraste de 12,6:1 y los subtítulos (\#666666), de 5,7:1. El texto blanco de las cabeceras llega a 6,5:1 sobre el rojo \#BF0000. En la caja del aviso, de fondo \#FDF2F2, el texto llega a 11,5:1, el título \guillemotleft{}Avisos\guillemotright{} en granate (\#7A0000) a 10,5:1 y la nota en gris, a 5,2:1. Todas superan el mínimo de 4,5:1 de WCAG 2.1 \cite{w3c_wcag21}. Los gráficos no usan los colores corporativos, sino una paleta de ocho colores con un contraste de 3:1 o más sobre blanco, el mínimo de WCAG 2.1 para los elementos gráficos. Con una simulación de protanopía, deuteranopía y tritanopía, la diferencia de color entre dos cualesquiera de ellos ($\Delta E$ en CIELAB) es de 16 o más. Las líneas de los gráficos de evolución llevan marcadores, el estado de los KPIs se lee por el símbolo y la palabra, los niveles de logro usan una paleta apta para daltonismo y cada elemento visual tiene un texto alternativo. Falta revisar capturas de los tres paneles con un simulador de daltonismo.
 \end{itemize}
 
 \section{Cumplimiento de los requisitos}

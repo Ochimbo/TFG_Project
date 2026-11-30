@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p2_seg_area",
   "position": {
-    "x": 956,
-    "y": 8,
-    "z": 4000,
-    "height": 64,
-    "width": 150,
-    "tabOrder": 4000
+    "x": 495,
+    "y": 76,
+    "z": 6000,
+    "height": 58,
+    "width": 231.5,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "slicer",

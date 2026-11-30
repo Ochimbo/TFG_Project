@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p2_linea_k01_serie",
   "position": {
-    "x": 852,
-    "y": 250,
-    "z": 15000,
-    "height": 458,
-    "width": 412,
-    "tabOrder": 15000
+    "x": 484,
+    "y": 226,
+    "z": 16000,
+    "height": 270,
+    "width": 780,
+    "tabOrder": 16000
   },
   "visual": {
     "visualType": "lineChart",
@@ -101,6 +101,26 @@
                   "Value": "'Categorical'"
                 }
               }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -119,6 +139,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

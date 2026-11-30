@@ -56,17 +56,17 @@
   },
   {
     "Entity": "_Medidas",
-    "Property": "Alumnos evaluados",
+    "Property": "Alumnos evaluados (tarjeta)",
     "tipo": "Measure"
   },
   {
     "Entity": "_Medidas",
-    "Property": "Estado K01",
+    "Property": "Estado K01 (tarjeta)",
     "tipo": "Measure"
   },
   {
     "Entity": "_Medidas",
-    "Property": "Estado K03",
+    "Property": "Estado K03 (tarjeta)",
     "tipo": "Measure"
   },
   {
@@ -76,7 +76,17 @@
   },
   {
     "Entity": "_Medidas",
+    "Property": "Estado K10 (tarjeta)",
+    "tipo": "Measure"
+  },
+  {
+    "Entity": "_Medidas",
     "Property": "K01 Puntuación media competencia",
+    "tipo": "Measure"
+  },
+  {
+    "Entity": "_Medidas",
+    "Property": "K01 Puntuación media competencia (tarjeta)",
     "tipo": "Measure"
   },
   {
@@ -91,17 +101,22 @@
   },
   {
     "Entity": "_Medidas",
-    "Property": "K04 Brecha de género (Niños - Niñas)",
+    "Property": "K03 % alumnado nivel bajo (tarjeta)",
     "tipo": "Measure"
   },
   {
     "Entity": "_Medidas",
-    "Property": "K05 Brecha pública - privada",
+    "Property": "K04 Brecha de género (Niños - Niñas) (tarjeta)",
     "tipo": "Measure"
   },
   {
     "Entity": "_Medidas",
-    "Property": "K06 Dispersión de resultados",
+    "Property": "K05 Brecha pública - privada (tarjeta)",
+    "tipo": "Measure"
+  },
+  {
+    "Entity": "_Medidas",
+    "Property": "K06 Dispersión de resultados (tarjeta)",
     "tipo": "Measure"
   },
   {
@@ -111,7 +126,12 @@
   },
   {
     "Entity": "_Medidas",
-    "Property": "K08 Diferencia urbano - rural",
+    "Property": "K07 Desviación respecto a Cataluña (tarjeta)",
+    "tipo": "Measure"
+  },
+  {
+    "Entity": "_Medidas",
+    "Property": "K08 Diferencia urbano - rural (tarjeta)",
     "tipo": "Measure"
   },
   {
@@ -121,7 +141,17 @@
   },
   {
     "Entity": "_Medidas",
+    "Property": "K09 Posición del área (tarjeta)",
+    "tipo": "Measure"
+  },
+  {
+    "Entity": "_Medidas",
     "Property": "K10 Variación interanual",
+    "tipo": "Measure"
+  },
+  {
+    "Entity": "_Medidas",
+    "Property": "K10 Variación interanual (tarjeta)",
     "tipo": "Measure"
   },
   {
@@ -131,7 +161,7 @@
   },
   {
     "Entity": "_Medidas",
-    "Property": "K12 % competencias que mejoran",
+    "Property": "K12 % competencias que mejoran (tarjeta)",
     "tipo": "Measure"
   },
   {
@@ -142,6 +172,11 @@
   {
     "Entity": "_Medidas",
     "Property": "Puntuación media Cataluña",
+    "tipo": "Measure"
+  },
+  {
+    "Entity": "_Medidas",
+    "Property": "Puntuación media Cataluña (tarjeta)",
     "tipo": "Measure"
   }
 ]

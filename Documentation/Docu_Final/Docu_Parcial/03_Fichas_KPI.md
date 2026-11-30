@@ -30,7 +30,7 @@ El dataset de la evaluación de sexto no contiene información económica (ni pr
 | Territorio y entorno | Procesos internos | Equilibrio territorial de los resultados | K07, K08, K09 | `3. Territorio y entorno` |
 | Eficiencia y progreso | Aprendizaje y crecimiento (sustituye además a la financiera) | Mejora continua entre convocatorias | K10, K11, K12 | `4. Eficiencia y progreso` |
 
-Además, el modelo incluye cuatro medidas auxiliares (carpeta `0. Base`: `Alumnos evaluados`, `Puntuaciones globales`, `Puntuación media` y `Puntuación media Cataluña`), la medida de apoyo `Puntuaciones por nivel de logro` (carpeta `1. Rendimiento académico`, base del gráfico de distribución por nivel; ficha en la sección 3.1) y tres semáforos (carpeta `5. Semáforos`: `Estado K01`, `Estado K03` y `Estado K10`): 20 medidas en total.
+Además, el modelo incluye cuatro medidas auxiliares (carpeta `0. Base`: `Alumnos evaluados`, `Puntuaciones globales`, `Puntuación media` y `Puntuación media Cataluña`), la medida de apoyo `Puntuaciones por nivel de logro` (carpeta `1. Rendimiento académico`, base del gráfico de distribución por nivel; ficha en la sección 3.1) y tres semáforos (carpeta `5. Semáforos`: `Estado K01`, `Estado K03` y `Estado K10`) y 15 medidas de presentación ocultas (carpeta `6. Tarjetas`), una por cada medida que muestra una tarjeta, que devuelven «—» en lugar de «(En blanco)»: 35 medidas en total.
 
 ### 1.3. Mapa estratégico
 
@@ -897,7 +897,7 @@ Las medidas DAX solo pueden evaluarse dentro de Power BI. Para comprobar que cal
 
 | Implementación | Componentes | Resultado |
 |---|---|---|
-| Power BI | ETL en Power Query (M) y 20 medidas DAX en `_Medidas.tmdl` | Modelo semántico TMDL y el informe de tres páginas |
+| Power BI | ETL en Power Query (M) y 35 medidas DAX en `_Medidas.tmdl` | Modelo semántico TMDL y el informe de tres páginas |
 | Réplica de referencia en Python | `validacion/etl_referencia.py` (ETL con pandas y DuckDB, reglas R01–R29 del contrato de diseño) y `validacion/kpis_referencia.py` (los 12 KPI y los 3 semáforos con la misma semántica que las medidas DAX) | Las ocho tablas del modelo en estrella (`validacion/salida/*.parquet`) y seis CSV de valores de referencia (`validacion/resultados/`) |
 
 Ambas implementaciones parten del mismo contrato de diseño (`trabajo_en_curso/contrato_diseno.md`), que fija nombres, claves, reglas de limpieza y la semántica de cada medida: mínimo muestral de 30, `REMOVEFILTERS ( DimContextoCentro )` para Cataluña, navegación por `IndiceConvocatoria`, periodo de diseño comparable y exclusión del francés en K09 y K12. La réplica Python se completa con `validacion/test_modelo.py`, que comprueba recuentos (1.102.324 evaluaciones y 17.728.085 puntuaciones, 4.769.851 de ellas globales), ausencia de claves huérfanas, las rotaciones R03/R04 (con control negativo sobre el CSV original), la media corregida de castellano 2017 (73,51) y el contraste con las medias oficiales; los 27 tests pasan.

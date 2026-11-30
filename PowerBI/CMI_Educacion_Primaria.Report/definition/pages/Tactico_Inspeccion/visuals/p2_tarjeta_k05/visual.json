@@ -3,11 +3,11 @@
   "name": "p2_tarjeta_k05",
   "position": {
     "x": 225.3,
-    "y": 80,
-    "z": 7000,
-    "height": 100,
+    "y": 142,
+    "z": 10000,
+    "height": 76,
     "width": 201.3,
-    "tabOrder": 7000
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "K05 Brecha pública - privada"
+                  "Property": "K05 Brecha pública - privada (tarjeta)"
                 }
               },
-              "queryRef": "_Medidas.K05 Brecha pública - privada",
-              "nativeQueryRef": "K05 Brecha pública - privada"
+              "queryRef": "_Medidas.K05 Brecha pública - privada (tarjeta)",
+              "nativeQueryRef": "K05 Brecha pública - privada (tarjeta)"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "18D"
                 }
               }
             },
@@ -82,7 +82,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Brecha pública - privada (K05)'"
+                  "Value": "'Pública - privada (K05)'"
                 }
               }
             }
@@ -102,7 +102,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Puntos de diferencia'"
+                  "Value": "'Diferencia en puntos'"
                 }
               }
             }
@@ -115,7 +115,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tarjeta: Brecha pública - privada (K05)'"
+                  "Value": "'Tarjeta: brecha entre centros públicos y privados (K05)'"
                 }
               }
             }

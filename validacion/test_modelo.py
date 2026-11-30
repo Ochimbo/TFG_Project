@@ -378,9 +378,9 @@ def test_2020_sin_datos():
         assert n == 0, f"{hecho} tiene {n:,} filas de 2020 (no hubo prueba por la COVID-19)"
     fila = filas("""SELECT TieneConvocatoria, TipoConvocatoria, IndiceConvocatoria, NotaConvocatoria
                     FROM DimAnio WHERE AnioKey = 2020""")
-    assert fila == [(False, "Sin prueba", None, "Sin prueba por la COVID-19")], f"DimAnio 2020 incorrecto: {fila}"
-    otros = uno("SELECT count(*) FROM DimAnio WHERE AnioKey <> 2020 AND TipoConvocatoria <> 'Con prueba'")
-    assert otros == 0, f"DimAnio: {otros} años con datos sin TipoConvocatoria = 'Con prueba'"
+    assert fila == [(False, "Año sin prueba (2020)", None, "Sin prueba por la COVID-19")], f"DimAnio 2020 incorrecto: {fila}"
+    otros = uno("SELECT count(*) FROM DimAnio WHERE AnioKey <> 2020 AND TipoConvocatoria <> 'Solo años con prueba (sin 2020)'")
+    assert otros == 0, f"DimAnio: {otros} años con datos sin TipoConvocatoria = 'Solo años con prueba (sin 2020)'"
 
 
 def test_indice_convocatoria_consecutivo():

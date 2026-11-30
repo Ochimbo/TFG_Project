@@ -3,11 +3,11 @@
   "name": "p1_tarjeta_k10",
   "position": {
     "x": 554.3,
-    "y": 76,
-    "z": 7000,
-    "height": 100,
+    "y": 142,
+    "z": 10000,
+    "height": 76,
     "width": 171.4,
-    "tabOrder": 7000
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "K10 Variación interanual"
+                  "Property": "K10 Variación interanual (tarjeta)"
                 }
               },
-              "queryRef": "_Medidas.K10 Variación interanual",
-              "nativeQueryRef": "K10 Variación interanual"
+              "queryRef": "_Medidas.K10 Variación interanual (tarjeta)",
+              "nativeQueryRef": "K10 Variación interanual (tarjeta)"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "18D"
                 }
               }
             },
@@ -82,7 +82,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Variación interanual (K10)'"
+                  "Value": "'Variación (K10)'"
                 }
               }
             }
@@ -102,7 +102,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Frente a la convocatoria anterior'"
+                  "Value": "'Frente a la anterior'"
                 }
               }
             }
@@ -115,7 +115,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tarjeta: Variación interanual (K10)'"
+                  "Value": "'Tarjeta: variación interanual frente a la convocatoria anterior (K10)'"
                 }
               }
             }

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p1_seg_evolucion",
   "position": {
-    "x": 16,
-    "y": 188,
-    "z": 11000,
-    "height": 56,
-    "width": 240,
-    "tabOrder": 11000
+    "x": 853.3,
+    "y": 76,
+    "z": 6000,
+    "height": 58,
+    "width": 410.7,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "slicer",
@@ -27,8 +27,8 @@
                 }
               },
               "queryRef": "DimAnio.TipoConvocatoria",
-              "nativeQueryRef": "Años en la evolución",
-              "displayName": "Años en la evolución",
+              "nativeQueryRef": "Gráficos de evolución",
+              "displayName": "Gráficos de evolución",
               "active": true
             }
           ]
@@ -42,7 +42,7 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dropdown'"
+                  "Value": "'Basic'"
                 }
               }
             }
@@ -56,6 +56,39 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "selection": [
+        {
+          "properties": {
+            "singleSelect": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectAllCheckboxEnabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "orientation": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -77,7 +110,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Años en la evolución'"
+                  "Value": "'Gráficos de evolución'"
                 }
               }
             }
@@ -90,7 +123,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segmentador de años en la evolución'"
+                  "Value": "'Segmentador de gráficos de evolución'"
                 }
               }
             }
@@ -104,5 +137,63 @@
       "filterChanges": true
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "f_p1_seg_evolucion_solo",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimAnio"
+              }
+            },
+            "Property": "TipoConvocatoria"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "DimAnio",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "f"
+                          }
+                        },
+                        "Property": "TipoConvocatoria"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Solo años con prueba (sin 2020)'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
   }
 }

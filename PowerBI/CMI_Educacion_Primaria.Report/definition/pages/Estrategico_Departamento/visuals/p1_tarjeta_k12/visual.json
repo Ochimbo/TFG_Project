@@ -3,11 +3,11 @@
   "name": "p1_tarjeta_k12",
   "position": {
     "x": 913.1,
-    "y": 76,
-    "z": 9000,
-    "height": 100,
+    "y": 142,
+    "z": 12000,
+    "height": 76,
     "width": 171.4,
-    "tabOrder": 9000
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "K12 % competencias que mejoran"
+                  "Property": "K12 % competencias que mejoran (tarjeta)"
                 }
               },
-              "queryRef": "_Medidas.K12 % competencias que mejoran",
-              "nativeQueryRef": "K12 % competencias que mejoran"
+              "queryRef": "_Medidas.K12 % competencias que mejoran (tarjeta)",
+              "nativeQueryRef": "K12 % competencias que mejoran (tarjeta)"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "18D"
                 }
               }
             },
@@ -82,7 +82,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'% competencias que mejoran (K12)'"
+                  "Value": "'Mejoran (K12)'"
                 }
               }
             }
@@ -102,7 +102,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Mejora de 1 punto o más'"
+                  "Value": "'% con +1 punto o más'"
                 }
               }
             }
@@ -115,7 +115,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tarjeta: % competencias que mejoran (K12)'"
+                  "Value": "'Tarjeta: porcentaje de competencias que mejoran 1 punto o más (K12)'"
                 }
               }
             }

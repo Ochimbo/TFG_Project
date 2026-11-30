@@ -1,5 +1,6 @@
 import sys
 import unicodedata
+import uuid
 
 OUT = sys.argv[1]
 
@@ -572,6 +573,45 @@ RETURN
     ),
 ]
 
+# Medidas de las tarjetas: la tarjeta de Power BI muestra «(En blanco)» cuando su medida no tiene valor y no
+# permite cambiar ese texto. Cada tarjeta usa una medida de texto «<medida> (tarjeta)» que devuelve un guion en
+# ese caso y, si no, el valor con la misma cadena de formato que la medida original. Las originales no cambian
+# (las usan las tablas, los gráficos y la validación). Se generan solas a partir de esta lista; van ocultas.
+F_TARJ = "6. Tarjetas"
+SUFIJO_TARJETA = " (tarjeta)"
+TARJETAS = [
+    "Alumnos evaluados", "Puntuación media Cataluña", "K01 Puntuación media competencia",
+    "K03 % alumnado nivel bajo", "K04 Brecha de género (Niños - Niñas)", "K05 Brecha pública - privada",
+    "K06 Dispersión de resultados", "K07 Desviación respecto a Cataluña", "K08 Diferencia urbano - rural",
+    "K09 Posición del área", "K10 Variación interanual", "K12 % competencias que mejoran",
+    "Estado K01", "Estado K03", "Estado K10",
+]
+NS_TARJETAS = uuid.uuid5(uuid.NAMESPACE_URL, "https://tfg.fib.upc/CMI_Educacion_Primaria")
+
+
+def dax_texto(valor):
+    """Literal de texto DAX: entre comillas y con las comillas interiores duplicadas."""
+    return '"' + valor.replace('"', '""') + '"'
+
+
+_por_nombre = {m["name"]: m for m in MEASURES}
+for _nombre in TARJETAS:
+    _base = _por_nombre[_nombre]
+    MEASURES.append(dict(
+        name=_nombre + SUFIJO_TARJETA,
+        # mismo identificador que tenía la primera medida de tarjeta (K09), calculado igual que en gen_modelo.py
+        guid=str(uuid.uuid5(NS_TARJETAS, "_Medidas/" + _nombre + SUFIJO_TARJETA)),
+        folder=F_TARJ,
+        fmt=None,
+        hidden=True,
+        desc=[f"Texto de «{_nombre}» para su tarjeta: el valor con su formato o un guion («—») cuando la medida "
+              "está en blanco, para que la tarjeta no muestre «(En blanco)». Es texto; para cálculos usar la "
+              "medida original."],
+        expr=f"""VAR _valor = [{_nombre}]
+RETURN
+    IF ( ISBLANK ( _valor ), "—", FORMAT ( _valor, {dax_texto(_base["fmt"])} ) )""",
+    ))
+
 
 def tmdl_name(name):
     if any(c in name for c in " .=:'%()-\t") or not name.isidentifier():
@@ -601,7 +641,10 @@ for m in MEASURES:
             lines.append("\t\t\t" + el if el.strip() else "")
     else:
         lines.append(f"\tmeasure {tmdl_name(m['name'])} = {expr}")
-    lines.append(f"\t\tformatString: {tmdl_value(m['fmt'])}")
+    if m["fmt"]:  # las medidas de texto no llevan cadena de formato
+        lines.append(f"\t\tformatString: {tmdl_value(m['fmt'])}")
+    if m.get("hidden"):
+        lines.append("\t\tisHidden")
     lines.append(f"\t\tdisplayFolder: {m['folder']}")
     lines.append(f"\t\tlineageTag: {m['guid']}")
     lines.append("")

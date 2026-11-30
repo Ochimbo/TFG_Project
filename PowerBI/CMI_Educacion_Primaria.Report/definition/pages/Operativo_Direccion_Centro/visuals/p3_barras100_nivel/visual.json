@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p3_barras100_nivel",
   "position": {
-    "x": 434,
-    "y": 228,
-    "z": 13000,
-    "height": 480,
-    "width": 410,
-    "tabOrder": 13000
+    "x": 504,
+    "y": 226,
+    "z": 16000,
+    "height": 230,
+    "width": 760,
+    "tabOrder": 16000
   },
   "visual": {
     "visualType": "hundredPercentStackedBarChart",
@@ -88,6 +88,39 @@
               "expr": {
                 "Literal": {
                   "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

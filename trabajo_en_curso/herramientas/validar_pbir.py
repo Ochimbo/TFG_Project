@@ -223,11 +223,22 @@ def validar_estructura(report, inf):
             if x < 0 or y < 0 or w <= 0 or h <= 0 or x + w > W + 1e-6 or y + h > H + 1e-6:
                 inf.error(f"[posición] {pc}/{vc} fuera del lienzo {W}x{H}: x={x} y={y} w={w} h={h}")
             vis.append((vc, x, y, w, h, v))
+        def es_fondo(caja, dentro):
+            """Únicas superposiciones permitidas, siempre con un cuadro de texto que contiene entero al otro
+            elemento y queda por debajo de él: «<visual>_titulo», la caja de una tabla con el título a la
+            izquierda, y la cabecera «<nombre>» con la caja «<nombre>_aviso» y su barra «<nombre>_aviso_barra»."""
+            nombres = caja[0] == f"{dentro[0]}_titulo" or dentro[0] in (f"{caja[0]}_aviso", f"{caja[0]}_aviso_barra")
+            return (nombres and caja[5]["visual"].get("visualType") == "textbox"
+                    and caja[1] <= dentro[1] and caja[2] <= dentro[2]
+                    and dentro[1] + dentro[3] <= caja[1] + caja[3] and dentro[2] + dentro[4] <= caja[2] + caja[4]
+                    and caja[5]["position"].get("z", 0) < dentro[5]["position"].get("z", 0))
+
         for i in range(len(vis)):
             for j in range(i + 1, len(vis)):
                 a, b = vis[i], vis[j]
                 if a[1] < b[1] + b[3] - 1e-6 and b[1] < a[1] + a[3] - 1e-6 and a[2] < b[2] + b[4] - 1e-6 and b[2] < a[2] + a[4] - 1e-6:
-                    inf.error(f"[posición] solape en {pc}: {a[0]} y {b[0]}")
+                    if not (es_fondo(a, b) or es_fondo(b, a)):
+                        inf.error(f"[posición] solape en {pc}: {a[0]} y {b[0]}")
         nombres = {x[0] for x in vis}
         for it in pg.get("visualInteractions", []):
             for k in ("source", "target"):

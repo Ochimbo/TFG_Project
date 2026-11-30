@@ -98,7 +98,7 @@ R23/R24 flags de global incoherente/recortada, comprobación de nº fijo de fila
 ## 3. Tablas
 
 ### DimAnio (M: años 2009..max(Anio de los datos), 2020 incluido sin datos)
-AnioKey int64 (=Anio) | Anio int64 | Curso string "(Anio-1)-Anio" | TieneConvocatoria boolean | TipoConvocatoria string ("Con prueba"/"Sin prueba", D-D08) |
+AnioKey int64 (=Anio) | Anio int64 | Curso string "(Anio-1)-Anio" | TieneConvocatoria boolean | TipoConvocatoria string ("Solo años con prueba (sin 2020)"/"Año sin prueba (2020)", D-D08) |
 IndiceConvocatoria int64 (1..N solo en años con datos; null en 2020) | EsUltimaConvocatoria boolean |
 NotaConvocatoria string ("Sin prueba por la COVID-19" en 2020; "Primera convocatoria tras la COVID-19 (se compara con 2019)" en 2021; "" resto)
 
@@ -261,9 +261,12 @@ contexto tiene != 1 año con convocatoria. Puntuaciones NO equiparadas entre con
 - `Estado K10` = K10 >= 0,5 -> 1; <= -0,5 -> -1; si no 0.
 Formatos: puntuaciones "0.0"; porcentajes "0.0%"; brechas/variaciones "+0.0;-0.0;0.0"; posición "0"; recuentos "#,0";
 semáforos `"▲ Favorable";"▼ Desfavorable";"● Neutro"` (secciones positivo;negativo;cero; en TMDL se escribe entrecomillado con las
-comillas interiores duplicadas; D-12). Total: 20 medidas.
+comillas interiores duplicadas; D-12). Además, 15 medidas de texto `<medida> (tarjeta)`, ocultas en la carpeta «6. Tarjetas»: el valor de cada tarjeta o «—» si está en blanco (generadas a partir de `TARJETAS` en `gen_medidas.py`). Total: 35 medidas.
 
 ## 8. Informe PBIR — 3 páginas (lienzo 1280x720), 41 visuales (actualizado el 12/11/2026: D-11 a D-15 y D-19)
+Nota (30/11/2026): este apartado describe el informe del 12/11/2026. La disposición actual (51 visuales, cuadrícula común,
+aviso en la cabecera de los tres paneles, casilla «Solo años con prueba (sin 2020)», D-D08 en lugar de D-19 para el año por defecto) está en
+`trabajo_en_curso/generadores/gen_pbir.py` y en la memoria (8.5).
 Etiquetas visibles: "Competencia" para DimCompetencia[Materia] y "Titularidad" para DimContextoCentro[Naturaleza] (D-15).
 Aviso fijo de los tres paneles: "Puntuaciones no equiparadas entre convocatorias; 2020 sin prueba (COVID-19) y 2021 se compara con 2019" (D-11).
 Los tres gráficos de líneas llevan showAll en el eje para que 2020 aparezca como hueco (D-14). La selección por defecto 2025 de los

@@ -3,11 +3,11 @@
   "name": "p2_tarjeta_k04",
   "position": {
     "x": 16,
-    "y": 80,
-    "z": 6000,
-    "height": 100,
+    "y": 142,
+    "z": 9000,
+    "height": 76,
     "width": 201.3,
-    "tabOrder": 6000
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "K04 Brecha de género (Niños - Niñas)"
+                  "Property": "K04 Brecha de género (Niños - Niñas) (tarjeta)"
                 }
               },
-              "queryRef": "_Medidas.K04 Brecha de género (Niños - Niñas)",
-              "nativeQueryRef": "K04 Brecha de género (Niños - Niñas)"
+              "queryRef": "_Medidas.K04 Brecha de género (Niños - Niñas) (tarjeta)",
+              "nativeQueryRef": "K04 Brecha de género (Niños - Niñas) (tarjeta)"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "18D"
                 }
               }
             },
@@ -82,7 +82,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Brecha de género: niños - niñas (K04)'"
+                  "Value": "'Brecha de género (K04)'"
                 }
               }
             }
@@ -102,7 +102,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Puntos de diferencia'"
+                  "Value": "'Niños - niñas, en puntos'"
                 }
               }
             }
@@ -115,7 +115,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tarjeta: Brecha de género: niños - niñas (K04)'"
+                  "Value": "'Tarjeta: brecha de género, niños menos niñas (K04)'"
                 }
               }
             }

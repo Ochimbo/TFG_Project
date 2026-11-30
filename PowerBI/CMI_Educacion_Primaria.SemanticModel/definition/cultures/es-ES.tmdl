@@ -88,7 +88,7 @@ cultureInfo es-ES
 			          }
 			        },
 			        {
-			          "K01 Puntuación media": {
+			          "Media (K01)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -119,7 +119,7 @@ cultureInfo es-ES
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "K10 Variación interanual": {
+			          "Variación (K10)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -140,7 +140,7 @@ cultureInfo es-ES
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "K11 Tendencia (5 conv.)": {
+			          "Tendencia (K11)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -161,7 +161,7 @@ cultureInfo es-ES
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "K03 % nivel bajo": {
+			          "Nivel bajo (K03)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -401,7 +401,7 @@ cultureInfo es-ES
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Estado K10": {
+			          "Estado": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

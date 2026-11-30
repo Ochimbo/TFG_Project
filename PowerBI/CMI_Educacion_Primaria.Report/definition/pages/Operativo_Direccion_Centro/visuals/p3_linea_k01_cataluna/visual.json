@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p3_linea_k01_cataluna",
   "position": {
-    "x": 852,
-    "y": 290,
-    "z": 15000,
-    "height": 418,
-    "width": 412,
-    "tabOrder": 15000
+    "x": 504,
+    "y": 464,
+    "z": 17000,
+    "height": 244,
+    "width": 760,
+    "tabOrder": 17000
   },
   "visual": {
     "visualType": "lineChart",
@@ -97,6 +97,26 @@
                   "Value": "'Categorical'"
                 }
               }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -115,6 +135,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
