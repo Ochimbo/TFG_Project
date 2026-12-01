@@ -93,29 +93,6 @@ table _Medidas
 		displayFolder: 1. Rendimiento académico
 		lineageTag: 9993eeb8-5b42-5423-b618-439d2333524c
 
-	/// Número de puntuaciones globales en el nivel de logro del contexto (DimNivelLogro en el eje o la leyenda), con las mismas exclusiones que K03: celdas censuradas (DimCalidadDato[Censurada]) y convocatorias con nivel no comparable (DimCalidadDato[NivelNoComparable]). BLANK si la competencia tiene menos de 30 puntuaciones globales en total, sumando todos los niveles (RF14). Es la base del gráfico de distribución por nivel: su tramo Bajo coincide con K03 por construcción. Niveles internos del TFG (cortes 55/70/85), no los niveles oficiales.
-	measure 'Puntuaciones por nivel de logro' =
-			VAR _total =
-			    CALCULATE (
-			        COUNTROWS ( FactPuntuacion ),
-			        KEEPFILTERS ( DimCompetencia[EsGlobal] = TRUE () ),
-			        KEEPFILTERS ( DimCalidadDato[Censurada] = FALSE () ),
-			        KEEPFILTERS ( DimCalidadDato[NivelNoComparable] = FALSE () ),
-			        REMOVEFILTERS ( DimNivelLogro )
-			    )
-			VAR _nivel =
-			    CALCULATE (
-			        COUNTROWS ( FactPuntuacion ),
-			        KEEPFILTERS ( DimCompetencia[EsGlobal] = TRUE () ),
-			        KEEPFILTERS ( DimCalidadDato[Censurada] = FALSE () ),
-			        KEEPFILTERS ( DimCalidadDato[NivelNoComparable] = FALSE () )
-			    )
-			RETURN
-			    IF ( _total >= 30, _nivel )
-		formatString: #,0
-		displayFolder: 1. Rendimiento académico
-		lineageTag: 58ea587f-4ba5-5009-8f0d-29ea7fd32148
-
 	/// K04. Diferencia de K01 entre niños y niñas (Niño - Niña). Sustituye cualquier filtro de género del contexto (DimPerfilAlumno[Genero] y su columna de orden GeneroCodigo). Positivo: los niños puntúan más. BLANK si alguno de los dos grupos no llega al mínimo de 30 puntuaciones globales.
 	measure 'K04 Brecha de género (Niños - Niñas)' =
 			VAR _ninos =
@@ -423,6 +400,38 @@ table _Medidas
 		displayFolder: 5. Estado de los KPIs
 		lineageTag: aa48fe15-95f5-5051-a862-3e6b6d073aa7
 
+	/// Número de puntuaciones globales en el nivel de logro del contexto (DimNivelLogro en el eje o la leyenda), con las mismas exclusiones que K03: celdas censuradas (DimCalidadDato[Censurada]) y convocatorias con nivel no comparable (DimCalidadDato[NivelNoComparable]). BLANK si la competencia tiene menos de 30 puntuaciones globales en total, sumando todos los niveles (RF14). Es la base del gráfico de distribución por nivel: su tramo Bajo coincide con K03 por construcción. Niveles internos del TFG (cortes 55/70/85), no los niveles oficiales.
+	measure 'Puntuaciones por nivel de logro' =
+			VAR _total =
+			    CALCULATE (
+			        COUNTROWS ( FactPuntuacion ),
+			        KEEPFILTERS ( DimCompetencia[EsGlobal] = TRUE () ),
+			        KEEPFILTERS ( DimCalidadDato[Censurada] = FALSE () ),
+			        KEEPFILTERS ( DimCalidadDato[NivelNoComparable] = FALSE () ),
+			        REMOVEFILTERS ( DimNivelLogro )
+			    )
+			VAR _nivel =
+			    CALCULATE (
+			        COUNTROWS ( FactPuntuacion ),
+			        KEEPFILTERS ( DimCompetencia[EsGlobal] = TRUE () ),
+			        KEEPFILTERS ( DimCalidadDato[Censurada] = FALSE () ),
+			        KEEPFILTERS ( DimCalidadDato[NivelNoComparable] = FALSE () )
+			    )
+			RETURN
+			    IF ( _total >= 30, _nivel )
+		formatString: #,0
+		displayFolder: 1. Rendimiento académico
+		lineageTag: 58ea587f-4ba5-5009-8f0d-29ea7fd32148
+
+	/// Texto de «K09 Posición del área» para su tarjeta: el valor con su formato o un guion («—») cuando la medida está en blanco, para que la tarjeta no muestre «(En blanco)». Es texto; para cálculos usar la medida original.
+	measure 'K09 Posición del área (tarjeta)' =
+			VAR _valor = [K09 Posición del área]
+			RETURN
+			    IF ( ISBLANK ( _valor ), "—", FORMAT ( _valor, "0" ) )
+		isHidden
+		displayFolder: 6. Tarjetas
+		lineageTag: 62cf1f1d-5017-5059-89e3-acaf829691be
+
 	/// Texto de «Alumnos evaluados» para su tarjeta: el valor con su formato o un guion («—») cuando la medida está en blanco, para que la tarjeta no muestre «(En blanco)». Es texto; para cálculos usar la medida original.
 	measure 'Alumnos evaluados (tarjeta)' =
 			VAR _valor = [Alumnos evaluados]
@@ -504,15 +513,6 @@ table _Medidas
 		displayFolder: 6. Tarjetas
 		lineageTag: 82e6c25c-5a97-5227-8674-8612897ba5c8
 
-	/// Texto de «K09 Posición del área» para su tarjeta: el valor con su formato o un guion («—») cuando la medida está en blanco, para que la tarjeta no muestre «(En blanco)». Es texto; para cálculos usar la medida original.
-	measure 'K09 Posición del área (tarjeta)' =
-			VAR _valor = [K09 Posición del área]
-			RETURN
-			    IF ( ISBLANK ( _valor ), "—", FORMAT ( _valor, "0" ) )
-		isHidden
-		displayFolder: 6. Tarjetas
-		lineageTag: 62cf1f1d-5017-5059-89e3-acaf829691be
-
 	/// Texto de «K10 Variación interanual» para su tarjeta: el valor con su formato o un guion («—») cuando la medida está en blanco, para que la tarjeta no muestre «(En blanco)». Es texto; para cálculos usar la medida original.
 	measure 'K10 Variación interanual (tarjeta)' =
 			VAR _valor = [K10 Variación interanual]
@@ -572,3 +572,4 @@ table _Medidas
 				    Origen = #table(type table [Columna = text], {})
 				in
 				    Origen
+

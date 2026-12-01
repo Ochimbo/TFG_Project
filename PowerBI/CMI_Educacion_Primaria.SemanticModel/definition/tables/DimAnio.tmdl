@@ -42,15 +42,6 @@ table DimAnio
 
 		annotation SummarizationSetBy = User
 
-	/// Solo años con prueba (sin 2020) o Año sin prueba (2020). Es el texto de la casilla que quita 2020 de los gráficos de evolución; los KPIs temporales ya lo saltan mediante IndiceConvocatoria.
-	column TipoConvocatoria
-		dataType: string
-		lineageTag: 88ec9e18-dddb-5ff5-9558-574af0f5a85b
-		summarizeBy: none
-		sourceColumn: TipoConvocatoria
-
-		annotation SummarizationSetBy = User
-
 	/// Número de orden 1..N de las convocatorias con datos (vacío en 2020). Las comparaciones temporales usan este índice, no Anio - 1.
 	column IndiceConvocatoria
 		dataType: int64
@@ -77,6 +68,15 @@ table DimAnio
 		lineageTag: f4f00890-5278-5203-885e-c6de77dee4dd
 		summarizeBy: none
 		sourceColumn: NotaConvocatoria
+
+		annotation SummarizationSetBy = User
+
+	/// Solo años con prueba (sin 2020) o Año sin prueba (2020). Es el texto de la casilla que quita 2020 de los gráficos de evolución; los KPIs temporales ya lo saltan mediante IndiceConvocatoria.
+	column TipoConvocatoria
+		dataType: string
+		lineageTag: 88ec9e18-dddb-5ff5-9558-574af0f5a85b
+		summarizeBy: none
+		sourceColumn: TipoConvocatoria
 
 		annotation SummarizationSetBy = User
 
@@ -131,3 +131,4 @@ table DimAnio
 				    Resultado
 
 	annotation PBI_ResultType = Table
+
