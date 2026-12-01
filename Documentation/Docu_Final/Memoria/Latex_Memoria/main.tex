@@ -2217,7 +2217,7 @@ Cuando se guarda el proyecto desde Power BI Desktop, el programa reescribe algun
 \chapter{Validación y pruebas}
 \label{cap:validacion_pruebas}
 Este capítulo aplica los métodos de validación de la Sección~\ref{sec:validacion} y los métodos de evaluación de las fichas de los requisitos no funcionales (Sección~\ref{sec:requisitos}). Las comprobaciones son de dos tipos. Las automáticas se ejecutan con scripts sobre el fichero de datos y sobre los ficheros del proyecto, y se repiten después de cada cambio. Las manuales necesitan Power BI Desktop o usuarios reales: la medición del rendimiento, la prueba de usabilidad y algunas pruebas de carga. Los resultados automáticos que se citan corresponden a la ejecución del 20 de noviembre de 2026.
-% PENDIENTE (entrega final): completar los resultados manuales (10.1 prueba negativa, 10.2 valores en Desktop,
+% PENDIENTE (entrega final): completar los resultados manuales (10.1 prueba negativa,
 % 10.3 rendimiento, 10.4 prueba con usuarios y simulador de daltonismo) y actualizar la Tabla tab:cumplimiento_rnf.
 
 \section{Pruebas de la ETL y del modelo}
@@ -2292,7 +2292,7 @@ La validación usa también un umbral de alerta interno de 0,2 puntos, más estr
 La réplica escribe además los valores de referencia de los KPIs en siete ficheros CSV: los de Cataluña por competencia y año, los globales por año, los de cada área y cada subcompetencia en 2025, la distribución por nivel de logro, el estado de los KPIs y el contraste con las medias oficiales. Esos ficheros están versionados, así que cualquier cambio en el modelo que altere un valor aparece en el historial. En la ejecución del 20 de noviembre los siete ficheros salen idénticos a los versionados.
 
 El segundo paso compara en Power BI Desktop los valores de las tarjetas, las tablas y los gráficos con los de esos ficheros. La guía de uso del repositorio lista los valores de control, por ejemplo el número de filas de las dos tablas de hechos, la media de castellano de 2017 y la distribución por nivel de matemáticas de 2025 (22,7, 21,4, 27,8 y 28,2\,\%).
-% PENDIENTE: anotar el resultado de la comparación en Power BI Desktop con la versión final del informe.
+La comparación se hizo el 1 de diciembre de 2026 con la versión final del informe, consultando el modelo cargado en Power BI Desktop. Las dos tablas de hechos tienen 1.102.324 y 17.728.085 filas, la media de castellano de 2017 es 73,51 y la distribución por nivel de matemáticas de 2025 es 22,7, 21,4, 27,8 y 28,2\,\%. Los cuatro valores coinciden con los de la réplica.
 
 \section{Rendimiento}
 \label{sec:val_rendimiento}
