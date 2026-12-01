@@ -2217,8 +2217,7 @@ Cuando se guarda el proyecto desde Power BI Desktop, el programa reescribe algun
 \chapter{Validación y pruebas}
 \label{cap:validacion_pruebas}
 Este capítulo aplica los métodos de validación de la Sección~\ref{sec:validacion} y los métodos de evaluación de las fichas de los requisitos no funcionales (Sección~\ref{sec:requisitos}). Las comprobaciones son de dos tipos. Las automáticas se ejecutan con scripts sobre el fichero de datos y sobre los ficheros del proyecto, y se repiten después de cada cambio. Las manuales necesitan Power BI Desktop o usuarios reales: la medición del rendimiento, la prueba de usabilidad y algunas pruebas de carga. Los resultados automáticos que se citan corresponden a la ejecución del 20 de noviembre de 2026.
-% PENDIENTE (entrega final): completar los resultados manuales (10.1 prueba negativa,
-% 10.3 rendimiento, 10.4 prueba con usuarios y simulador de daltonismo) y actualizar la Tabla tab:cumplimiento_rnf.
+% PENDIENTE (entrega final): completar los resultados manuales (10.3 rendimiento, 10.4 prueba con usuarios y simulador de daltonismo) y actualizar la Tabla tab:cumplimiento_rnf.
 
 \section{Pruebas de la ETL y del modelo}
 \label{sec:val_etl}
@@ -2260,7 +2259,7 @@ Los ficheros del proyecto se comprueban con las bibliotecas y los esquemas ofici
 Las reglas de limpieza se pueden reproducir (RNF07): cada una está en el informe de calidad con las filas a las que afecta, la réplica las aplica con otra implementación y las pruebas de la Tabla~\ref{tab:pruebas} comprueban su efecto.
 
 La detención de la carga (RF05) se comprueba con una prueba negativa en Power BI Desktop: en una copia del fichero se cambia una puntuación por un valor no válido, como \texttt{150,00} o \texttt{abc}, y la actualización debe fallar con el mensaje de la regla R02 y el identificador del registro.
-% PENDIENTE: resultado de la prueba negativa en Power BI Desktop.
+La prueba se hizo el 1 de diciembre de 2026 con una copia de \texttt{Datos.csv} en la que solo cambia la puntuación PCAT del primer registro, de \texttt{87,70} a \texttt{150,00}. La actualización falla en las tres consultas que leen la ETL compartida (DimAnio, FactEvaluacion y FactPuntuacion) con el mismo mensaje: \guillemotleft{}La columna PCAT contiene «150,00», que no es un número es-ES dentro de [0, 100]. (EvaluacionID 1)\guillemotright{}. El mensaje indica la regla, la columna, el valor y el registro, y los paneles conservan los datos de la última carga correcta, así que no se carga nada a medias.
 
 \section{Exactitud de los KPIs}
 \label{sec:val_kpis}
@@ -2340,7 +2339,7 @@ RNF11 & Pendiente & Prueba en un equipo distinto con Power BI Desktop recién in
 \label{tab:cumplimiento_rnf}
 \end{table}
 
-Los requisitos funcionales se comprueban con los casos de uso. Los de integración y calidad de los datos (RF01--RF04) los cubren la réplica y las pruebas de integridad, y RF05 queda pendiente de la prueba negativa. Los de los indicadores (RF11--RF15) se comprueban con los valores de referencia de la Sección~\ref{sec:val_kpis}. Los de análisis y navegación (RF06--RF10) y los de las vistas por perfil (RF16--RF18) están implementados en el informe, como describe el Capítulo~\ref{cap:diseno}; se darán por comprobados cuando se recorran los casos de uso en Power BI Desktop durante la prueba con usuarios.
+Los requisitos funcionales se comprueban con los casos de uso. Los de integración y calidad de los datos (RF01--RF04) los cubren la réplica y las pruebas de integridad, y RF05, la prueba negativa de la Sección~\ref{sec:val_etl}. Los de los indicadores (RF11--RF15) se comprueban con los valores de referencia de la Sección~\ref{sec:val_kpis}. Los de análisis y navegación (RF06--RF10) y los de las vistas por perfil (RF16--RF18) están implementados en el informe, como describe el Capítulo~\ref{cap:diseno}; se darán por comprobados cuando se recorran los casos de uso en Power BI Desktop durante la prueba con usuarios.
 
 % ------------------------------------------
 % CAPÍTULO 11: SOSTENIBILIDAD
