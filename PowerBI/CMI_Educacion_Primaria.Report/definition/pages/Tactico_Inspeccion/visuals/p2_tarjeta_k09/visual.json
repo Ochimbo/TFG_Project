@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Medidas.K09 Posición del área (tarjeta)",
-              "nativeQueryRef": "K09 Posición del área (tarjeta)"
+              "nativeQueryRef": "Posición del área (K09)",
+              "displayName": "Posición del área (K09)"
             }
           ]
         }

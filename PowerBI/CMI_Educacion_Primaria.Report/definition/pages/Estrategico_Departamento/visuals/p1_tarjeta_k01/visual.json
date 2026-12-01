@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Medidas.K01 Puntuación media competencia (tarjeta)",
-              "nativeQueryRef": "K01 Puntuación media competencia (tarjeta)"
+              "nativeQueryRef": "Media (K01)",
+              "displayName": "Media (K01)"
             }
           ]
         }

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p1_tabla_materia",
   "position": {
     "x": 166,
@@ -126,6 +126,48 @@
         ]
       }
     },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tabla por competencia con puntuación media, variación interanual y su semáforo, tendencia y porcentaje en nivel bajo'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
     "objects": {
       "columnHeaders": [
         {
@@ -252,136 +294,6 @@
           }
         }
       ]
-    },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "general": [
-        {
-          "properties": {
-            "altText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Tabla por competencia con puntuación media, variación interanual y su semáforo, tendencia y porcentaje en nivel bajo'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "border": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "68677144f47523e69663",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimCompetencia"
-              }
-            },
-            "Property": "Materia"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "b1e48ea0c8b6a407d4ed",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "K01 Puntuación media competencia"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "e6f23da71ada1042895d",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "K10 Variación interanual"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "8322e35489b3e947e7bd",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Estado K10"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "f0e4e229a2046eea7a55",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "K11 Tendencia 5 convocatorias"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "d7b9e8cf29100958f266",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "K03 % alumnado nivel bajo"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
+    }
   }
 }

@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Medidas.K06 Dispersión de resultados (tarjeta)",
-              "nativeQueryRef": "K06 Dispersión de resultados (tarjeta)"
+              "nativeQueryRef": "Dispersión (K06)",
+              "displayName": "Dispersión (K06)"
             }
           ]
         }

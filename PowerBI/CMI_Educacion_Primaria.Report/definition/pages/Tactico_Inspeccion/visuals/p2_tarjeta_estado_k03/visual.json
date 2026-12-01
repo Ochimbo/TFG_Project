@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Medidas.Estado K03 (tarjeta)",
-              "nativeQueryRef": "Estado K03 (tarjeta)"
+              "nativeQueryRef": "Estado de K03",
+              "displayName": "Estado de K03"
             }
           ]
         }
@@ -102,7 +103,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Área frente a Cataluña, ±2 p.p.'"
+                  "Value": "'Área frente a Cataluña, ±2 p. p.'"
                 }
               }
             }

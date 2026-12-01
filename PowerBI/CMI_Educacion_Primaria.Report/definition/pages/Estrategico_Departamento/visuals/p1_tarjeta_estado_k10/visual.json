@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Medidas.Estado K10 (tarjeta)",
-              "nativeQueryRef": "Estado K10 (tarjeta)"
+              "nativeQueryRef": "Estado de K10",
+              "displayName": "Estado de K10"
             }
           ]
         }

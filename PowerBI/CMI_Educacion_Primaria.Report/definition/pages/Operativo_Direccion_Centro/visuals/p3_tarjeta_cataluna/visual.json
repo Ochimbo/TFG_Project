@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Medidas.Puntuación media Cataluña (tarjeta)",
-              "nativeQueryRef": "Puntuación media Cataluña (tarjeta)"
+              "nativeQueryRef": "Media de Cataluña",
+              "displayName": "Media de Cataluña"
             }
           ]
         }

@@ -153,7 +153,7 @@ def slicer_evolucion(name, pos):
 def card(name, pos, measure, title, subtitle=None, alt=None, value_size=20):
     vis = {
         "visualType": "card",
-        "query": {"queryState": {"Values": {"projections": [proj(meas(measure))]}}},
+        "query": {"queryState": {"Values": {"projections": [proj(meas(measure), title)]}}},
         "objects": {
             "labels": [{"properties": {"fontSize": lit(f"{value_size}D"), "labelDisplayUnits": lit("1D")}}],
             "categoryLabels": [{"properties": {"show": lit("false")}}],
@@ -312,7 +312,7 @@ def page(name, display, visuals, interactions):
 
 ANIO = ("DimAnio", "Anio")
 # Aviso fijo de los tres paneles (RF15): no equiparación, 2020 sin prueba y 2021 frente a 2019 (D-11).
-AVISO = "Puntuaciones no equiparadas entre convocatorias; 2020 sin prueba (COVID-19) y 2021 se compara con 2019"
+AVISO = "Puntuaciones no equiparadas entre convocatorias; 2020 sin prueba (COVID-19) y 2021 se compara con 2019."
 # Cortes de nivel definitivos (D-08): internos del TFG, no oficiales.
 # Corto para que quepa en una línea de la caja de avisos (unos 615 px a 9 pt)
 AVISO_NIVELES = ("Niveles de logro internos del TFG (cortes 55/70/85), no los oficiales. "
@@ -445,7 +445,7 @@ def page1():
         ("p1_tarjeta_k01", "K01 Puntuación media competencia", "Media (K01)", "Competencias globales",
          "puntuación media de las competencias globales (K01)"),
         ("p1_tarjeta_k03", "K03 % alumnado nivel bajo", "Nivel bajo (K03)", "% de puntuaciones < 55",
-         "porcentaje de alumnado en nivel bajo (K03)"),
+         "porcentaje de puntuaciones globales por debajo de 55, nivel bajo (K03)"),
         ("p1_tarjeta_k06", "K06 Dispersión de resultados", "Dispersión (K06)", "Desviación típica",
          "dispersión de resultados, desviación típica (K06)"),
         ("p1_tarjeta_k10", "K10 Variación interanual", "Variación (K10)", "Frente a la anterior",
@@ -525,9 +525,9 @@ def page2():
          "diferencia entre municipios de más de 100.000 y de hasta 10.000 habitantes (K08)"),
         ("p2_tarjeta_k09", "K09 Posición del área", "Posición del área (K09)", "Elija una sola área",
          "posición del área territorial, requiere una sola área (K09)"),
-        ("p2_tarjeta_estado_k01", "Estado K01", "Estado de K01", "Área frente a Cataluña, ±1",
+        ("p2_tarjeta_estado_k01", "Estado K01", "Estado de K01", "Área frente a Cataluña, ±1 punto",
          "estado de K01 del área frente a Cataluña, umbral de 1 punto"),
-        ("p2_tarjeta_estado_k03", "Estado K03", "Estado de K03", "Área frente a Cataluña, ±2 p.p.",
+        ("p2_tarjeta_estado_k03", "Estado K03", "Estado de K03", "Área frente a Cataluña, ±2 p. p.",
          "estado de K03 del área frente a Cataluña, umbral de 2 puntos porcentuales"),
     ]
     fila_tarjetas(L, v, cards)
@@ -603,7 +603,7 @@ def page3():
          "puntuación media de Cataluña, sin filtros de contexto"),
         ("p3_tarjeta_estado_k01", "Estado K01", "Estado de K01", "±1 frente a Cataluña (sin contexto: K10)",
          "estado de K01 del contexto frente a Cataluña, umbral de 1 punto; sin contexto, variación interanual"),
-        ("p3_tarjeta_estado_k03", "Estado K03", "Estado de K03", "Frente a Cataluña, ±2 p.p.",
+        ("p3_tarjeta_estado_k03", "Estado K03", "Estado de K03", "Frente a Cataluña, ±2 p. p.",
          "estado de K03 del contexto frente a Cataluña, umbral de 2 puntos porcentuales"),
     ]
     fila_tarjetas(L, v, cards)

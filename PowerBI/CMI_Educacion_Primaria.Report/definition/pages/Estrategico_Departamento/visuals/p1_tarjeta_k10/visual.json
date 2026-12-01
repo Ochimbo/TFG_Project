@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Medidas.K10 Variación interanual (tarjeta)",
-              "nativeQueryRef": "K10 Variación interanual (tarjeta)"
+              "nativeQueryRef": "Variación (K10)",
+              "displayName": "Variación (K10)"
             }
           ]
         }

@@ -1985,9 +1985,7 @@ Para la accesibilidad (RNF05), los gráficos no usan los colores corporativos, s
 
 \subsection{Diseño final de los paneles}
 \label{sec:paneles}
-% PENDIENTE (entrega final): cuando el informe deje de cambiar, sustituir o acompañar estas figuras esquemáticas
-% por capturas reales de los tres paneles en Power BI Desktop (petición de la estudiante, 14/11/2026).
-Las Figuras~\ref{fig:panel_estrategico} a \ref{fig:panel_operativo} muestran la disposición final de cada panel. Se generan con un script a partir de los ficheros del informe, de modo que cada caja tiene la posición, el tamaño, el título y los campos del elemento visual real. La guía de uso del repositorio explica cómo se usa cada panel.
+Cada panel se presenta con dos figuras. La primera es un esquema de su disposición, generado con un script a partir de los ficheros del informe, de modo que cada caja tiene la posición, el tamaño, el título y los campos del elemento visual real. La segunda es una captura del panel en Power BI Desktop con los datos cargados, la convocatoria de 2025 y sin otros filtros. La guía de uso del repositorio explica cómo se usa cada panel.
 
 \begin{figure}[H]
 \centering
@@ -1996,7 +1994,14 @@ Las Figuras~\ref{fig:panel_estrategico} a \ref{fig:panel_operativo} muestran la 
 \label{fig:panel_estrategico}
 \end{figure}
 
-El panel estratégico (Figura~\ref{fig:panel_estrategico}) tiene los segmentadores de año y competencia y siete tarjetas: K01, K03, K06, K10 con su estado en una tarjeta propia, K12 y el alumnado evaluado. El gráfico de líneas muestra K01 de cada competencia en todas las convocatorias, y la tabla resume K01, K10 con su estado, K11 y K03 de cada competencia en la convocatoria elegida.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{imagenes/diseno/captura_estrategico.png}
+\caption{Panel estratégico en Power BI Desktop (convocatoria de 2025).}
+\label{fig:captura_estrategico}
+\end{figure}
+
+El panel estratégico (Figuras~\ref{fig:panel_estrategico} y \ref{fig:captura_estrategico}) tiene los segmentadores de año y competencia y siete tarjetas: K01, K03, K06, K10 con su estado en una tarjeta propia, K12 y el alumnado evaluado. El gráfico de líneas muestra K01 de cada competencia en todas las convocatorias, y la tabla resume K01, K10 con su estado, K11 y K03 de cada competencia en la convocatoria elegida.
 
 \begin{figure}[H]
 \centering
@@ -2005,7 +2010,14 @@ El panel estratégico (Figura~\ref{fig:panel_estrategico}) tiene los segmentador
 \label{fig:panel_tactico}
 \end{figure}
 
-El panel táctico (Figura~\ref{fig:panel_tactico}) añade los segmentadores de área territorial y de género. Las tarjetas muestran las brechas (K04, K05 y K08), la posición del área (K09) y el estado de K01 y K03 del área frente a Cataluña. Las barras ordenan las áreas por su desviación respecto a Cataluña (K07), con la puntuación media y la posición en la descripción emergente. La matriz cruza el área con la titularidad, y el gráfico de evolución agrupa las áreas en series comparables.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{imagenes/diseno/captura_tactico.png}
+\caption{Panel táctico en Power BI Desktop (convocatoria de 2025).}
+\label{fig:captura_tactico}
+\end{figure}
+
+El panel táctico (Figuras~\ref{fig:panel_tactico} y \ref{fig:captura_tactico}) añade los segmentadores de área territorial y de género. Las tarjetas muestran las brechas (K04, K05 y K08), la posición del área (K09) y el estado de K01 y K03 del área frente a Cataluña. Las barras ordenan las áreas por su desviación respecto a Cataluña (K07), con la puntuación media y la posición en la descripción emergente. La matriz cruza el área con la titularidad, y el gráfico de evolución agrupa las áreas en series comparables.
 
 \begin{figure}[H]
 \centering
@@ -2014,7 +2026,14 @@ El panel táctico (Figura~\ref{fig:panel_tactico}) añade los segmentadores de �
 \label{fig:panel_operativo}
 \end{figure}
 
-El panel operativo (Figura~\ref{fig:panel_operativo}) es el que tiene más segmentadores, porque el contexto del centro necesita tres (área, titularidad y hábitat) además del año y la competencia. Las tarjetas comparan K01 del contexto con la media de Cataluña, con la desviación (K07) y el estado de K01 y K03. Los gráficos muestran K02 por subcompetencia, la distribución por nivel de logro y la evolución del contexto frente a la de Cataluña.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{imagenes/diseno/captura_operativo.png}
+\caption{Panel operativo en Power BI Desktop (convocatoria de 2025).}
+\label{fig:captura_operativo}
+\end{figure}
+
+El panel operativo (Figuras~\ref{fig:panel_operativo} y \ref{fig:captura_operativo}) es el que tiene más segmentadores, porque el contexto del centro necesita tres (área, titularidad y hábitat) además del año y la competencia. Las tarjetas comparan K01 del contexto con la media de Cataluña, con la desviación (K07) y el estado de K01 y K03. Los gráficos muestran K02 por subcompetencia, la distribución por nivel de logro y la evolución del contexto frente a la de Cataluña.
 
 El diseño final cambia el prototipo en los puntos siguientes. Todos se deben a lo que se aprendió al construir las medidas y al revisar el informe con los requisitos:
 \begin{enumerate}
@@ -2217,7 +2236,7 @@ Cuando se guarda el proyecto desde Power BI Desktop, el programa reescribe algun
 \chapter{Validación y pruebas}
 \label{cap:validacion_pruebas}
 Este capítulo aplica los métodos de validación de la Sección~\ref{sec:validacion} y los métodos de evaluación de las fichas de los requisitos no funcionales (Sección~\ref{sec:requisitos}). Las comprobaciones son de dos tipos. Las automáticas se ejecutan con scripts sobre el fichero de datos y sobre los ficheros del proyecto, y se repiten después de cada cambio. Las manuales necesitan Power BI Desktop o usuarios reales: la medición del rendimiento, la prueba de usabilidad y algunas pruebas de carga. Los resultados automáticos que se citan corresponden a la ejecución del 20 de noviembre de 2026.
-% PENDIENTE (entrega final): completar los resultados manuales (10.3 rendimiento, 10.4 prueba con usuarios y simulador de daltonismo) y actualizar la Tabla tab:cumplimiento_rnf.
+% PENDIENTE (entrega final): completar los resultados manuales (10.3 rendimiento, 10.4 prueba con usuarios) y actualizar la Tabla tab:cumplimiento_rnf.
 
 \section{Pruebas de la ETL y del modelo}
 \label{sec:val_etl}
@@ -2308,8 +2327,8 @@ La usabilidad (RNF02) se evalúa con una prueba con al menos cinco usuarios de p
 Los otros tres requisitos de usabilidad se comprueban sin usuarios:
 \begin{itemize}
     \item \textbf{Un panel por pantalla (RNF03):} las tres páginas miden 1280 $\times$ 720 píxeles y todos los elementos visuales quedan dentro, con el borde derecho más alejado en el píxel 1264 y el inferior en el 708. El generador guarda las páginas con la vista ajustada a la página, de modo que el panel completo cabe en la ventana sin barras de desplazamiento.
-    \item \textbf{Idioma y nombres oficiales (RNF04):} toda la interfaz está en castellano, y las competencias y las áreas usan los nombres de los informes oficiales. La revisión de todos los textos con la lista de comprobación se hará sobre la versión final de los paneles.
-    \item \textbf{Accesibilidad (RNF05):} el informe usa un tema propio con los colores de la web del Departament d'Educació. Sobre el fondo blanco de los elementos visuales, el texto principal (\#333333) tiene una razón de contraste de 12,6:1 y los subtítulos (\#666666), de 5,7:1. El texto blanco de las cabeceras llega a 6,5:1 sobre el rojo \#BF0000. En la caja del aviso, de fondo \#FDF2F2, el texto llega a 11,5:1, el título \guillemotleft{}Avisos\guillemotright{} en granate (\#7A0000) a 10,5:1 y la nota en gris, a 5,2:1. Todas superan el mínimo de 4,5:1 de WCAG 2.1 \cite{w3c_wcag21}. Los gráficos no usan los colores corporativos, sino una paleta de ocho colores con un contraste de 3:1 o más sobre blanco, el mínimo de WCAG 2.1 para los elementos gráficos. Con una simulación de protanopía, deuteranopía y tritanopía, la diferencia de color entre dos cualesquiera de ellos ($\Delta E$ en CIELAB) es de 16 o más. Las líneas de los gráficos de evolución llevan marcadores, el estado de los KPIs se lee por el símbolo y la palabra, los niveles de logro usan una paleta apta para daltonismo y cada elemento visual tiene un texto alternativo. Falta revisar capturas de los tres paneles con un simulador de daltonismo.
+    \item \textbf{Idioma y nombres oficiales (RNF04):} toda la interfaz está en castellano, y las competencias y las áreas usan los nombres de los informes oficiales. El 1 de diciembre de 2026 se revisaron todos los textos de la versión final de los 51 elementos visuales: títulos, subtítulos, avisos, textos alternativos, nombres de los campos y valores que muestran los segmentadores y las leyendas. La lista de comprobación tenía cinco puntos: idioma, nombres oficiales, unidades, abreviaturas y coherencia entre el subtítulo y el texto alternativo de cada elemento. La revisión encontró cinco errores, que se corrigieron: al pasar el ratón sobre una tarjeta aparecía el nombre interno de su medida, al aviso le faltaba el punto final, «p.p.» se escribía sin el espacio que pide la RAE, un subtítulo de estado no indicaba la unidad del umbral y el texto alternativo de la tarjeta de K03 hablaba de alumnado mientras el subtítulo hablaba de puntuaciones. Los nombres de las áreas se mantienen en catalán, como en la fuente, porque son nombres propios. La subcompetencia «Espacio, medida y datos» abrevia el nombre oficial, «Espacio, medida y representación gráfica de datos», para que quepa en los gráficos. El aviso habla de niveles «internos del TFG» a propósito, para dejar claro que el cuadro de mando es un trabajo académico y no una herramienta oficial del Departament d'Educació.
+    \item \textbf{Accesibilidad (RNF05):} el informe usa un tema propio con los colores de la web del Departament d'Educació. Sobre el fondo blanco de los elementos visuales, el texto principal (\#333333) tiene una razón de contraste de 12,6:1 y los subtítulos (\#666666), de 5,7:1. El texto blanco de las cabeceras llega a 6,5:1 sobre el rojo \#BF0000. En la caja del aviso, de fondo \#FDF2F2, el texto llega a 11,5:1, el título \guillemotleft{}Avisos\guillemotright{} en granate (\#7A0000) a 10,5:1 y la nota en gris, a 5,2:1. Todas superan el mínimo de 4,5:1 de WCAG 2.1 \cite{w3c_wcag21}. Los gráficos no usan los colores corporativos, sino una paleta de ocho colores con un contraste de 3:1 o más sobre blanco, el mínimo de WCAG 2.1 para los elementos gráficos. Con una simulación de protanopía, deuteranopía y tritanopía, la diferencia de color entre dos cualesquiera de ellos ($\Delta E$ en CIELAB) es de 16 o más. Las líneas de los gráficos de evolución llevan marcadores, el estado de los KPIs se lee por el símbolo y la palabra, los niveles de logro usan una paleta apta para daltonismo y cada elemento visual tiene un texto alternativo. Por último, las capturas de los tres paneles (Figuras~\ref{fig:captura_estrategico} a \ref{fig:captura_operativo}) se pasaron por un simulador de protanopía, deuteranopía y tritanopía con las matrices de Machado, Oliveira y Fernandes \cite{machado2009daltonismo}. En los tres casos se distinguen los cuatro niveles de logro, las dos líneas del panel operativo y las seis competencias del panel estratégico, y el estado de los KPIs se sigue leyendo por el símbolo y la palabra. El caso más difícil es el gráfico de evolución del panel táctico, con ocho series: con protanopía y deuteranopía, algunos pares de series se diferencian sobre todo por la luminosidad. Para esos casos, la descripción emergente de cada punto indica el nombre de la serie.
 \end{itemize}
 
 \section{Cumplimiento de los requisitos}
@@ -2326,8 +2345,8 @@ La Tabla~\ref{tab:cumplimiento_rnf} indica el estado de cada requisito no funcio
 RNF01 & Pendiente & Medición con el analizador de rendimiento (Sección~\ref{sec:val_rendimiento}). \\ \addlinespace
 RNF02 & Pendiente & Prueba con usuarios y cuestionario SUS (Sección~\ref{sec:val_usabilidad}). \\ \addlinespace
 RNF03 & Cumple & Lienzo de 1280 $\times$ 720 con todos los elementos dentro. \\ \addlinespace
-RNF04 & Pendiente & Revisión de los textos con la lista de comprobación. \\ \addlinespace
-RNF05 & Cumple en parte & Contraste de 5,3:1 o más en los textos del informe, colores de los gráficos con 3:1 o más sobre blanco y distinguibles con daltonismo simulado, y estado legible sin color; falta la revisión de los paneles con el simulador. \\ \addlinespace
+RNF04 & Cumple & Revisión de los textos de los 51 elementos visuales con la lista de comprobación; se corrigieron los cinco errores encontrados. \\ \addlinespace
+RNF05 & Cumple & Contraste de 5,2:1 o más en los textos del informe, colores de los gráficos con 3:1 o más sobre blanco y distinguibles con daltonismo simulado, estado legible sin color y capturas de los tres paneles revisadas con el simulador. \\ \addlinespace
 RNF06 & Cumple & 72 de 72 medias a menos de 0,5 puntos de las oficiales, con un máximo de 0,30 (Sección~\ref{sec:val_kpis}). \\ \addlinespace
 RNF07 & Cumple & Reglas documentadas en el informe de calidad y reproducidas por la réplica y las 31 pruebas. \\ \addlinespace
 RNF08 & Cumple & El código de alumno no se carga en el modelo; solo se guarda si existía (\texttt{TieneCodigoAlumno}), y ningún panel muestra identificadores. \\ \addlinespace

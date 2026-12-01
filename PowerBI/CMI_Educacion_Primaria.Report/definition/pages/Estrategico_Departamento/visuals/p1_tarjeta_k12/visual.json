@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Medidas.K12 % competencias que mejoran (tarjeta)",
-              "nativeQueryRef": "K12 % competencias que mejoran (tarjeta)"
+              "nativeQueryRef": "Mejoran (K12)",
+              "displayName": "Mejoran (K12)"
             }
           ]
         }

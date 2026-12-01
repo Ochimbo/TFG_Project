@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Medidas.K05 Brecha pública - privada (tarjeta)",
-              "nativeQueryRef": "K05 Brecha pública - privada (tarjeta)"
+              "nativeQueryRef": "Pública - privada (K05)",
+              "displayName": "Pública - privada (K05)"
             }
           ]
         }

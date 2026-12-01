@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Medidas.K03 % alumnado nivel bajo (tarjeta)",
-              "nativeQueryRef": "K03 % alumnado nivel bajo (tarjeta)"
+              "nativeQueryRef": "Nivel bajo (K03)",
+              "displayName": "Nivel bajo (K03)"
             }
           ]
         }
@@ -115,7 +116,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tarjeta: porcentaje de alumnado en nivel bajo (K03)'"
+                  "Value": "'Tarjeta: porcentaje de puntuaciones globales por debajo de 55, nivel bajo (K03)'"
                 }
               }
             }

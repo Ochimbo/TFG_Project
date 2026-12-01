@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Medidas.K04 Brecha de género (Niños - Niñas) (tarjeta)",
-              "nativeQueryRef": "K04 Brecha de género (Niños - Niñas) (tarjeta)"
+              "nativeQueryRef": "Brecha de género (K04)",
+              "displayName": "Brecha de género (K04)"
             }
           ]
         }

@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Medidas.K08 Diferencia urbano - rural (tarjeta)",
-              "nativeQueryRef": "K08 Diferencia urbano - rural (tarjeta)"
+              "nativeQueryRef": "Urbano - rural (K08)",
+              "displayName": "Urbano - rural (K08)"
             }
           ]
         }

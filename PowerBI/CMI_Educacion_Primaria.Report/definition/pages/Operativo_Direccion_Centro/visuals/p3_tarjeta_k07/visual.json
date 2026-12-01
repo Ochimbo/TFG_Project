@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Medidas.K07 Desviación respecto a Cataluña (tarjeta)",
-              "nativeQueryRef": "K07 Desviación respecto a Cataluña (tarjeta)"
+              "nativeQueryRef": "Diferencia con Cataluña (K07)",
+              "displayName": "Diferencia con Cataluña (K07)"
             }
           ]
         }
