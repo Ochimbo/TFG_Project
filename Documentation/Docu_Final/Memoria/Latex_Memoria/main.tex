@@ -28,6 +28,7 @@
 \usepackage{multirow} % Celdas combinadas
 \usepackage{float}    % Posición exacta de tablas con [H]
 \usepackage{longtable} % Tablas que continúan en la página siguiente
+\usepackage{pdfpages} % Cuadernillos de la prueba con usuarios en el Anexo B
 \usepackage{placeins} % \FloatBarrier: las fichas de casos de uso no pasan del apartado siguiente
 \usepackage{amsmath, amssymb} % Símbolos matemáticos
 \usepackage{csquotes}
@@ -2278,7 +2279,7 @@ Los ficheros del proyecto se comprueban con las bibliotecas y los esquemas ofici
 Las reglas de limpieza se pueden reproducir (RNF07): cada una está en el informe de calidad con las filas a las que afecta, la réplica las aplica con otra implementación y las pruebas de la Tabla~\ref{tab:pruebas} comprueban su efecto.
 
 La detención de la carga (RF05) se comprueba con una prueba negativa en Power BI Desktop: en una copia del fichero se cambia una puntuación por un valor no válido, como \texttt{150,00} o \texttt{abc}, y la actualización debe fallar con el mensaje de la regla R02 y el identificador del registro.
-La prueba se hizo el 1 de diciembre de 2026 con una copia de \texttt{Datos.csv} en la que solo cambia la puntuación PCAT del primer registro, de \texttt{87,70} a \texttt{150,00}. La actualización falla en las tres consultas que leen la ETL compartida (DimAnio, FactEvaluacion y FactPuntuacion) con el mismo mensaje: \guillemotleft{}La columna PCAT contiene «150,00», que no es un número es-ES dentro de [0, 100]. (EvaluacionID 1)\guillemotright{}. El mensaje indica la regla, la columna, el valor y el registro, y los paneles conservan los datos de la última carga correcta, así que no se carga nada a medias.
+La prueba se hizo el 1 de diciembre de 2026 con una copia de \texttt{Datos.csv} en la que solo cambia la puntuación PCAT del primer registro, de \texttt{87,70} a \texttt{150,00}. La actualización falla en las tres consultas que leen la ETL compartida (DimAnio, FactEvaluacion y FactPuntuacion) con el mismo mensaje: \guillemotleft{}La columna PCAT contiene \guillemotleft{}150,00\guillemotright{}, que no es un número es-ES dentro de [0, 100]. (EvaluacionID 1)\guillemotright{}. El mensaje indica la regla, la columna, el valor y el registro, y los paneles conservan los datos de la última carga correcta, así que no se carga nada a medias.
 
 \section{Exactitud de los KPIs}
 \label{sec:val_kpis}
@@ -2321,13 +2322,39 @@ El diseño ya reduce el trabajo de cada consulta. Los datos están importados en
 
 \section{Usabilidad y accesibilidad}
 \label{sec:val_usabilidad}
-La usabilidad (RNF02) se evalúa con una prueba con al menos cinco usuarios de perfiles parecidos a los tres destinatarios del CMI. Cada usuario hace en cada panel las tareas de los casos de uso (por ejemplo, comparar un área con Cataluña o encontrar la competencia que más ha bajado) y al terminar responde el cuestionario SUS \cite{brooke1996sus}. El criterio es una puntuación media de 68 o más. La prueba se completa con una evaluación heurística de los tres paneles \cite{nielsen1993usability}.
-% PENDIENTE: resultados de la prueba con usuarios (puntuación SUS, tareas completadas, problemas encontrados).
+\subsection{Diseño de la prueba con usuarios}
+\label{sec:val_diseno_prueba}
+La usabilidad (RNF02) se evalúa con una prueba moderada con al menos cinco usuarios de perfiles parecidos a los tres destinatarios del CMI. Cada sesión es individual, dura unos 30 minutos y se hace en Power BI Desktop con la convocatoria de 2025 seleccionada. Tiene cinco partes: el consentimiento y un cuestionario inicial sobre el perfil y la experiencia del participante, una presentación breve de los paneles, las tareas, los cuestionarios finales y unas preguntas abiertas. El material completo está en el Anexo~\ref{anexo:sus}: el cuadernillo del participante y el de la moderadora, con el guion y las respuestas esperadas.
 
+Las tareas son nueve, tres por panel, y salen de los casos de uso: por ejemplo, encontrar la competencia que más ha bajado respecto a la convocatoria anterior (CU02), el área más alejada de la media de Cataluña (CU03 y CU07) o la subcompetencia con la puntuación más baja (CU08). La última comprueba que el año seleccionado se mantiene al cambiar de panel (CU10). Cada tarea tiene una respuesta esperada, sacada de la validación independiente, y se registra como completada, completada con ayuda o no completada, junto con el tiempo que lleva. El participante dice en voz alta lo que piensa mientras la hace, y las dudas y los errores se anotan como problemas de usabilidad del panel.
+
+Se usan tres instrumentos estándar:
+\begin{itemize}
+    \item \textbf{SEQ} (\textit{Single Ease Question}): después de cada tarea, el participante valora su dificultad de 1 (muy difícil) a 7 (muy fácil) \cite{sauro2009seq}. Sirve para localizar las tareas, y por tanto los paneles, que más cuestan.
+    \item \textbf{SUS} (\textit{System Usability Scale}): al terminar todas las tareas, el participante indica de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo) su acuerdo con diez afirmaciones sobre el cuadro de mando \cite{brooke1996sus}. Las impares son positivas y las pares, negativas, para que no se responda siempre lo mismo sin leer. Es el instrumento del criterio de aceptación.
+    \item \textbf{Escala de adjetivos}: una valoración global en siete niveles, de \guillemotleft{}la peor imaginable\guillemotright{} a \guillemotleft{}la mejor imaginable\guillemotright{}, que se responde junto con el SUS y ayuda a interpretar su puntuación \cite{bangor2009adjective}.
+\end{itemize}
+Las traducciones al castellano son propias. En el SUS se ha cambiado \guillemotleft{}sistema\guillemotright{} por \guillemotleft{}cuadro de mando\guillemotright{} y se han mantenido el orden y el sentido de cada afirmación, porque la puntuación depende de ellos.
+
+\textbf{Cálculo de la puntuación SUS.} Cada respuesta $r_i$, de 1 a 5, se convierte en una contribución de 0 a 4: $r_i - 1$ en las afirmaciones impares y $5 - r_i$ en las pares. La suma de las diez contribuciones, de 0 a 40, se multiplica por 2,5:
+\[
+\text{SUS} = 2{,}5 \times \Big( \sum_{i \in \{1,3,5,7,9\}} (r_i - 1) + \sum_{i \in \{2,4,6,8,10\}} (5 - r_i) \Big)
+\]
+El resultado va de 0 a 100. No es un porcentaje, y las afirmaciones no se interpretan por separado: solo la puntuación total tiene sentido \cite{brooke1996sus}. Si un participante deja una afirmación sin responder, se le asigna el valor central (3). Por ejemplo, un participante que responde 4 a todas las afirmaciones impares y 2 a todas las pares obtiene $2{,}5 \times (5 \times 3 + 5 \times 3) = 75$ puntos.
+
+El RNF02 se cumple si la media del SUS de todos los participantes es de 68 o más. Para cada participante se calculan además el número de tareas completadas sin ayuda y la media de la SEQ, que no forman parte del criterio pero ayudan a explicar el resultado. La prueba se completa con una evaluación heurística de los tres paneles \cite{nielsen1993usability}.
+
+\subsection{Resultados de la prueba con usuarios}
+\label{sec:val_resultados_prueba}
+% PENDIENTE: tabla con, para cada participante, perfil, tareas completadas sin ayuda (de 9), SEQ medio, SUS y valoración global,
+% y la fila de la media; después, conclusiones: si se cumple el RNF02 y los problemas encontrados por panel.
+
+\subsection{Otros requisitos de usabilidad y accesibilidad}
+\label{sec:val_otros_usabilidad}
 Los otros tres requisitos de usabilidad se comprueban sin usuarios:
 \begin{itemize}
     \item \textbf{Un panel por pantalla (RNF03):} las tres páginas miden 1280 $\times$ 720 píxeles y todos los elementos visuales quedan dentro, con el borde derecho más alejado en el píxel 1264 y el inferior en el 708. El generador guarda las páginas con la vista ajustada a la página, de modo que el panel completo cabe en la ventana sin barras de desplazamiento.
-    \item \textbf{Idioma y nombres oficiales (RNF04):} toda la interfaz está en castellano, y las competencias y las áreas usan los nombres de los informes oficiales. El 1 de diciembre de 2026 se revisaron todos los textos de la versión final de los 51 elementos visuales: títulos, subtítulos, avisos, textos alternativos, nombres de los campos y valores que muestran los segmentadores y las leyendas. La lista de comprobación tenía cinco puntos: idioma, nombres oficiales, unidades, abreviaturas y coherencia entre el subtítulo y el texto alternativo de cada elemento. La revisión encontró cinco errores, que se corrigieron: al pasar el ratón sobre una tarjeta aparecía el nombre interno de su medida, al aviso le faltaba el punto final, «p.p.» se escribía sin el espacio que pide la RAE, un subtítulo de estado no indicaba la unidad del umbral y el texto alternativo de la tarjeta de K03 hablaba de alumnado mientras el subtítulo hablaba de puntuaciones. Los nombres de las áreas se mantienen en catalán, como en la fuente, porque son nombres propios. La subcompetencia «Espacio, medida y datos» abrevia el nombre oficial, «Espacio, medida y representación gráfica de datos», para que quepa en los gráficos. El aviso habla de niveles «internos del TFG» a propósito, para dejar claro que el cuadro de mando es un trabajo académico y no una herramienta oficial del Departament d'Educació.
+    \item \textbf{Idioma y nombres oficiales (RNF04):} toda la interfaz está en castellano, y las competencias y las áreas usan los nombres de los informes oficiales. El 1 de diciembre de 2026 se revisaron todos los textos de la versión final de los 51 elementos visuales: títulos, subtítulos, avisos, textos alternativos, nombres de los campos y valores que muestran los segmentadores y las leyendas. La lista de comprobación tenía cinco puntos: idioma, nombres oficiales, unidades, abreviaturas y coherencia entre el subtítulo y el texto alternativo de cada elemento. La revisión encontró cinco errores, que se corrigieron: al pasar el ratón sobre una tarjeta aparecía el nombre interno de su medida, al aviso le faltaba el punto final, \guillemotleft{}p.p.\guillemotright{} se escribía sin el espacio que pide la RAE, un subtítulo de estado no indicaba la unidad del umbral y el texto alternativo de la tarjeta de K03 hablaba de alumnado mientras el subtítulo hablaba de puntuaciones. Los nombres de las áreas se mantienen en catalán, como en la fuente, porque son nombres propios. La subcompetencia \guillemotleft{}Espacio, medida y datos\guillemotright{} abrevia el nombre oficial, \guillemotleft{}Espacio, medida y representación gráfica de datos\guillemotright{}, para que quepa en los gráficos. El aviso habla de niveles \guillemotleft{}internos del TFG\guillemotright{} a propósito, para dejar claro que el cuadro de mando es un trabajo académico y no una herramienta oficial del Departament d'Educació.
     \item \textbf{Accesibilidad (RNF05):} el informe usa un tema propio con los colores de la web del Departament d'Educació. Sobre el fondo blanco de los elementos visuales, el texto principal (\#333333) tiene una razón de contraste de 12,6:1 y los subtítulos (\#666666), de 5,7:1. El texto blanco de las cabeceras llega a 6,5:1 sobre el rojo \#BF0000. En la caja del aviso, de fondo \#FDF2F2, el texto llega a 11,5:1, el título \guillemotleft{}Avisos\guillemotright{} en granate (\#7A0000) a 10,5:1 y la nota en gris, a 5,2:1. Todas superan el mínimo de 4,5:1 de WCAG 2.1 \cite{w3c_wcag21}. Los gráficos no usan los colores corporativos, sino una paleta de ocho colores con un contraste de 3:1 o más sobre blanco, el mínimo de WCAG 2.1 para los elementos gráficos. Con una simulación de protanopía, deuteranopía y tritanopía, la diferencia de color entre dos cualesquiera de ellos ($\Delta E$ en CIELAB) es de 16 o más. Las líneas de los gráficos de evolución llevan marcadores, el estado de los KPIs se lee por el símbolo y la palabra, los niveles de logro usan una paleta apta para daltonismo y cada elemento visual tiene un texto alternativo. Por último, las capturas de los tres paneles (Figuras~\ref{fig:captura_estrategico} a \ref{fig:captura_operativo}) se pasaron por un simulador de protanopía, deuteranopía y tritanopía con las matrices de Machado, Oliveira y Fernandes \cite{machado2009daltonismo}. En los tres casos se distinguen los cuatro niveles de logro, las dos líneas del panel operativo y las seis competencias del panel estratégico, y el estado de los KPIs se sigue leyendo por el símbolo y la palabra. El caso más difícil es el gráfico de evolución del panel táctico, con ocho series: con protanopía y deuteranopía, algunos pares de series se diferencian sobre todo por la luminosidad. Para esos casos, la descripción emergente de cada punto indica el nombre de la serie.
 \end{itemize}
 
@@ -2598,5 +2625,23 @@ def test_rotaciones_control_negativo_sin_corregir():
                            f"el test de rotación no discrimina")
 \end{verbatim}
 \endgroup
+
+% ------------------------------------------
+% ANEXO: MATERIAL DE LA PRUEBA CON USUARIOS
+% ------------------------------------------
+% Los cuadernillos se generan en Documentation/Docu_Final/Prueba_usuarios (compilar.sh) y se insertan aquí tal cual.
+\chapter{Material de la prueba con usuarios}
+\label{anexo:sus}
+Este anexo reproduce los dos cuadernillos de la prueba con usuarios descrita en la Sección~\ref{sec:val_diseno_prueba}, tal como se imprimen. Sus fuentes están en la carpeta \texttt{Prueba\_usuarios} de \texttt{Documentation/Docu\_Final}, en el repositorio.
+\begin{itemize}
+    \item \textbf{Cuadernillo del participante} (Sección~\ref{sec:anexo_participante}): hoja de información y consentimiento, cuestionario inicial, dificultad de cada tarea (SEQ), cuestionario SUS con la valoración global y preguntas abiertas. Se imprime una copia por participante.
+    \item \textbf{Cuadernillo de la moderadora} (Sección~\ref{sec:anexo_moderadora}): guion de la sesión, tareas con sus respuestas esperadas, hoja de registro, hoja de puntuación del SUS y resumen de los resultados. No se entrega al participante.
+\end{itemize}
+
+\includepdf[pages=1, scale=0.74, offset=0 -1.2cm, frame, pagecommand={\section{Cuadernillo del participante}\label{sec:anexo_participante}}]{../../Prueba_usuarios/Prueba_usuarios_participante.pdf}
+\includepdf[pages=2-, scale=0.8, frame, pagecommand={}]{../../Prueba_usuarios/Prueba_usuarios_participante.pdf}
+
+\includepdf[pages=1, scale=0.74, offset=0 -1.2cm, frame, pagecommand={\section{Cuadernillo de la moderadora}\label{sec:anexo_moderadora}}]{../../Prueba_usuarios/Prueba_usuarios_moderadora.pdf}
+\includepdf[pages=2-, scale=0.8, frame, pagecommand={}]{../../Prueba_usuarios/Prueba_usuarios_moderadora.pdf}
 
 \end{document}

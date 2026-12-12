@@ -1,0 +1,112 @@
+% Cuadernillo del participante: se imprime una copia por participante.
+\documentclass[11pt, a4paper]{article}
+\input{comun}
+\fancyfoot[L]{\footnotesize Cuadernillo del participante}
+\fancyfoot[R]{\footnotesize Página \thepage{} de \pageref{LastPage}}
+\begin{document}
+
+% ---------------- Hoja 1: información y consentimiento ----------------
+\titulo{Hoja de información y consentimiento}{\estudio}
+
+Esta prueba forma parte del Trabajo de Final de Grado \textit{Diseño e implementación de un cuadro de mando integral para el soporte a la toma de decisiones en el sistema de educación primaria de Cataluña}, de la Facultad de Informática de Barcelona (UPC).
+
+\textbf{Objetivo.} Evaluar si el cuadro de mando es fácil de usar. Se evalúa el cuadro de mando, no a usted: si algo le resulta difícil, es un problema del diseño y nos ayuda a mejorarlo.
+
+\textbf{Qué hará.} La sesión dura unos 30 minutos. Hará algunas tareas en el cuadro de mando mientras dice en voz alta lo que piensa, y al final responderá unos cuestionarios breves.
+
+\textbf{Sus datos.} No se graba la sesión ni se recoge su nombre. Sus respuestas se identifican solo con un código de participante y se usarán únicamente de forma agregada en la memoria del TFG.
+
+\textbf{Participación voluntaria.} Puede dejar la prueba en cualquier momento sin dar explicaciones.
+
+\vspace{3ex}
+\begin{tabularx}{\textwidth}{@{} X @{}}
+\toprule
+\casilla\ He leído la información anterior y acepto participar en la prueba. \\[2ex]
+\codigo \\[3ex]
+Firma: \linea{7cm} \\ \bottomrule
+\end{tabularx}
+
+\newpage
+% ---------------- Hoja 2: cuestionario inicial ----------------
+\titulo{Cuestionario inicial}{\estudio}
+\codigo
+
+\vspace{2ex}
+\begin{enumerate}[leftmargin=*, itemsep=3ex]
+    \item ¿Con qué perfil se identifica más?\par
+    \casilla\ Gestión del Departamento de Educación (estratégico)\par
+    \casilla\ Inspección o coordinación territorial (táctico)\par
+    \casilla\ Dirección o equipo de un centro educativo (operativo)\par
+    \casilla\ Otro: \linea{6cm}
+    \item ¿Ha usado alguna vez Power BI u otra herramienta de cuadros de mando?\par
+    \casilla\ Nunca\qquad \casilla\ Alguna vez\qquad \casilla\ Habitualmente
+    \item ¿Ha consultado alguna vez los informes de resultados de las competencias básicas?\par
+    \casilla\ Nunca\qquad \casilla\ Alguna vez\qquad \casilla\ Habitualmente
+    \item ¿Con qué frecuencia trabaja con datos o indicadores en su trabajo o sus estudios?\par
+    \casilla\ Casi nunca\qquad \casilla\ Cada mes\qquad \casilla\ Cada semana\qquad \casilla\ A diario
+\end{enumerate}
+
+\newpage
+% ---------------- Hoja 3: dificultad de cada tarea (SEQ) ----------------
+\titulo{Dificultad de cada tarea}{\estudio}
+\codigo
+
+\vspace{1ex}
+Después de cada tarea, responda: \textbf{En general, ¿le ha resultado fácil o difícil hacer esta tarea?} Marque una sola casilla por tarea.
+
+\vspace{1ex}
+\begin{tabularx}{\textwidth}{@{} X *{7}{>{\centering\arraybackslash}p{0.95cm}} @{}}
+\toprule
+ & \multicolumn{7}{>{\centering\arraybackslash}p{8.3cm}}{\footnotesize Muy difícil \hfill Muy fácil} \\
+\textbf{Tarea} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} \\ \midrule
+Tarea 1 & \casilla & \casilla & \casilla & \casilla & \casilla & \casilla & \casilla \\[1.2ex]
+Tarea 2 & \casilla & \casilla & \casilla & \casilla & \casilla & \casilla & \casilla \\[1.2ex]
+Tarea 3 & \casilla & \casilla & \casilla & \casilla & \casilla & \casilla & \casilla \\[1.2ex]
+Tarea 4 & \casilla & \casilla & \casilla & \casilla & \casilla & \casilla & \casilla \\[1.2ex]
+Tarea 5 & \casilla & \casilla & \casilla & \casilla & \casilla & \casilla & \casilla \\[1.2ex]
+Tarea 6 & \casilla & \casilla & \casilla & \casilla & \casilla & \casilla & \casilla \\[1.2ex]
+Tarea 7 & \casilla & \casilla & \casilla & \casilla & \casilla & \casilla & \casilla \\[1.2ex]
+Tarea 8 & \casilla & \casilla & \casilla & \casilla & \casilla & \casilla & \casilla \\[1.2ex]
+Tarea 9 & \casilla & \casilla & \casilla & \casilla & \casilla & \casilla & \casilla \\ \bottomrule
+\end{tabularx}
+
+\newpage
+% ---------------- Hoja 4: SUS y valoración global ----------------
+\titulo{Cuestionario sobre el cuadro de mando}{\estudio}
+\codigo
+
+\vspace{1ex}
+Piense en el cuadro de mando que acaba de usar. Marque una casilla en cada afirmación según su grado de acuerdo, de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo). Responda a todas las afirmaciones y con su primera impresión, sin pensarlo demasiado. Si no sabe qué responder a alguna, marque el 3.
+
+\vspace{1ex}
+\tablasus
+
+\vspace{4ex}
+\textbf{En conjunto, ¿cómo calificaría la facilidad de uso de este cuadro de mando?} Marque una sola opción.
+
+\vspace{1ex}
+\begin{tabularx}{\textwidth}{@{} *{7}{>{\centering\arraybackslash}X} @{}}
+\toprule
+\casilla & \casilla & \casilla & \casilla & \casilla & \casilla & \casilla \\
+\footnotesize La peor imaginable & \footnotesize Pésima & \footnotesize Mala & \footnotesize Aceptable & \footnotesize Buena & \footnotesize Excelente & \footnotesize La mejor imaginable \\ \bottomrule
+\end{tabularx}
+
+\newpage
+% ---------------- Hoja 5: preguntas abiertas ----------------
+\titulo{Comentarios}{\estudio}
+\codigo
+
+\vspace{2ex}
+\textbf{1. ¿Qué es lo que más le ha gustado o le ha resultado más útil del cuadro de mando?}
+\lineas{4}
+\textbf{2. ¿Qué le ha resultado más difícil o confuso?}
+\lineas{4}
+\textbf{3. ¿Echa en falta alguna información o alguna función para su trabajo?}
+\lineas{4}
+\textbf{4. ¿Cambiaría algo para que el cuadro de mando fuera más fácil de usar?}
+\lineas{4}
+
+\vfill
+\begin{center}\large Muchas gracias por su participación.\end{center}
+
+\end{document}

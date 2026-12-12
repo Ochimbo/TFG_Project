@@ -1,0 +1,147 @@
+% Cuadernillo de la moderadora: el guion y las tareas se imprimen una vez;
+% la hoja de registro y la de puntuación, una por participante.
+\documentclass[11pt, a4paper]{article}
+\input{comun}
+\fancyfoot[L]{\footnotesize Cuadernillo de la moderadora — no entregar al participante}
+\fancyfoot[R]{\footnotesize Página \thepage{} de \pageref{LastPage}}
+\newcommand{\paso}[2]{\item \textbf{#1} #2}
+\begin{document}
+
+% ---------------- Guion de la sesión ----------------
+\titulo{Guion de la sesión}{\estudio}
+
+\textbf{Antes de cada sesión}
+\begin{itemize}[leftmargin=*, label=\casilla]
+    \item Proyecto abierto en Power BI Desktop, con los datos actualizados y en el panel estratégico.
+    \item Convocatoria de 2025 seleccionada y el resto de filtros sin tocar.
+    \item Cuadernillo del participante impreso y código asignado (P01, P02…).
+    \item Hoja de registro y cronómetro preparados.
+\end{itemize}
+
+\textbf{Durante la sesión (unos 30 minutos)}
+\begin{itemize}[leftmargin=*, label=\casilla, itemsep=0.8ex]
+    \paso{Bienvenida y consentimiento (3 min).}{Explicar el objetivo, insistir en que se evalúa el cuadro de mando y no a la persona, y firmar la hoja 1 del cuadernillo.}
+    \paso{Cuestionario inicial (2 min).}{Hoja 2 del cuadernillo.}
+    \paso{Presentación (3 min).}{Mostrar los tres paneles y los segmentadores, sin hacer ninguna de las tareas.}
+    \paso{Tareas (15 min).}{Leer cada tarea en voz alta (página siguiente) y pedir que piense en voz alta. Antes de cada tarea, restablecer los filtros del informe. Ayudar solo si se bloquea, y anotarlo. Después de cada tarea, el participante marca la dificultad en la hoja 3.}
+    \paso{Cuestionarios finales (5 min).}{Hojas 4 y 5 del cuadernillo: SUS, valoración global y comentarios. No comentar las respuestas.}
+    \paso{Cierre (2 min).}{Agradecer la participación y resolver dudas.}
+\end{itemize}
+
+\textbf{Criterio de resultado de cada tarea}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Sí:} da la respuesta esperada sin ayuda.
+    \item \textbf{Con ayuda:} la da después de una pista de la moderadora.
+    \item \textbf{No:} no llega a la respuesta esperada o abandona.
+\end{itemize}
+El tiempo se cuenta desde que se termina de leer la tarea hasta que el participante da su respuesta.
+
+\newpage
+% ---------------- Tareas ----------------
+\titulo{Tareas y respuestas esperadas}{Leer la columna «Tarea» en voz alta. Las respuestas proceden de la validación independiente en Python; en el cuadro de mando aparecen redondeadas a un decimal.}
+
+{\small
+\begin{longtable}{@{} p{0.6cm} p{1.8cm} p{7cm} >{\raggedright\arraybackslash}p{4.6cm} @{}}
+\toprule
+\textbf{N.º} & \textbf{Panel} & \textbf{Tarea} & \textbf{Respuesta esperada} \\ \midrule
+\endhead
+1 & Estratégico & Consulte la puntuación media de matemáticas en Cataluña en la convocatoria de 2025 y el porcentaje de alumnado con nivel bajo. & 70,4 puntos (K01) y 22,7\,\% (K03). \\ \addlinespace
+2 & Estratégico & Indique qué competencia ha bajado más en 2025 respecto a la convocatoria anterior. & Ciencias: $-8{,}2$ puntos (K10). \\ \addlinespace
+3 & Estratégico & Observe la evolución de matemáticas desde 2009. ¿En qué convocatoria se obtuvo la media más alta? ¿Qué ocurre en 2020? & 2014 (81,0 puntos). En 2020 no hubo prueba: aparece como un hueco. \\ \addlinespace
+4 & Táctico & En matemáticas y en 2025, indique qué área territorial queda más por debajo de la media de Cataluña y por cuántos puntos. & Barcelonès: $-3{,}6$ puntos (K07). \\ \addlinespace
+5 & Táctico & En matemáticas y en 2025, ¿puntúan más los niños o las niñas? ¿Cuál es la diferencia? & Los niños: $+4{,}6$ puntos (K04). \\ \addlinespace
+6 & Táctico & Seleccione el área de Girona. ¿Qué posición ocupa entre las áreas en lengua castellana en 2025? & 9.ª de 12 (K09). \\ \addlinespace
+7 & Operativo & En el panel operativo y sin definir ningún contexto, indique qué subcompetencia de matemáticas tiene la puntuación más baja en 2025. & Relaciones y cambio: 66,1 puntos (K02). \\ \addlinespace
+8 & Operativo & Defina como contexto el área del Penedès. ¿Sus resultados de matemáticas en 2025 están por encima o por debajo de Cataluña? & Por debajo: $-1{,}1$ puntos (K07), con estado desfavorable. \\ \addlinespace
+9 & Todos & Cambie el año a 2023 en el panel operativo y vuelva al panel estratégico. ¿Qué año muestra? & 2023: el año se mantiene entre paneles. \\ \bottomrule
+\end{longtable}}
+
+\newpage
+% ---------------- Hoja de registro ----------------
+\titulo{Hoja de registro de las tareas}{Una hoja por participante.}
+\codigo\par\vspace{1ex}
+Perfil: \casilla\ Estratégico\quad \casilla\ Táctico\quad \casilla\ Operativo\quad \casilla\ Otro
+
+\vspace{1ex}
+{\small
+\begin{tabularx}{\textwidth}{@{} p{0.9cm} p{4.6cm} p{1.4cm} p{1.1cm} X @{}}
+\toprule
+\textbf{Tarea} & \textbf{Resultado} & \textbf{Tiempo} & \textbf{SEQ} & \textbf{Observaciones} \\ \midrule
+1 & \casilla\ Sí\enspace\casilla\ Con ayuda\enspace\casilla\ No & & & \\[3ex] \midrule
+2 & \casilla\ Sí\enspace\casilla\ Con ayuda\enspace\casilla\ No & & & \\[3ex] \midrule
+3 & \casilla\ Sí\enspace\casilla\ Con ayuda\enspace\casilla\ No & & & \\[3ex] \midrule
+4 & \casilla\ Sí\enspace\casilla\ Con ayuda\enspace\casilla\ No & & & \\[3ex] \midrule
+5 & \casilla\ Sí\enspace\casilla\ Con ayuda\enspace\casilla\ No & & & \\[3ex] \midrule
+6 & \casilla\ Sí\enspace\casilla\ Con ayuda\enspace\casilla\ No & & & \\[3ex] \midrule
+7 & \casilla\ Sí\enspace\casilla\ Con ayuda\enspace\casilla\ No & & & \\[3ex] \midrule
+8 & \casilla\ Sí\enspace\casilla\ Con ayuda\enspace\casilla\ No & & & \\[3ex] \midrule
+9 & \casilla\ Sí\enspace\casilla\ Con ayuda\enspace\casilla\ No & & & \\[3ex] \bottomrule
+\end{tabularx}}
+
+\vspace{2ex}
+Tareas completadas sin ayuda: \linea{1.2cm} de 9 \hfill SEQ medio: \linea{1.6cm}
+
+\vspace{2ex}
+\textbf{Otras observaciones}
+\lineas{4}
+
+\newpage
+% ---------------- Hoja de puntuación ----------------
+\titulo{Hoja de puntuación del SUS}{Una hoja por participante. Se rellena con la hoja 4 del cuadernillo del participante.}
+\codigo
+
+\vspace{1ex}
+En las afirmaciones impares la contribución es $r-1$, y en las pares, $5-r$, donde $r$ es la respuesta (1 a 5). Si falta una respuesta, se toma $r = 3$. La puntuación SUS es la suma de las contribuciones multiplicada por 2,5 y va de 0 a 100.
+
+\vspace{1ex}
+\begin{center}
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{@{} c c p{3cm} c p{3cm} @{}}
+\toprule
+\textbf{Afirmación} & \textbf{Tipo} & \textbf{Respuesta ($r$)} & \textbf{Cálculo} & \textbf{Contribución} \\ \midrule
+1 & Impar & & $r-1$ & \\
+2 & Par & & $5-r$ & \\
+3 & Impar & & $r-1$ & \\
+4 & Par & & $5-r$ & \\
+5 & Impar & & $r-1$ & \\
+6 & Par & & $5-r$ & \\
+7 & Impar & & $r-1$ & \\
+8 & Par & & $5-r$ & \\
+9 & Impar & & $r-1$ & \\
+10 & Par & & $5-r$ & \\ \midrule
+\multicolumn{4}{r}{\textbf{Suma de las contribuciones (0 a 40)}} & \\
+\multicolumn{4}{r}{\textbf{Puntuación SUS (suma $\times$ 2,5)}} & \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{2ex}
+Valoración global marcada: \linea{6cm}
+
+\newpage
+% ---------------- Resumen ----------------
+\titulo{Resumen de los resultados}{Una sola hoja para toda la prueba. Criterio de aceptación del RNF02: media del SUS igual o superior a 68.}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.8}
+\begin{tabularx}{\textwidth}{@{} p{2.3cm} p{2.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X p{1.6cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Participante} & \textbf{Perfil} & \textbf{Tareas sin ayuda (de 9)} & \textbf{SEQ medio} & \textbf{SUS} & \textbf{Valoración global} \\ \midrule
+P01 & & & & & \\
+P02 & & & & & \\
+P03 & & & & & \\
+P04 & & & & & \\
+P05 & & & & & \\
+P06 & & & & & \\
+P07 & & & & & \\ \midrule
+\textbf{Media} & & & & & \\ \bottomrule
+\end{tabularx}
+\end{center}
+
+\vspace{2ex}
+\casilla\ Cumple el RNF02 (media SUS $\geq$ 68)\qquad \casilla\ No cumple
+
+\vspace{2ex}
+\textbf{Problemas encontrados (por panel)}
+\lineas{6}
+
+\end{document}
