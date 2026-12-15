@@ -1,0 +1,49 @@
+% Apartado común a la memoria (capítulo de Metodología) y al informe de seguimiento.
+\section{Uso de la inteligencia artificial}
+\label{sec:uso_ia}
+Este apartado declara el uso de inteligencia artificial generativa en el TFG, siguiendo la guía de buenas prácticas de la UPC \cite{upc_guia_ia} y las recomendaciones de la biblioteca sobre cómo declararlo \cite{upc_biblio_ia}: qué herramienta se ha usado, con qué finalidad, en qué partes del trabajo, cómo se ha revisado el resultado y quién es responsable del contenido.
+
+\subsection{Herramienta y finalidad}
+Durante el proyecto se ha usado Claude, de Anthropic, a través de Claude Code, su asistente de programación para Visual Studio Code \cite{anthropic_claude_code}. La versión del modelo ha cambiado a lo largo del proyecto; la última usada es Claude Opus 5.5. No se ha usado ninguna otra herramienta de inteligencia artificial.
+
+Se ha usado como apoyo en cuatro tareas:
+\begin{itemize}
+    \item \textbf{Código:} la estudiante y la herramienta han escrito en cooperación los generadores del proyecto de Power BI, los scripts de la validación independiente y las herramientas de comprobación. La estudiante define qué debe hacer cada script, lo ejecuta y revisa su resultado.
+    \item \textbf{Figuras:} todos los diagramas de la memoria se generan con scripts. La estudiante decide qué muestra cada figura y la herramienta ha ayudado a escribir el código que la dibuja.
+    \item \textbf{Redacción:} los textos de la memoria parten de borradores de la estudiante. La herramienta propone mejoras de redacción y la estudiante las revisa y las modifica antes de darlas por buenas.
+    \item \textbf{Power BI:} el proyecto de Power BI lo ha construido la estudiante, con la guía de la herramienta sobre el uso de Power BI Desktop, de Power Query y de DAX.
+\end{itemize}
+
+\subsection{Reparto del trabajo}
+La guía de la UPC resume el criterio en una frase: la IA propone y las personas deciden \cite{upc_guia_ia}. La Tabla~\ref{tab:uso_ia} aplica ese criterio a cada parte del trabajo. Todas las decisiones del proyecto las ha tomado la estudiante: cuando se ha pedido a la herramienta que planteara alternativas, la elección y su justificación han sido de la estudiante.
+
+\begin{table}[H]
+\centering
+\small
+\setstretch{1.0}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.4cm} X X @{}}
+\toprule
+\textbf{Parte del trabajo} & \textbf{Estudiante} & \textbf{Herramienta de IA} \\ \midrule
+Decisiones del proyecto & Objetivos, alcance, perfiles de usuario, catálogo de KPIs y umbrales, reglas de limpieza de los datos, diseño de los paneles, ampliaciones del alcance y elección de las competencias. & Plantea alternativas cuando se le piden. No toma ninguna decisión. \\ \addlinespace
+Proyecto de Power BI & Construye el modelo, la ETL, las medidas y los paneles, y los revisa en Power BI Desktop. & Guía sobre el uso de la herramienta. \\ \addlinespace
+Generadores, validación y herramientas & Define qué hace cada script, lo ejecuta y revisa los resultados. & Coopera en la escritura del código. \\ \addlinespace
+Figuras y diagramas & Decide el contenido de cada figura y la revisa. & Ayuda a escribir el código de los scripts que las dibujan. \\ \addlinespace
+Redacción de la memoria & Escribe los borradores, revisa las mejoras propuestas y las modifica. & Propone mejoras de redacción. \\ \addlinespace
+Validación y conclusiones & Ejecuta las pruebas, contrasta los resultados con los oficiales y los interpreta. & Ninguna. \\ \bottomrule
+\end{tabularx}
+\caption{Reparto del trabajo entre la estudiante y la herramienta de inteligencia artificial.}
+\label{tab:uso_ia}
+\end{table}
+
+\subsection{Revisión de los resultados}
+La guía pide revisar, contrastar y validar todo lo que produce la IA, porque puede dar información errónea o inventada \cite{upc_guia_ia}. Además de leer cada resultado, la estudiante lo somete a comprobaciones que fallan si algo está mal:
+\begin{itemize}
+    \item Los ficheros generados se comprueban con las bibliotecas y los esquemas oficiales de Microsoft antes de abrirlos en Power BI Desktop.
+    \item La réplica independiente y las 32 pruebas de integridad se ejecutan después de cada cambio.
+    \item Las 72 medias de Cataluña que calcula el modelo se comparan con las publicadas en los informes oficiales.
+    \item La estudiante revisa los paneles en Power BI Desktop con los valores de control de la guía de uso.
+    \item Las directoras revisan cada capítulo de la memoria en el Drive.
+\end{itemize}
+
+\subsection{Datos y responsabilidad}
+Claude es una herramienta de uso general. La guía de la UPC permite usar este tipo de herramientas siempre que no se les dé ningún dato personal, información confidencial ni contenido institucional \cite{upc_guia_ia}. El proyecto cumple esa condición, porque solo trabaja con los datos abiertos y anonimizados que publica la Generalitat. Las herramientas de IA no pueden ser autoras de un trabajo, porque no pueden responder de él \cite{upc_biblio_ia}. La estudiante es la autora del TFG y asume la plena responsabilidad de su contenido.

@@ -1,0 +1,29 @@
+% Apartado común a la memoria (capítulo de Metodología) y al informe de seguimiento.
+% Empieza en el nivel de \section: el capítulo lo abre cada documento.
+\section{Cambios respecto a la metodología inicial}
+\label{sec:cambios_metodologia}
+El ciclo de vida de Kimball sigue marcando el orden técnico del trabajo y las prácticas de Scrum siguen organizando su seguimiento. Durante el proyecto ha cambiado la forma de aplicarlos en seis puntos:
+
+\begin{enumerate}
+    \item \textbf{Ciclos semanales en lugar de \textit{sprints} de dos semanas.} Desde la reunión del 2 de noviembre de 2026, cada reunión con las directoras abre un ciclo. Sus peticiones se convierten en \textit{issues} de GitHub agrupadas en una \textit{milestone} (\guillemotleft{}Week 1\guillemotright{}, \guillemotleft{}Week 2\guillemotright{}, \dots) cuya fecha límite es la reunión siguiente, y cada \textit{commit} indica la semana y la \textit{issue} que resuelve. Las directoras pidieron centrar las reuniones en la memoria, y un ciclo más corto permite recibir sus comentarios antes y corregir el rumbo con menos trabajo perdido. El tablero del proyecto (Figuras~\ref{fig:github_kanban} y \ref{fig:github_semanas}) muestra las \textit{issues} de cada ciclo y su estado.
+    \item \textbf{La memoria se comenta en el Drive.} La memoria se escribe en \LaTeX{} y se compila en local, en lugar de en Overleaf. El mismo script genera el PDF y una versión \texttt{.docx}, que se sube al Drive para que las directoras dejen sus comentarios, porque no comentan sobre PDF. Al subir una versión nueva, el script copia los comentarios de la anterior para no perder los hilos abiertos. Los apartados que las directoras dan por cerrados se marcan como terminados y ya no se vuelven a revisar.
+    \item \textbf{El proyecto de Power BI se genera con código.} En lugar de construir el modelo y el informe solo con el editor de Power BI Desktop, unos scripts en Python escriben los ficheros del proyecto (\texttt{.pbip}) a partir de una sola fuente: las consultas M, las medidas DAX y la definición de cada página. Un cambio se hace una vez y se propaga a todo lo que depende de él, el historial de Git muestra cada cambio como una diferencia de texto y los ficheros se comprueban con las bibliotecas y los esquemas oficiales de Microsoft antes de abrirlos en Power BI Desktop.
+    \item \textbf{Validación independiente.} Además de las comprobaciones previstas (conteos antes y después de la ETL y contraste con las medias oficiales), se ha añadido una réplica de la ETL en Python y DuckDB que reconstruye el modelo a partir del mismo fichero, 32 pruebas de integridad y un cálculo de los KPIs de referencia. Se ejecutan después de cada cambio, de modo que un error en una regla de limpieza o en una medida se detecta antes de llegar a los paneles.
+    \item \textbf{Figuras generadas con scripts.} Los diagramas previstos con draw.io y los bocetos previstos con Figma se han sustituido por scripts en Python que dibujan cada figura (casos de uso, modelo conceptual, esquema en estrella, arquitectura y disposición de los paneles). Las figuras de los paneles se generan a partir de los mismos ficheros del informe, así que siempre coinciden con lo implementado.
+    \item \textbf{Uso de una herramienta de inteligencia artificial.} No estaba previsto en la planificación inicial. La Sección~\ref{sec:uso_ia} explica cómo se ha usado y cómo se ha revisado su trabajo.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{imagenes/gestion/github_kanban.png}
+\caption{Tablero Kanban del proyecto en GitHub Projects (15 de diciembre de 2026).}
+\label{fig:github_kanban}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{imagenes/gestion/github_tabla_semanas.png}\\[2pt]
+\includegraphics[width=\textwidth]{imagenes/gestion/github_tabla_semanas_2.png}
+\caption{Vista por semanas del tablero: \textit{issues} de cada ciclo con su estado, fechas de creación y cierre y etiquetas (15 de diciembre de 2026).}
+\label{fig:github_semanas}
+\end{figure}

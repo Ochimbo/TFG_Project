@@ -49,6 +49,9 @@
   {\ifnum\mostrarterminados=1\relax\begin{cajarevisada}\noindent\colorbox{verdeterminado}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small$\checkmark$\ \textbf{Apartado terminado:} no hace falta revisarlo.}}\par\medskip\fi}
   {\ifnum\mostrarterminados=1\relax\end{cajarevisada}\fi}
 
+% Datos que debe completar la estudiante: salen en rojo y entre corchetes
+\newcommand{\pendiente}[1]{\textcolor{red}{[#1]}}
+
 % Leyendas de tablas y figuras debajo del elemento
 \usepackage{caption}
 \captionsetup{font=small, labelfont=bf, skip=6pt}
@@ -207,7 +210,7 @@ On top of this model, a catalogue of 12 key performance indicators (KPIs) is def
 \begin{revisado}
 
 \section{Introducción y contexto}
-Este Trabajo de Final de Grado (TFG) pertenece a la especialidad de Sistemas de Información del Grado en Ingeniería Informática de la Facultad de Informática de Barcelona (FIB), de la Universitat Politècnica de Catalunya (UPC). Es un TFG de modalidad académica, dirigido por Carme Martín Escofet y Maria Hitz Martinez, del Departamento de Ingeniería de Servicios y Sistemas de Información (ESSI). La competencia que más trabaja es la de sistemas de soporte a la decisión y \textit{Business Intelligence} (CSI2.6). También trabaja la concepción y gestión de sistemas de información (CSI2.2 y CSI3.2) y su especificación, diseño e implementación (CSI4.1--CSI4.3).
+Este Trabajo de Final de Grado (TFG) pertenece a la especialidad de Sistemas de Información del Grado en Ingeniería Informática de la Facultad de Informática de Barcelona (FIB), de la Universitat Politècnica de Catalunya (UPC). Es un TFG de modalidad académica, dirigido por Carme Martín Escofet y Maria Hitz Martinez, del Departamento de Ingeniería de Servicios y Sistemas de Información (ESSI). La competencia que más trabaja es la de sistemas de soporte a la decisión y \textit{Business Intelligence} (CSI2.6). También trabaja la especificación, el diseño y la implementación de sistemas de información (CSI4.1 y CSI4.2), el enlace entre la parte técnica y la de gestión (CSI1), la concepción de sistemas de información en organizaciones (CSI2.2) y la administración de bases de datos (CSI4.3). El Capítulo~\ref{cap:competencias} justifica cada una.
 
 El proyecto parte de los datos del Departamento de Educación de la Generalitat de Cataluña, que planifica, gestiona y evalúa la enseñanza no universitaria. Cada curso, el Departamento y el \textit{Consell Superior d'Avaluació del Sistema Educatiu} hacen una prueba diagnóstica al alumnado de 6.\textordmasculine{} de primaria para saber qué dominio tiene de las competencias básicas al terminar la etapa \cite{csase_resultats}. Los resultados anonimizados de cada alumno se publican en el Portal de Datos Abiertos de la Generalitat \cite{transparencia_catalunya_2024}. Son más de 1,1 millones de registros de las convocatorias de 2009 a 2025, con las puntuaciones por competencia y subcompetencia y datos del alumno y del centro.
 
@@ -838,6 +841,10 @@ Cada subobjetivo tiene un criterio de aceptación verificable:
 \end{itemize}
 \end{revisado}
 
+\input{apartados_comunes/cambios_metodologia}
+
+\input{apartados_comunes/uso_ia}
+
 % ------------------------------------------
 % CAPÍTULO 5: PLANIFICACIÓN TEMPORAL
 % ------------------------------------------
@@ -1062,6 +1069,8 @@ R6 & Renunciar a las extensiones opcionales y priorizar el alcance mínimo (Tabl
 
 Con estas medidas, ninguno de los riesgos compromete la defensa en el periodo ordinario.
 \end{revisado}
+
+\input{apartados_comunes/seguimiento_planificacion}
 
 % ------------------------------------------
 % CAPÍTULO 6: GESTIÓN ECONÓMICA
@@ -2079,7 +2088,14 @@ El panel operativo (Figuras~\ref{fig:panel_operativo} y \ref{fig:captura_operati
 \label{fig:panel_calidad}
 \end{figure}
 
-La página de calidad de los datos (Figura~\ref{fig:panel_calidad}) es común a los tres perfiles (RF19, CU11) y muestra el trabajo de las Secciones~\ref{sec:reglas_limpieza} y \ref{sec:val_kpis}, que no se ve en los paneles. Mantiene la cuadrícula de los demás, con su caja de avisos, que aquí recuerda que las puntuaciones marcadas no se borran, sino que cada KPI excluye solo las marcas que le afectan. Tiene segmentadores de año, competencia y motivo de la marca. Las tarjetas cuentan los registros y las puntuaciones cargados, el porcentaje de puntuaciones sin ninguna marca y las puntuaciones marcadas, y la última indica que la réplica reproduce las 72 medias oficiales. Debajo, a la izquierda, una tabla resume las incidencias de cada convocatoria con la regla que las trata (la columna \texttt{NotaConvocatoria} de \texttt{DimAnio}), y a la derecha un cuadro de texto explica cómo se comprueban las cifras y cuándo se ejecutó la última validación. Al pie, un gráfico de columnas apiladas a todo el ancho cuenta las puntuaciones marcadas de cada convocatoria por motivo principal. El segmentador de motivo filtra el gráfico, pero no las tarjetas, que siguen describiendo todas las puntuaciones de la selección.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{imagenes/diseno/captura_calidad.png}
+\caption{Página de calidad de los datos en Power BI Desktop (todas las convocatorias).}
+\label{fig:captura_calidad}
+\end{figure}
+
+La página de calidad de los datos (Figuras~\ref{fig:panel_calidad} y \ref{fig:captura_calidad}) es común a los tres perfiles (RF19, CU11) y muestra el trabajo de las Secciones~\ref{sec:reglas_limpieza} y \ref{sec:val_kpis}, que no se ve en los paneles. Mantiene la cuadrícula de los demás, con su caja de avisos, que aquí recuerda que las puntuaciones marcadas no se borran, sino que cada KPI excluye solo las marcas que le afectan. Tiene segmentadores de año, competencia y motivo de la marca. Las tarjetas cuentan los registros y las puntuaciones cargados, el porcentaje de puntuaciones sin ninguna marca y las puntuaciones marcadas, y la última indica que la réplica reproduce las 72 medias oficiales. Debajo, a la izquierda, una tabla resume las incidencias de cada convocatoria con la regla que las trata (la columna \texttt{NotaConvocatoria} de \texttt{DimAnio}), y a la derecha un cuadro de texto explica cómo se comprueban las cifras y cuándo se ejecutó la última validación. Al pie, un gráfico de columnas apiladas a todo el ancho cuenta las puntuaciones marcadas de cada convocatoria por motivo principal. El segmentador de motivo filtra el gráfico, pero no las tarjetas, que siguen describiendo todas las puntuaciones de la selección.
 
 El dato de las medias oficiales no sale del modelo, porque la comparación se hace fuera de Power BI, en la validación independiente (Sección~\ref{sec:val_kpis}). Por eso esa tarjeta y el cuadro de la comprobación son texto fijo con la fecha de la última validación, que hay que actualizar al repetirla. Cargar las 72 medias oficiales como tabla del modelo permitiría dibujar la diferencia por año, pero obligaría a actualizar esa tabla a mano en cada convocatoria, en contra de RNF09.
 
@@ -2284,7 +2300,7 @@ Cuando se guarda el proyecto desde Power BI Desktop, el programa reescribe algun
 % ------------------------------------------
 \chapter{Validación y pruebas}
 \label{cap:validacion_pruebas}
-Este capítulo aplica los métodos de validación de la Sección~\ref{sec:validacion} y los métodos de evaluación de las fichas de los requisitos no funcionales (Sección~\ref{sec:requisitos}). Las comprobaciones son de dos tipos. Las automáticas se ejecutan con scripts sobre el fichero de datos y sobre los ficheros del proyecto, y se repiten después de cada cambio. Las manuales necesitan Power BI Desktop o usuarios reales: la medición del rendimiento, la prueba de usabilidad y algunas pruebas de carga. Los resultados automáticos que se citan corresponden a la ejecución del 20 de noviembre de 2026.
+Este capítulo aplica los métodos de validación de la Sección~\ref{sec:validacion} y los métodos de evaluación de las fichas de los requisitos no funcionales (Sección~\ref{sec:requisitos}). Las comprobaciones son de dos tipos. Las automáticas se ejecutan con scripts sobre el fichero de datos y sobre los ficheros del proyecto, y se repiten después de cada cambio. Las manuales necesitan Power BI Desktop o usuarios reales: la medición del rendimiento, la prueba de usabilidad y algunas pruebas de carga. Los resultados automáticos que se citan corresponden a la ejecución del 20 de noviembre de 2026. Estas comprobaciones son también las que revisan el código escrito con ayuda de la IA, como pide la guía de la UPC \cite{upc_guia_ia}; la Tabla~\ref{tab:uso_ia} resume qué partes del trabajo ha hecho la estudiante y en cuáles ha intervenido la herramienta.
 % PENDIENTE (entrega final): completar los resultados manuales (10.3 rendimiento, 10.4 prueba con usuarios) y actualizar la Tabla tab:cumplimiento_rnf.
 
 \section{Pruebas de la ETL y del modelo}
@@ -2493,6 +2509,27 @@ La Tabla~\ref{tab:matriz_sost} resume el análisis según la matriz de la FIB \c
 \textbf{Necesidad real:} sí existe. La administración educativa promueve la toma de decisiones basada en datos \cite{mandinach2012data}, publica los microdatos como datos abiertos y, sin embargo, no dispone de una herramienta interactiva orientada a objetivos para explotarlos.
 
 \end{revisado}
+
+% ------------------------------------------
+% CAPÍTULO 12: LEYES Y REGULACIONES
+% ------------------------------------------
+\chapter{Leyes y regulaciones}
+\label{cap:leyes}
+\input{apartados_comunes/leyes}
+
+% ------------------------------------------
+% CAPÍTULO 13: INTEGRACIÓN DE CONOCIMIENTOS
+% ------------------------------------------
+\chapter{Integración de conocimientos}
+\label{cap:integracion}
+\input{apartados_comunes/integracion}
+
+% ------------------------------------------
+% CAPÍTULO 14: COMPETENCIAS TÉCNICAS
+% ------------------------------------------
+\chapter{Competencias técnicas}
+\label{cap:competencias}
+\input{apartados_comunes/competencias}
 
 % ------------------------------------------
 % BIBLIOGRAFÍA (ESTILO IEEE)

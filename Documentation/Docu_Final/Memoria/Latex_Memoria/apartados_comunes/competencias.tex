@@ -1,0 +1,39 @@
+% Apartado común a la memoria (capítulo propio) y al informe de seguimiento.
+% Empieza después del título del capítulo.
+El TFG tiene asociadas seis competencias técnicas de la especialidad de Sistemas de Información. La Tabla~\ref{tab:competencias} indica el nivel con que se trabaja cada una, y los apartados siguientes justifican ese nivel con el trabajo hecho.
+
+\begin{table}[H]
+\centering
+\small
+\setstretch{1.0}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{} l X >{\raggedright\arraybackslash}p{2.4cm} @{}}
+\toprule
+\textbf{Código} & \textbf{Competencia} & \textbf{Nivel} \\ \midrule
+CSI2.6 & Demostrar conocimiento y capacidad de aplicación de los sistemas de ayuda a la toma de decisiones y de \textit{business intelligence}. & En profundidad \\ \addlinespace
+CSI4.1 & Participar activamente en la especificación de los sistemas de información y de comunicación. & Bastante \\ \addlinespace
+CSI4.2 & Participar activamente en el diseño, la implementación y el mantenimiento de los sistemas de información y de comunicación. & Bastante \\ \addlinespace
+CSI1 & Demostrar comprensión y aplicar los principios y las prácticas de las organizaciones para hacer de enlace entre las comunidades técnica y de gestión, y participar en la formación de los usuarios. & Bastante \\ \addlinespace
+CSI2.2 & Concebir, desplegar, organizar y gestionar sistemas y servicios informáticos en contextos empresariales o institucionales para mejorar sus procesos, y valorar su impacto económico y social. & Un poco \\ \addlinespace
+CSI4.3 & Administrar bases de datos. & Un poco \\ \bottomrule
+\end{tabularx}
+\caption{Competencias técnicas del TFG y nivel con que se trabajan.}
+\label{tab:competencias}
+\end{table}
+
+\section{CSI2.6: sistemas de ayuda a la decisión y \textit{business intelligence}}
+Es la competencia central del proyecto. El TFG construye un sistema de ayuda a la decisión completo: un Cuadro de Mando Integral con cuatro perspectivas adaptadas al sector público, un catálogo de 12 KPIs con su ficha, su referencia y su estado, un modelo dimensional en estrella con dos tablas de hechos y seis dimensiones, una ETL en Power Query, 41 medidas DAX y cuatro páginas de informe pensadas para tres niveles de decisión (estratégico, táctico y operativo). El trabajo cubre todas las etapas de un proyecto BI, desde la auditoría de los datos de origen hasta la validación de los indicadores con las cifras oficiales, por eso el nivel es \guillemotleft{}en profundidad\guillemotright{}.
+
+\section{CSI4.1: especificación}
+La especificación parte de los agentes implicados y de las preguntas que cada nivel de decisión necesita responder, y se formaliza en 19 requisitos funcionales, 11 requisitos no funcionales con su ficha Volere y criterio de aceptación, 11 casos de uso con su ficha, historias de usuario, un modelo conceptual y sus restricciones de integridad en OCL. Los requisitos se usan después en el diseño y en la validación, que comprueba cada uno con su criterio. El nivel es \guillemotleft{}bastante\guillemotright{} y no \guillemotleft{}en profundidad\guillemotright{} porque los requisitos salen del análisis de los informes oficiales y de los datos, sin entrevistas con usuarios reales de la administración educativa.
+
+\section{CSI4.2: diseño, implementación y mantenimiento}
+El diseño cubre el modelo dimensional, la ETL con sus reglas de limpieza, la lógica de los KPIs y la interfaz de los paneles, y la implementación los lleva a un proyecto de Power BI completo. El mantenimiento se ha tenido en cuenta desde el diseño: el proyecto se guarda como ficheros de texto en Git, se genera con scripts a partir de una sola fuente y cuenta con pruebas automáticas que se repiten tras cada cambio. Además, un requisito (RNF09) pide que una convocatoria nueva se pueda cargar sin cambiar el modelo; su prueba de carga en dos pasos lo comprobará. El nivel es \guillemotleft{}bastante\guillemotright{} porque el sistema no ha pasado por un mantenimiento real en producción.
+
+\section{CSI1: enlace entre la parte técnica y la de gestión}
+El proyecto traduce necesidades de gestión a decisiones técnicas: el Cuadro de Mando Integral convierte la misión del sistema educativo en objetivos e indicadores, y cada indicador responde a una pregunta de un perfil concreto. En sentido contrario, los paneles traducen los límites técnicos de los datos a un lenguaje que entiende un usuario no técnico: los avisos explican qué no se puede comparar, el estado de cada KPI se lee con una palabra y la página de calidad de los datos muestra qué se ha corregido y cómo se comprueba. La formación de los usuarios se apoya en la guía de uso y en la prueba con usuarios, con tareas guiadas y un cuestionario. El nivel es \guillemotleft{}bastante\guillemotright{} porque el contacto con la organización se ha hecho a través de sus publicaciones y de las directoras, sin trabajar dentro de ella.
+
+\section{CSI2.2: concepción de sistemas en organizaciones}
+El TFG concibe un sistema para una organización real, el sistema educativo de Cataluña, y valora su impacto económico y social: el presupuesto por actividades, la estimación del ahorro de horas de análisis y el estudio de sostenibilidad. No cubre el despliegue ni la puesta en marcha dentro de la organización, porque el cuadro de mando es un proyecto académico y queda en Power BI Desktop; la publicación en Power BI Service con seguridad por territorio está fuera del alcance. Por eso el nivel es \guillemotleft{}un poco\guillemotright{}.
+
+\section{CSI4.3: administración de bases de datos}
+El proyecto no administra un sistema gestor de bases de datos con usuarios, permisos y copias de seguridad, pero sí gestiona un modelo tabular de 1,1 millones de evaluaciones y 17,7 millones de puntuaciones: su carga y actualización, los tipos de datos y la cardinalidad de las columnas para que el motor VertiPaq lo comprima, la integridad de las claves entre hechos y dimensiones, comprobada con pruebas automáticas, y el rendimiento de las consultas, que se mide con el analizador de rendimiento. El nivel es \guillemotleft{}un poco\guillemotright{}.

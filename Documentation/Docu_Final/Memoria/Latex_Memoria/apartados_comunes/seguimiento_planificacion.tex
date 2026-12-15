@@ -1,0 +1,75 @@
+% Apartado común a la memoria (capítulo de Planificación temporal) y al informe de seguimiento.
+\section{Seguimiento de la planificación}
+\label{sec:seguimiento_plan}
+
+\subsection{Estado del proyecto}
+El 15 de diciembre de 2026 el proyecto está en la semana 14 de 19. La Tabla~\ref{tab:estado_tareas} compara cada tarea con su planificación. La construcción del sistema (T7--T18) está terminada, igual que la validación analítica de los KPIs (T20). Quedan la optimización del rendimiento (T19), las sesiones de la prueba con usuarios (T21), cuyo material ya está preparado, y el cierre (T22 y T23). La memoria (T6) tiene redactados los capítulos de contexto, alcance, metodología, planificación, gestión económica, especificación, diseño, implementación, validación y sostenibilidad; faltan los resultados de las pruebas pendientes y las conclusiones.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setstretch{1.0}\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{} l >{\raggedright\arraybackslash}p{4.3cm} c X @{}}
+\toprule
+\textbf{Cód.} & \textbf{Tarea} & \textbf{Sem. previstas} & \textbf{Estado el 15/12/2026} \\ \midrule
+T1--T4 & Gestión del proyecto (GEP) & 1--4 & Terminadas. Entrega final de GEP el 12 de octubre. \\
+T5 & Seguimiento y control & 1--19 & En curso. Ciclos por reunión desde el 2 de noviembre (Week 1 a Week 5). \\
+T6 & Redacción de la memoria & 5--19 & En curso, por delante de lo previsto: diez capítulos redactados. \\
+T7 & Perfilado y auditoría del dataset & 1--3 & Terminada. Informe de calidad de los datos. \\
+T8--T9 & Requisitos y catálogo de KPIs & 4--7 & Terminadas. \\
+T10--T11 & Modelo dimensional y prototipos & 8--10 & Terminadas. \\
+T12--T13 & ETL & 5--10 & Terminadas. Primera versión del CMI el 15 de octubre. \\
+T14--T15 & Medidas DAX & 11--14 & Terminadas: 41 medidas. \\
+T16--T18 & Paneles por perfil & 13--16 & Terminadas el 30 de noviembre (semana 12), antes de lo previsto. \\
+T19 & Optimización del rendimiento & 17 & Pendiente, según lo previsto. \\
+T20 & Validación analítica de los KPIs & 15--16 & Terminada antes de lo previsto: 72 de 72 medias. \\
+T21 & Prueba de usabilidad & 17--18 & Material preparado el 12 de diciembre; faltan las sesiones. \\
+T22--T23 & Revisión final y defensa & 18--19 & Pendientes, según lo previsto. \\ \bottomrule
+\end{tabularx}
+\caption{Estado de las tareas frente a la planificación.}
+\label{tab:estado_tareas}
+\end{table}
+
+\subsection{Cambios respecto a la planificación inicial}
+Las tareas y su orden se mantienen, pero ha habido tres cambios:
+\begin{itemize}
+    \item \textbf{Construcción adelantada.} La primera versión del CMI estuvo lista el 15 de octubre, en la semana 5, y los paneles se terminaron en la semana 12 en lugar de la 16. Adelantar la construcción ha permitido validar los KPIs y redactar los capítulos de diseño, implementación y validación mientras el sistema estaba fresco, y deja más margen para la prueba con usuarios.
+    \item \textbf{Seguimiento más frecuente.} Las reuniones con las directoras se han hecho cada semana o cada dos semanas, según el trabajo pendiente, en lugar de cada quince días. Cada reunión abre un ciclo con sus \textit{issues} (Sección~\ref{sec:cambios_metodologia}).
+    \item \textbf{Ampliación del alcance con una página de calidad de los datos.} Con los tres paneles terminados, se decidió añadir una cuarta página, común a los tres perfiles, que muestra qué se ha corregido en los datos, qué puntuaciones se han marcado y por qué, y cómo se comprueba que las cifras son correctas (RF19, CU11). La auditoría de los datos y la validación independiente son una parte importante del trabajo, pero hasta entonces no se veían en el producto: el usuario tenía que creer que las cifras eran correctas sin poder comprobarlo. La página hace visible ese trabajo y responde a la tercera decisión del enfoque, que el usuario pueda confiar en lo que ve. Se construyó sobre el modelo existente, con dos columnas nuevas en la dimensión de calidad del dato y tres medidas.
+\end{itemize}
+
+Si el calendario lo permite, se valorará una segunda ampliación antes del cierre. Igual que las extensiones opcionales del alcance, solo se abordará después de terminar las pruebas pendientes y sin poner en riesgo la defensa.
+
+\subsection{Efecto en los objetivos y en los costes}
+Ningún objetivo se ha reducido. La página de calidad refuerza los subobjetivos de auditoría de los datos (SO1) y de validación (SO6), y las extensiones opcionales previstas (publicación en Power BI Service, análisis predictivo y fuentes adicionales) siguen fuera del alcance.
+
+Las horas no se han registrado tarea a tarea, así que se han estimado a partir del historial de Git. Cada \textit{commit} indica la semana y la \textit{issue} que resuelve, y su fecha y el volumen de cambios permiten asignar el trabajo a un bloque del proyecto. Cada día de trabajo con la herramienta de IA se cuenta como una sesión de unas 5 a 6 horas: el plan usado limita el uso a periodos de 5 horas, y a ese tiempo se suma el de esperar, revisar y rehacer. Aparte se cuenta el trabajo que no deja \textit{commits}: las reuniones y los correos con las directoras, la preparación del repositorio y de las \textit{issues} y la relectura de la memoria. La Tabla~\ref{tab:horas_estimadas} resume el resultado. La estimación se repetirá al cierre con el mismo método.
+
+\begin{table}[H]
+\centering
+\small
+\setstretch{1.0}\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.1cm} X r @{}}
+\toprule
+\textbf{Periodo} & \textbf{Trabajo} & \textbf{Horas} \\ \midrule
+14 sep -- 12 oct & Entregables de GEP (T1--T4) & 50 \\
+Septiembre y octubre & Perfilado y auditoría de los datos (T7): sesiones de trabajo, corrección de errores y repasos del informe de calidad & 35 \\
+Octubre & Primera versión del CMI: ETL, modelo, medidas y validación (15 de octubre), cuatro sesiones de trabajo & 25 \\
+2 nov -- 16 dic & Reuniones con las directoras, actas y preparación (T5) & 10 \\
+2 nov -- 16 dic & Gestión del repositorio: tablero Kanban y vista por semanas, etiquetas, \textit{milestones} y paso de las actas a \textit{issues} (T5) & 10 \\
+Sep -- dic & Correos con las directoras (T5) & 2 \\
+7 nov -- 16 dic & Escritura, revisión, relectura y corrección de la memoria fuera de las sesiones de cada semana (T6) & 22 \\
+Week 1 (2--8 nov) & Memoria a partir de GEP, requisitos, estado del arte y diagramas de la especificación & 16 \\
+Week 2 (9--15 nov) & Decisiones de datos D-01 a D-19, Volere, OCL y capítulo de diseño & 29 \\
+Week 3 (16--22 nov) & Capítulos de implementación y de validación y anexo de código & 21 \\
+Week 4 (23 nov -- 1 dic) & Tema accesible, rediseño de los paneles y pruebas manuales & 21 \\
+Week 5 (2--16 dic) & Diseño de la prueba con usuarios, página de calidad e informe de seguimiento & 36 \\ \midrule
+\multicolumn{2}{@{}l}{\textbf{Total estimado}} & \textbf{277} \\ \bottomrule
+\end{tabularx}
+\caption{Dedicación estimada hasta el 16 de diciembre de 2026, a partir del historial de Git.}
+\label{tab:horas_estimadas}
+\end{table}
+
+Hasta la semana 13 estaban previstas unas 346 horas, el 64\% de las 540 del proyecto, y la estimación es de unas 277. La diferencia tiene dos causas. La primera es que la herramienta de IA ha reducido mucho el tiempo de escribir código y figuras (Sección~\ref{sec:uso_ia}), que en la planificación eran la parte más larga de las tareas T12 a T18. La segunda es que en septiembre y octubre la dedicación fue menor de la prevista, porque coincidió con los entregables de GEP. Las horas que quedan se dedicarán a las pruebas pendientes, al cierre de la memoria y a la defensa, y permiten valorar la segunda ampliación.
+
+En los costes, el cambio de herramientas no tiene efecto: los scripts en Python y la compilación local de \LaTeX{} son gratuitos, igual que draw.io, Figma y Overleaf, a los que sustituyen. El único coste nuevo es la suscripción a Claude Pro, de 18,00 euros al mes sin IVA (21,78 con IVA), que se imputa entera al proyecto porque solo se ha usado para él. Se han pagado dos cuotas, el 9 de noviembre y el 9 de diciembre, y está prevista una tercera el 9 de enero, de modo que el coste es de 54,00 euros sin IVA. Lo cubre la partida de contingencia (1.530,20 euros), de la que consume un 3,5\%. Si la dedicación final queda por debajo de las 540 horas, el coste de personal real también será menor que el presupuestado.

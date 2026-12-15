@@ -1,0 +1,43 @@
+% Apartado común a la memoria (capítulo propio) y al informe de seguimiento.
+% Empieza después del título del capítulo.
+Este TFG es de modalidad A, un proyecto realizado en la UPC, y el cuadro de mando no se ha publicado ni lo usa ninguna administración. Aun así, está pensado para que el Departamento de Educación, la inspección o los centros lo puedan usar, así que este capítulo revisa las normas que se le aplicarían si se pusiera en producción y cómo las cumple el diseño actual. Las normas son de cinco ámbitos: la protección de datos, la reutilización de datos públicos, la evaluación del sistema educativo, la accesibilidad del sector público y la inteligencia artificial.
+
+\section{Protección de datos personales}
+El Reglamento General de Protección de Datos (RGPD) \cite{rgpd2016} y la Ley Orgánica 3/2018 que lo desarrolla en España \cite{lopdgdd2018} protegen los datos de personas identificadas o identificables. Según el considerando 26 del RGPD, sus principios no se aplican a la información anónima, es decir, a la que no permite identificar al interesado. Los microdatos de la evaluación de sexto se publican anonimizados: no contienen el nombre del alumno ni el código del centro.
+
+El proyecto mantiene esa anonimización y reduce el riesgo de que alguien identifique a un alumno cruzando filtros:
+\begin{itemize}
+    \item El código anonimizado del alumno no se carga en el modelo. Solo se guarda si el registro lo tenía (\texttt{TieneCodigoAlumno}), y ningún panel muestra identificadores (RNF08).
+    \item Un indicador calculado sobre menos de 30 puntuaciones queda en blanco (RF14). La regla se pensó para no sacar conclusiones de grupos pequeños, y también impide mostrar resultados de grupos tan reducidos que se pudieran asociar a alumnos concretos.
+    \item El panel operativo compara un contexto de centro (área, titularidad y hábitat), no un centro concreto, porque el dataset no tiene el código del centro.
+\end{itemize}
+
+\section{Reutilización de datos públicos}
+La Ley 37/2007, sobre reutilización de la información del sector público \cite{ley37_2007}, regula el uso de los datos que publican las administraciones. En Cataluña, la Ley 19/2014, de transparencia, acceso a la información pública y buen gobierno \cite{llei19_2014}, es la base del Portal de Datos Abiertos de donde sale el fichero. La Generalitat publica sus datos abiertos con la Llicència oberta d'ús d'informació -- Catalunya \cite{gencat_llicencia}, que permite reutilizarlos y distribuirlos con varias condiciones. La Tabla~\ref{tab:licencia} indica cómo las cumple el proyecto.
+
+\begin{table}[H]
+\centering
+\small
+\setstretch{1.0}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{4.6cm} X @{}}
+\toprule
+\textbf{Condición de la licencia} & \textbf{Cómo se cumple} \\ \midrule
+No alterar el contenido ni desnaturalizar su sentido. & El proyecto publica indicadores calculados a partir del fichero y no redistribuye el fichero. Las correcciones de la ETL están documentadas en reglas explícitas, las puntuaciones dudosas se marcan en lugar de borrarse y las medias calculadas reproducen las 72 medias oficiales con una diferencia máxima de 0,30 puntos. \\ \addlinespace
+Citar la fuente: la Generalitat de Catalunya y el departamento que publica los datos. & La página de calidad de los datos indica la fuente. Para cumplir la condición del todo, la nota de la fuente indicará también el departamento. \\ \addlinespace
+Indicar la fecha de la última actualización de los datos. & La nota indica las convocatorias que contiene el fichero (2009--2025). Se añadirá la fecha de la última actualización del conjunto de datos. \\ \addlinespace
+No usar los logotipos, marcas ni escudos de la Generalitat. & El informe usa los colores de la web del Departamento, pero ningún logotipo ni escudo, y el aviso de cada panel recuerda que los niveles de estado son internos del TFG, para que no se tome por una herramienta oficial. \\ \bottomrule
+\end{tabularx}
+\caption{Condiciones de la licencia de los datos abiertos de la Generalitat y cómo se cumplen.}
+\label{tab:licencia}
+\end{table}
+
+\section{Evaluación del sistema educativo}
+La Ley Orgánica de Educación, en el artículo 140.2 añadido por la LOMLOE, establece que los resultados de las evaluaciones del sistema educativo no se pueden usar para valorar individualmente al alumnado ni para establecer clasificaciones de los centros \cite{loe2006}. El cuadro de mando respeta las dos limitaciones. No muestra resultados de ningún alumno, porque solo trabaja con agregados de al menos 30 puntuaciones. Tampoco ordena centros: el dataset no permite identificarlos y el panel operativo compara un contexto con Cataluña. La única clasificación del informe es la posición de cada área territorial (K09), que ordena territorios y no centros. Aun así, el capítulo de sostenibilidad señala el riesgo de que un indicador fuera de contexto estigmatice un territorio, y por eso los paneles muestran siempre el contexto de cada comparación.
+
+\section{Accesibilidad}
+Si una administración pública publicara el cuadro de mando en su web, se le aplicaría el Real Decreto 1112/2018, sobre accesibilidad de los sitios web y aplicaciones para dispositivos móviles del sector público \cite{rd1112_2018}. El decreto presume que cumple el contenido que sigue la norma europea EN 301 549 \cite{en301549}, cuyos requisitos para la web se basan en las pautas WCAG \cite{w3c_wcag21}. El proyecto ya aplica las WCAG 2.1 en lo que depende de su diseño (RNF05): contraste de los textos y de los gráficos, paleta distinguible con daltonismo, estado de los KPIs legible sin color y un texto alternativo en cada elemento visual. La navegación con teclado y con lectores de pantalla depende del visor de Power BI, así que habría que comprobarla en el entorno donde se publicara.
+
+\section{Inteligencia artificial}
+El Reglamento europeo de inteligencia artificial \cite{ria2024} clasifica como de alto riesgo algunos sistemas de IA usados en educación, como los que evalúan los resultados del aprendizaje. El cuadro de mando no es un sistema de IA en el sentido del reglamento: calcula indicadores con reglas y fórmulas fijas, que se pueden revisar una a una, y no aprende de los datos ni infiere resultados. Por eso no le afectan las obligaciones de los sistemas de alto riesgo.
+
+El uso de una herramienta de IA generativa durante el desarrollo sí está regulado, por la guía de buenas prácticas de la UPC \cite{upc_guia_ia}, que se inspira en los principios del mismo reglamento. La Sección~\ref{sec:uso_ia} declara cómo se ha usado y cómo se cumplen sus condiciones.
