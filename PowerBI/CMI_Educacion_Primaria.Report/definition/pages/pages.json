@@ -3,7 +3,8 @@
   "pageOrder": [
     "Estrategico_Departamento",
     "Tactico_Inspeccion",
-    "Operativo_Direccion_Centro"
+    "Operativo_Direccion_Centro",
+    "Calidad_Datos"
   ],
   "activePageName": "Estrategico_Departamento"
 }

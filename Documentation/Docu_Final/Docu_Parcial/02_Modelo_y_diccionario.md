@@ -16,7 +16,7 @@ La solución sigue una arquitectura de cuatro capas, todas en modo *Import* dent
 1. **Origen.** El fichero `Datos.csv` (*Avaluació de sisè d'educació primària*, Portal de Dades Obertes de la Generalitat; 1.102.324 registros y 32 columnas). La ruta se configura con el parámetro de consulta `RutaDatos` (por defecto `C:\TFG_Project\Datos.csv`, obligatorio).
 2. **ETL en Power Query (M).** Una consulta de *staging*, `stg_Evaluaciones`, que no se carga en el modelo, lee el CSV y aplica las reglas de limpieza R01–R21. De ella derivan las dos tablas de hechos y `DimAnio`. Las demás dimensiones son tablas estáticas definidas en el propio código M.
 3. **Modelo semántico dimensional (Kimball).** Un esquema en estrella con dos tablas de hechos que comparten tres dimensiones conformadas (`DimAnio`, `DimContextoCentro` y `DimPerfilAlumno`), tres dimensiones propias de las puntuaciones (`DimCompetencia`, `DimNivelLogro` y `DimCalidadDato`) y una tabla de medidas (`_Medidas`) con 35 medidas DAX.
-4. **Informe PBIR.** Tres páginas (lienzo de 1280 × 720) orientadas a tres perfiles de decisión: «Estratégico - Departamento» (16 visuales), «Táctico - Inspección» (18) y «Operativo - Dirección de centro» (17), 51 visuales en total.
+4. **Informe PBIR.** Cuatro páginas (lienzo de 1280 × 720): tres orientadas a tres perfiles de decisión, «Estratégico - Departamento» (16 visuales), «Táctico - Inspección» (18) y «Operativo - Dirección de centro» (17), y una común, «Calidad de los datos» (15; RF19), 66 visuales en total.
 
 En paralelo, la carpeta `validacion/` contiene una réplica independiente de la ETL y de las medidas en Python (pandas y DuckDB) que sirve para contrastar el modelo cifra a cifra (31 tests de integridad y 7 ficheros de KPIs de referencia).
 
@@ -36,10 +36,10 @@ flowchart LR
         FP["FactPuntuacion<br/>17.728.085 filas"]
         DA["DimAnio"]
         DS["DimContextoCentro · DimPerfilAlumno<br/>DimCompetencia · DimNivelLogro · DimCalidadDato"]
-        MED["_Medidas<br/>35 medidas DAX"]
+        MED["_Medidas<br/>41 medidas DAX"]
     end
 
-    subgraph INFORME["Informe PBIR (3 páginas, 51 visuales)"]
+    subgraph INFORME["Informe PBIR (4 páginas, 66 visuales)"]
         P1["Estratégico - Departamento"]
         P2["Táctico - Inspección"]
         P3["Operativo - Dirección de centro"]
@@ -239,7 +239,7 @@ Origen: derivada de los años distintos de `stg_Evaluaciones`; genera un miembro
 | `TipoConvocatoria` | string | Visible | «Solo años con prueba (sin 2020)» o «Año sin prueba (2020)». Es el texto de la casilla del segmentador «Gráficos de evolución», que quita 2020 de los gráficos de líneas. | D-D08. |
 | `IndiceConvocatoria` | int64 | Oculta | Número de orden 1..N de las convocatorias con datos; vacío en 2020. | R22; base de las comparaciones temporales. |
 | `EsUltimaConvocatoria` | boolean | Visible | VERDADERO en el último año con datos. | `Anio` = máximo de los datos. |
-| `NotaConvocatoria` | string | Visible | Advertencia: «Sin prueba por la COVID-19» (2020); «Primera convocatoria tras la COVID-19 (se compara con 2019)» (2021); vacía en el resto. | R22. |
+| `NotaConvocatoria` | string | Visible | Incidencias de la convocatoria, con la regla que las trata: «Sin prueba por la COVID-19» (2020), «Primera convocatoria tras la COVID-19 (se compara con 2019)» (2021) y lo que se corrigió o marcó en los datos de 2010, 2011, 2013–2019, 2022 y 2024; vacía en el resto. La muestra la tabla de incidencias de la página de calidad. | R22; R03, R04, R12, R14, R18, R19, R25–R28. |
 
 ### 4.4. `DimContextoCentro` (120 filas: 15 áreas × 2 naturalezas × 4 hábitats)
 
@@ -321,6 +321,8 @@ Origen: tabla estática en M; cada fila es una combinación de los 4 bits de cal
 | `NoComparableSerie` | boolean | Visible | Escala no comparable con el resto de la serie temporal. | R27 (bit 4). |
 | `NivelNoComparable` | boolean | Visible | El porcentaje por nivel de logro no es comparable (solo globales). K03 la excluye. | R28 (bit 8). |
 | `DescripcionCalidad` | string | Visible | «Válido» o la lista de problemas separados por «; ». Se ordena por `CalidadKey`. | Derivada de los bits. |
+| `MotivoPrincipal` | string | Visible | El problema más grave de la puntuación (No válida, Censurada, No comparable en la serie o Nivel no comparable) o «Válido». Una sola categoría por puntuación para el gráfico de la página de calidad. Se ordena por `MotivoOrden`. | Primer bit activo, de 1 a 8. |
+| `MotivoOrden` | int64 | Oculta | 0 Válido, 1 No válida, 2 Censurada, 3 No comparable en la serie, 4 Nivel no comparable. | Ídem. |
 
 Asignación de bits por (columna, año) en la consulta `FactPuntuacion`:
 
@@ -331,7 +333,7 @@ Asignación de bits por (columna, año) en la consulta `FactPuntuacion`:
 | 4 `NoComparableSerie` | R27 | `PANG_CO` y `PCAT_CL` 2011; `PANG_EE` 2013–2016; `PANG_CO` y `PANG_CE` 2015–2016; `PMAT_NC`, `PMAT_EFM`, `PMAT_CR` 2015 |
 | 8 `NivelNoComparable` | R28 | `PANG` 2015 y 2016; `PMAT` 2015 y 2019; `PCAT` 2018; `PFRAN` 2022 |
 
-### 4.9. `_Medidas` (35 medidas)
+### 4.9. `_Medidas` (41 medidas)
 
 Tabla sin columnas que agrupa las medidas en carpetas de visualización. Todas las medidas tienen una `description` en el modelo; aquí se resumen. Las reglas comunes son: «global» = `DimCompetencia[EsGlobal] = TRUE`; «Cataluña» = sin filtros de `DimContextoCentro`; mínimo muestral de 30 puntuaciones (si no se alcanza, BLANK); comparaciones temporales por `DimAnio[IndiceConvocatoria]`, nunca por `Anio − 1`.
 
@@ -351,13 +353,16 @@ Tabla sin columnas que agrupa las medidas en carpetas de visualización. Todas l
 | `K07 Desviación respecto a Cataluña` | 3. Territorio y entorno | `+0.0;-0.0;0.0` | K01 − `Puntuación media Cataluña`. |
 | `K08 Diferencia urbano - rural` | 3. Territorio y entorno | `+0.0;-0.0;0.0` | K01 hábitat 3 − K01 hábitat 1; el hábitat 0 nunca entra. |
 | `K09 Posición del área` | 3. Territorio y entorno | `0` | Ranking denso por K01 entre áreas, sin «Desconocida» ni competencias informativas. |
-| `<medida> (tarjeta)` (15, ocultas) | 6. Tarjetas | (texto) | Una por cada medida que muestra una tarjeta: el valor con el formato de la medida original o «—» si está en blanco, para que la tarjeta no muestre «(En blanco)». Las genera `gen_medidas.py` a partir de la lista `TARJETAS`. Solo de presentación. |
+| `<medida> (tarjeta)` (18, ocultas) | 6. Tarjetas | (texto) | Una por cada medida que muestra una tarjeta: el valor con el formato de la medida original o «—» si está en blanco, para que la tarjeta no muestre «(En blanco)». Las genera `gen_medidas.py` a partir de la lista `TARJETAS`. Solo de presentación. |
 | `K10 Variación interanual` | 4. Eficiencia y progreso | `+0.0;-0.0;0.0` | K01 actual − K01 de la convocatoria anterior, con periodo de diseño comparable. |
 | `K11 Tendencia 5 convocatorias` | 4. Eficiencia y progreso | `+0.0;-0.0;0.0` | (K01(i) − K01(i−4)) / 4. |
 | `K12 % competencias que mejoran` | 4. Eficiencia y progreso | `0.0%` | % de materias no informativas con K10 ≥ 1. |
 | `Estado K01` | 5. Semáforos | `"▲ Favorable";"▼ Desfavorable";"● Neutro"` | 1/0/−1 según K07 (±1) con filtro de contexto, o según K10 (±0,5) sin él. |
 | `Estado K03` | 5. Semáforos | ídem | 1/0/−1 según K03 − K03 de Cataluña (±2 puntos porcentuales). |
 | `Estado K10` | 5. Semáforos | ídem | 1/0/−1 según K10 (±0,5). |
+| `Puntuaciones` | 7. Calidad de los datos | `#,0` | Filas de `FactPuntuacion` (globales y subcompetencias) en el contexto. |
+| `Puntuaciones marcadas` | 7. Calidad de los datos | `#,0` | Puntuaciones con `CalidadKey` ≠ 0 (R25–R28). Se conservan; cada KPI excluye solo las marcas que le afectan. |
+| `% puntuaciones válidas` | 7. Calidad de los datos | `0.0%` | Puntuaciones con `CalidadKey` = 0 sobre todas las del contexto; no le afecta el filtro de calidad. |
 
 Los tres semáforos devuelven 1, 0 o −1 y su cadena de formato los muestra como «▲ Favorable», «● Neutro» o «▼ Desfavorable», de modo que el estado no depende solo del color (RNF05; decisión D-12). La definición completa de cada indicador está en `03_Fichas_KPI.md`.
 

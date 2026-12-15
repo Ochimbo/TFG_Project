@@ -6,12 +6,22 @@
   },
   {
     "Entity": "DimAnio",
+    "Property": "NotaConvocatoria",
+    "tipo": "Column"
+  },
+  {
+    "Entity": "DimAnio",
     "Property": "TieneConvocatoria",
     "tipo": "Column"
   },
   {
     "Entity": "DimAnio",
     "Property": "TipoConvocatoria",
+    "tipo": "Column"
+  },
+  {
+    "Entity": "DimCalidadDato",
+    "Property": "MotivoPrincipal",
     "tipo": "Column"
   },
   {
@@ -53,6 +63,11 @@
     "Entity": "DimPerfilAlumno",
     "Property": "Genero",
     "tipo": "Column"
+  },
+  {
+    "Entity": "_Medidas",
+    "Property": "% puntuaciones válidas (tarjeta)",
+    "tipo": "Measure"
   },
   {
     "Entity": "_Medidas",
@@ -162,6 +177,21 @@
   {
     "Entity": "_Medidas",
     "Property": "K12 % competencias que mejoran (tarjeta)",
+    "tipo": "Measure"
+  },
+  {
+    "Entity": "_Medidas",
+    "Property": "Puntuaciones (tarjeta)",
+    "tipo": "Measure"
+  },
+  {
+    "Entity": "_Medidas",
+    "Property": "Puntuaciones marcadas",
+    "tipo": "Measure"
+  },
+  {
+    "Entity": "_Medidas",
+    "Property": "Puntuaciones marcadas (tarjeta)",
     "tipo": "Measure"
   },
   {

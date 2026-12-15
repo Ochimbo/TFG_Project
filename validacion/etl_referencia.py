@@ -187,9 +187,22 @@ REGLAS_CALIDAD = [  # (bit, campos afectados, años afectados, regla del informe
     (8, ["PFRAN"], [2022], "R28 % por nivel no comparable"),
 ]
 
-NOTAS_CONVOCATORIA = {
+NOTAS_CONVOCATORIA = {  # incidencias de cada convocatoria (página de calidad de los datos)
+    2010: "Hábitat y edad no fiables: no se usan (R12, R18)",
+    2011: "Comprensión oral de inglés y lectora de catalán, fuera de serie (R27)",
+    2013: "Expresión escrita de inglés, fuera de serie (R27)",
+    2014: "Expresión escrita de inglés, fuera de serie; hábitat no fiable en un bloque de Baix Llobregat (R12, R27)",
+    2015: "Inglés: escrita no válida y puntuaciones censuradas; dimensiones de matemáticas fuera de serie (R25–R28)",
+    2016: ("Columnas de francés desordenadas, corregidas (R04); inglés fuera de serie (R27, R28); "
+           "fechas de nacimiento de relleno (R19)"),
+    2017: "Columnas de castellano desordenadas, corregidas (R03)",
+    2018: ("Expresión escrita de catalán censurada; niveles de catalán no comparables (R26, R28); "
+           "fechas de nacimiento de relleno (R19)"),
+    2019: "Niveles de logro de matemáticas no comparables (R28)",
     2020: "Sin prueba por la COVID-19",
     2021: "Primera convocatoria tras la COVID-19 (se compara con 2019)",
+    2022: "Niveles de logro de francés no comparables (R28)",
+    2024: "Barcelona Comarques pasa a ser el Barcelonès; la Cerdanya pasa de Girona a Alt Pirineu i Aran (R14)",
 }
 
 TABLAS_MODELO = ["DimAnio", "DimContextoCentro", "DimPerfilAlumno", "DimCompetencia",
@@ -456,11 +469,14 @@ def construir_dimensiones(con: duckdb.DuckDBPyConnection) -> None:
     filas = []
     for clave in range(16):
         problemas = [texto for bit, _, texto in BITS_CALIDAD if clave & bit]
+        # MotivoPrincipal: el primer problema de BITS_CALIDAD (de más a menos grave); MotivoOrden: su posición
+        orden = next((i for i, (bit, _, _) in enumerate(BITS_CALIDAD, start=1) if clave & bit), 0)
         filas.append((clave, *[bool(clave & bit) for bit, _, _ in BITS_CALIDAD],
-                      "Válido" if clave == 0 else "; ".join(problemas)))
+                      "Válido" if clave == 0 else "; ".join(problemas),
+                      BITS_CALIDAD[orden - 1][2] if orden else "Válido", orden))
     _crear_tabla(con, "DimCalidadDato", filas, pa.schema(
         [("CalidadKey", i64)] + [(col, bln) for _, col, _ in BITS_CALIDAD]
-        + [("DescripcionCalidad", txt)]))
+        + [("DescripcionCalidad", txt), ("MotivoPrincipal", txt), ("MotivoOrden", i64)]))
 
 
 # =======================================================================================

@@ -10,6 +10,7 @@ F_EQUI = "2. Equidad e inclusión"
 F_TERR = "3. Territorio y entorno"
 F_PROG = "4. Eficiencia y progreso"
 F_SEMA = "5. Estado de los KPIs"
+F_CAL = "7. Calidad de los datos"
 
 FMT_PUNT = "0.0"
 FMT_PCT = "0.0%"
@@ -571,6 +572,47 @@ RETURN
         0
     )""",
     ),
+    # Página de calidad de los datos: cuántas puntuaciones hay y cuántas tienen alguna marca de calidad (R25-R28).
+    # Las puntuaciones marcadas no se borran; cada KPI excluye solo las marcas que le afectan.
+    dict(
+        name="Puntuaciones",
+        guid=str(uuid.uuid5(uuid.uuid5(uuid.NAMESPACE_URL, "https://tfg.fib.upc/CMI_Educacion_Primaria"), "_Medidas/Puntuaciones")),
+        folder=F_CAL,
+        fmt=FMT_CNT,
+        desc=["Número de puntuaciones (filas de FactPuntuacion: globales y subcompetencias) en el contexto."],
+        expr="COUNTROWS ( FactPuntuacion )",
+    ),
+    dict(
+        name="Puntuaciones marcadas",
+        guid=str(uuid.uuid5(uuid.uuid5(uuid.NAMESPACE_URL, "https://tfg.fib.upc/CMI_Educacion_Primaria"), "_Medidas/Puntuaciones marcadas")),
+        folder=F_CAL,
+        fmt=FMT_CNT,
+        desc=["Número de puntuaciones con alguna marca de calidad (DimCalidadDato[CalidadKey] distinto de 0: no "
+              "válida, censurada, no comparable en la serie o nivel no comparable; R25-R28). Se conservan en el "
+              "modelo y cada KPI excluye solo las marcas que le afectan. BLANK si no hay ninguna."],
+        expr="""CALCULATE (
+    COUNTROWS ( FactPuntuacion ),
+    KEEPFILTERS ( DimCalidadDato[CalidadKey] <> 0 )
+)""",
+    ),
+    dict(
+        name="% puntuaciones válidas",
+        guid=str(uuid.uuid5(uuid.uuid5(uuid.NAMESPACE_URL, "https://tfg.fib.upc/CMI_Educacion_Primaria"), "_Medidas/% puntuaciones válidas")),
+        folder=F_CAL,
+        fmt=FMT_PCT,
+        desc=["Proporción de puntuaciones sin ninguna marca de calidad (DimCalidadDato[CalidadKey] = 0) sobre "
+              "todas las puntuaciones del contexto. No le afecta el filtro de calidad del dato."],
+        expr="""DIVIDE (
+    CALCULATE (
+        COUNTROWS ( FactPuntuacion ),
+        DimCalidadDato[CalidadKey] = 0
+    ),
+    CALCULATE (
+        COUNTROWS ( FactPuntuacion ),
+        REMOVEFILTERS ( DimCalidadDato )
+    )
+)""",
+    ),
 ]
 
 # Medidas de las tarjetas: la tarjeta de Power BI muestra «(En blanco)» cuando su medida no tiene valor y no
@@ -585,6 +627,7 @@ TARJETAS = [
     "K06 Dispersión de resultados", "K07 Desviación respecto a Cataluña", "K08 Diferencia urbano - rural",
     "K09 Posición del área", "K10 Variación interanual", "K12 % competencias que mejoran",
     "Estado K01", "Estado K03", "Estado K10",
+    "Puntuaciones", "Puntuaciones marcadas", "% puntuaciones válidas",
 ]
 NS_TARJETAS = uuid.uuid5(uuid.NAMESPACE_URL, "https://tfg.fib.upc/CMI_Educacion_Primaria")
 

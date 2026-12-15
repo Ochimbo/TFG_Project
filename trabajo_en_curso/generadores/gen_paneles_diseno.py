@@ -26,7 +26,7 @@ TINTA = (40, 40, 40)
 GRIS = (110, 110, 110)
 CABECERA = (232, 232, 232)
 FONDO_VISUAL = (248, 248, 248)
-ANCHO_TITULO_TABLA = 190  # columna del título a la izquierda de las tablas (gen_pbir.py)
+ANCHO_TITULO_TABLA = 150  # columna del título a la izquierda de las tablas (gen_pbir.py)
 AVISO = (191, 0, 0)  # color del «Aviso:» del informe (#BF0000, rojo del Departament d'Educació)
 
 TIPOS = {
@@ -37,11 +37,13 @@ TIPOS = {
     "hundredPercentStackedBarChart": "Barras apiladas al 100 %",
     "tableEx": "Tabla",
     "pivotTable": "Matriz",
+    "columnChart": "Columnas apiladas",
 }
 PAGINAS_SALIDA = {
     "Estrategico_Departamento": "panel_estrategico.png",
     "Tactico_Inspeccion": "panel_tactico.png",
     "Operativo_Direccion_Centro": "panel_operativo.png",
+    "Calidad_Datos": "panel_calidad.png",
 }
 
 

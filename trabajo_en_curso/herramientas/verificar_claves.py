@@ -56,7 +56,7 @@ def literal(code, nombre):
     txt = code[j:k + 1]
     txt = re.sub(r"//[^\n]*", "", txt)
     if apertura == "[":  # registro M -> dict
-        pares = re.findall(r'(#"[^"]*"|\w+)\s*=\s*([^,\]\n]+)', txt)
+        pares = re.findall(r'(#"[^"]*"|\w+)\s*=\s*("[^"]*"|[^,\]\n]+)', txt)
         return {(k[2:-1] if k.startswith("#") else k): ast.literal_eval(v.strip()) for k, v in pares}
     py = txt.replace("{", "[").replace("}", "]")
     py = re.sub(r"\btrue\b", "True", py)
@@ -115,7 +115,9 @@ check([tuple(r) for r in filas_niv] == [tuple(r) for r in pq["DimNivelLogro"]], 
 
 # ---- DimCalidadDato
 bits = literal(M["partition_DimCalidadDato"], "Bits")
-dim_cal = [(k, *[bool(k & b) for b, _ in bits], "Válido" if k == 0 else "; ".join(t for b, t in bits if k & b)) for k in range(16)]
+motivo = {k: next(((i, t) for i, (b, t) in enumerate(bits, start=1) if k & b), (0, "Válido")) for k in range(16)}
+dim_cal = [(k, *[bool(k & b) for b, _ in bits], "Válido" if k == 0 else "; ".join(t for b, t in bits if k & b),
+            motivo[k][1], motivo[k][0]) for k in range(16)]
 check(dim_cal == [tuple(r) for r in pq["DimCalidadDato"]], "DimCalidadDato M == parquet")
 reglas = literal(M["partition_FactPuntuacion"], "ReglasCalidad")
 mapa = {}

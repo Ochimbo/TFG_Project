@@ -558,6 +558,65 @@ table _Medidas
 		displayFolder: 6. Tarjetas
 		lineageTag: 8923760e-6b33-5da5-945c-8259d06552fb
 
+	/// Número de puntuaciones (filas de FactPuntuacion: globales y subcompetencias) en el contexto.
+	measure Puntuaciones = COUNTROWS ( FactPuntuacion )
+		formatString: #,0
+		displayFolder: 7. Calidad de los datos
+		lineageTag: 0765bfdb-4524-55b1-b7df-c86d97589b7b
+
+	/// Número de puntuaciones con alguna marca de calidad (DimCalidadDato[CalidadKey] distinto de 0: no válida, censurada, no comparable en la serie o nivel no comparable; R25-R28). Se conservan en el modelo y cada KPI excluye solo las marcas que le afectan. BLANK si no hay ninguna.
+	measure 'Puntuaciones marcadas' =
+			CALCULATE (
+			    COUNTROWS ( FactPuntuacion ),
+			    KEEPFILTERS ( DimCalidadDato[CalidadKey] <> 0 )
+			)
+		formatString: #,0
+		displayFolder: 7. Calidad de los datos
+		lineageTag: 9b3cab1c-2baa-536a-be1d-3cfb5a2f33c5
+
+	/// Proporción de puntuaciones sin ninguna marca de calidad (DimCalidadDato[CalidadKey] = 0) sobre todas las puntuaciones del contexto. No le afecta el filtro de calidad del dato.
+	measure '% puntuaciones válidas' =
+			DIVIDE (
+			    CALCULATE (
+			        COUNTROWS ( FactPuntuacion ),
+			        DimCalidadDato[CalidadKey] = 0
+			    ),
+			    CALCULATE (
+			        COUNTROWS ( FactPuntuacion ),
+			        REMOVEFILTERS ( DimCalidadDato )
+			    )
+			)
+		formatString: 0.0%
+		displayFolder: 7. Calidad de los datos
+		lineageTag: 0ee77516-682c-5730-8840-a25d8ca5fa6f
+
+	/// Texto de «Puntuaciones» para su tarjeta: el valor con su formato o un guion («—») cuando la medida está en blanco, para que la tarjeta no muestre «(En blanco)». Es texto; para cálculos usar la medida original.
+	measure 'Puntuaciones (tarjeta)' =
+			VAR _valor = [Puntuaciones]
+			RETURN
+			    IF ( ISBLANK ( _valor ), "—", FORMAT ( _valor, "#,0" ) )
+		isHidden
+		displayFolder: 6. Tarjetas
+		lineageTag: fbd02fb5-6c45-5c87-8d47-1f3c35e07be0
+
+	/// Texto de «Puntuaciones marcadas» para su tarjeta: el valor con su formato o un guion («—») cuando la medida está en blanco, para que la tarjeta no muestre «(En blanco)». Es texto; para cálculos usar la medida original.
+	measure 'Puntuaciones marcadas (tarjeta)' =
+			VAR _valor = [Puntuaciones marcadas]
+			RETURN
+			    IF ( ISBLANK ( _valor ), "—", FORMAT ( _valor, "#,0" ) )
+		isHidden
+		displayFolder: 6. Tarjetas
+		lineageTag: f4f933dc-0321-5aa7-8a2c-e3fb9d2ca15b
+
+	/// Texto de «% puntuaciones válidas» para su tarjeta: el valor con su formato o un guion («—») cuando la medida está en blanco, para que la tarjeta no muestre «(En blanco)». Es texto; para cálculos usar la medida original.
+	measure '% puntuaciones válidas (tarjeta)' =
+			VAR _valor = [% puntuaciones válidas]
+			RETURN
+			    IF ( ISBLANK ( _valor ), "—", FORMAT ( _valor, "0.0%" ) )
+		isHidden
+		displayFolder: 6. Tarjetas
+		lineageTag: e2211517-d64a-5ac6-b15a-8aa77145fcea
+
 	column Columna
 		dataType: string
 		isHidden

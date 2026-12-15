@@ -45,7 +45,7 @@ TABLES = {
     "DimCalidadDato": [
         ("CalidadKey", "int64"), ("NoValida", "boolean"), ("Censurada", "boolean"),
         ("NoComparableSerie", "boolean"), ("NivelNoComparable", "boolean"),
-        ("DescripcionCalidad", "string"),
+        ("DescripcionCalidad", "string"), ("MotivoPrincipal", "string"), ("MotivoOrden", "int64"),
     ],
     "FactEvaluacion": [
         ("EvaluacionID", "int64"), ("AnioKey", "int64"), ("ContextoKey", "int64"),

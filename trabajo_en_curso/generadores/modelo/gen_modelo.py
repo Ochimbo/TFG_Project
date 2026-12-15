@@ -57,7 +57,7 @@ TABLAS = {
         ("TipoConvocatoria", "string", False, None, "Solo años con prueba (sin 2020) o Año sin prueba (2020). Es el texto de la casilla que quita 2020 de los gráficos de evolución; los KPIs temporales ya lo saltan mediante IndiceConvocatoria."),
         ("IndiceConvocatoria", "int64", True, None, "Número de orden 1..N de las convocatorias con datos (vacío en 2020). Las comparaciones temporales usan este índice, no Anio - 1."),
         ("EsUltimaConvocatoria", "boolean", False, None, "VERDADERO en el último año con datos."),
-        ("NotaConvocatoria", "string", False, None, "Advertencia sobre la convocatoria (2020 sin prueba; 2021 se compara con 2019)."),
+        ("NotaConvocatoria", "string", False, None, "Incidencias de la convocatoria: 2020 sin prueba, 2021 se compara con 2019 y lo que se corrigió o marcó en los datos de cada año (página de calidad)."),
     ]),
     "DimContextoCentro": ("Dimensiones", "Contexto del centro: área territorial x naturaleza x hábitat (15 x 2 x 4 = 120 filas). Clave = AreaCodigo * 100 + NaturalezaCodigo * 10 + HabitatCodigo.", [
         ("ContextoKey", "int64", True, None, "Clave determinista: AreaCodigo * 100 + NaturalezaCodigo * 10 + HabitatCodigo."),
@@ -112,6 +112,8 @@ TABLAS = {
         ("NoComparableSerie", "boolean", False, None, "R27: escala no comparable con el resto de la serie temporal."),
         ("NivelNoComparable", "boolean", False, None, "R28: el porcentaje por nivel de logro no es comparable (solo globales). K03 la excluye."),
         ("DescripcionCalidad", "string", False, "CalidadKey", "Válido o lista de problemas de calidad de la puntuación."),
+        ("MotivoPrincipal", "string", False, "MotivoOrden", "Problema más grave de la puntuación (No válida, Censurada, No comparable en la serie o Nivel no comparable) o Válido. Una sola categoría por puntuación para el gráfico de la página de calidad."),
+        ("MotivoOrden", "int64", True, None, "Orden de MotivoPrincipal: 0 Válido, 1 No válida, 2 Censurada, 3 No comparable en la serie, 4 Nivel no comparable."),
     ]),
     "FactEvaluacion": ("Hechos", "Una fila por registro de Datos.csv (alumno evaluado en una convocatoria). Base de la medida Alumnos evaluados.", [
         ("EvaluacionID", "int64", True, None, "Posición del registro en Datos.csv (1..N), asignada antes de cualquier filtro (R01)."),

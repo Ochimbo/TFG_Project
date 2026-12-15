@@ -52,7 +52,7 @@ COLUMNAS_CONTRATO = {
                        "PeriodoDisenoInicio", "EsInformativa"],
     "DimNivelLogro": ["NivelKey", "Nivel", "LimiteInferior", "LimiteSuperior", "NivelOrden"],
     "DimCalidadDato": ["CalidadKey", "NoValida", "Censurada", "NoComparableSerie", "NivelNoComparable",
-                       "DescripcionCalidad"],
+                       "DescripcionCalidad", "MotivoPrincipal", "MotivoOrden"],
     "FactEvaluacion": ["EvaluacionID", "AnioKey", "ContextoKey", "PerfilKey", "TieneCodigoAlumno",
                        "CompetenciasEvaluadas"],
     "FactPuntuacion": ["AnioKey", "ContextoKey", "PerfilKey", "CompetenciaKey", "NivelKey", "CalidadKey",

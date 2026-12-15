@@ -12,8 +12,11 @@ RAIZ = Path(__file__).resolve().parents[2]
 SALIDA = RAIZ / "Documentation/Docu_Final/Memoria/Latex_Memoria/imagenes/especificacion"
 
 E = 2
-ANCHO, ALTO = 1280, 950
-FUENTES = "/usr/share/fonts/truetype/lato/"
+ANCHO, ALTO = 1280, 1010
+# Lato: carpeta de Linux (paquete fonts-lato) o de Windows; se usa la primera que exista
+FUENTES = next((c for c in ("/usr/share/fonts/truetype/lato/", "C:/Windows/Fonts/",
+                            str(Path.home() / "AppData/Local/Microsoft/Windows/Fonts") + "/")
+                if (Path(c) / "Lato-Regular.ttf").exists()), "/usr/share/fonts/truetype/lato/")
 TINTA = (40, 40, 40)
 GRIS = (110, 110, 110)
 FONDO_CU = (244, 244, 244)
@@ -84,15 +87,15 @@ def include(origen, destino, etiqueta_dx=0, etiqueta_dy=-12):
 
 
 # Límite del sistema
-SX0, SY0, SX1, SY1 = 300, 20, 1100, 910
+SX0, SY0, SX1, SY1 = 300, 20, 1100, 975
 d.rectangle(r(SX0, SY0, SX1, SY1), outline=TINTA, width=2 * E)
 d.text(r(SX0 + 16, SY0 + 12), "CMI de la evaluación de 6.º de primaria", font=fuente(19, "Bold"), fill=TINTA)
 
 # Casos de uso
-C1 = (660, 850)
-C2, C3, C4 = (480, 410), (480, 545), (480, 680)
-C5, C6, C10 = (480, 110), (480, 200), (480, 290)
-C7, C8, C9 = (925, 575), (925, 670), (925, 765)
+C1 = (660, 915)
+C2, C3, C4 = (480, 480), (480, 615), (480, 750)
+C5, C6, C10, C11 = (480, 110), (480, 195), (480, 280), (480, 365)
+C7, C8, C9 = (925, 645), (925, 740), (925, 835)
 caso(*C1, "CU01", "Cargar y depurar\nlas convocatorias")
 caso(*C2, "CU02", "Consultar el panel estratégico")
 caso(*C3, "CU03", "Consultar el panel táctico")
@@ -100,15 +103,16 @@ caso(*C4, "CU04", "Consultar el panel operativo")
 caso(*C5, "CU05", "Filtrar los resultados")
 caso(*C6, "CU06", "Consultar la evolución temporal")
 caso(*C10, "CU10", "Cambiar de panel")
+caso(*C11, "CU11", "Consultar la calidad\nde los datos")
 caso(*C7, "CU07", "Comparar con Cataluña")
 caso(*C8, "CU08", "Desglosar por subcompetencias")
 caso(*C9, "CU09", "Consultar la distribución\npor nivel de logro")
 
 # Actores principales y generalización hacia el usuario genérico
-UX, UY = 75, 170
+UX, UY = 75, 250
 actor(UX, UY, "Usuario\ndel CMI")
-perfiles = [(190, 410, "Departamento de\nEducación (E)"), (190, 545, "Inspección\nterritorial (T)"),
-            (190, 680, "Dirección\nde centro (O)")]
+perfiles = [(190, 480, "Departamento de\nEducación (E)"), (190, 615, "Inspección\nterritorial (T)"),
+            (190, 750, "Dirección\nde centro (O)")]
 for x, y, nombre in perfiles:
     actor(x, y, nombre)
 tronco_y0 = UY + 112
@@ -117,7 +121,7 @@ d.line(r(UX, tronco_y0, UX, perfiles[-1][1] - 12), fill=TINTA, width=2 * E)
 for x, y, _ in perfiles:
     d.line(r(UX, y - 12, x - 20, y - 12), fill=TINTA, width=2 * E)
 
-for cu in (C5, C6, C10):
+for cu in (C5, C6, C10, C11):
     asociacion(UX + 20, UY - 12, cu)
 for (x, y, _), cu in zip(perfiles, (C2, C3, C4)):
     asociacion(x + 20, y - 12, cu)
@@ -128,9 +132,9 @@ include(C4, C8, etiqueta_dy=-13)
 include(C4, C9, etiqueta_dx=-20, etiqueta_dy=8)
 
 # Carga de datos: desarrolladora y sistema externo
-actor(190, 850, "Desarrolladora")
-asociacion(210, 838, C1)
-PX, PY = 1195, 850
+actor(190, 915, "Desarrolladora")
+asociacion(210, 903, C1)
+PX, PY = 1195, 915
 actor(PX, PY, "Portal de\nDatos Abiertos")
 d.text(r(PX, PY - 66), "«sistema externo»", font=fuente(14, "Italic"), fill=GRIS, anchor="mm")
 asociacion(PX - 20, PY - 12, C1)

@@ -486,6 +486,21 @@ RF18 & Ofrecer un panel operativo que permita definir un contexto de centro (ár
 \end{table}
 \end{revisado}
 
+Durante el diseño se añadió un requisito más (Tabla~\ref{tab:rf_calidad}). El análisis de calidad de los datos y la validación de las cifras no se veían en ningún panel, y un usuario no tenía forma de saber por qué algunas cifras salen en blanco o no se comparan entre convocatorias. RF19 lleva esa información al propio cuadro de mando, en una página común a los tres perfiles.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{} p{1.2cm} X p{2.2cm} @{}}
+\toprule
+\textbf{ID} & \textbf{Requisito} & \textbf{Origen} \\ \midrule
+RF19 & Ofrecer una página de calidad de los datos que muestre cuántas puntuaciones se han cargado y cuántas están marcadas, por convocatoria y motivo, qué incidencias tuvo cada convocatoria y cómo se ha comprobado que las cifras son correctas. & E, T, O \\ \bottomrule
+\end{tabularx}
+\caption{Requisito funcional de la calidad de los datos.}
+\label{tab:rf_calidad}
+\end{table}
+
 \subsection{Requisitos no funcionales}
 Los requisitos no funcionales se clasifican según las características de calidad del producto de la norma ISO/IEC 25010 \cite{iso25010_2011}. Cada uno tiene un criterio de aceptación que permite comprobar si se cumple (Tabla~\ref{tab:rnf}). Después de la tabla, una ficha para cada requisito añade la justificación y el método de evaluación.
 
@@ -566,8 +581,8 @@ Método de evaluación & Prueba con usuarios de perfiles representativos: tareas
 Requisito de & Usabilidad (operabilidad). \\ \addlinespace
 Descripción & Cada panel muestra todo su contenido en una pantalla, sin desplazamiento vertical ni horizontal. \\ \addlinespace
 Justificación & Un cuadro de mando se lee de un vistazo \cite{few2006information}. Lo que queda fuera de la pantalla no se compara con lo demás y obliga al usuario a recordarlo. \\ \addlinespace
-Criterio de aceptación & Las tres páginas del informe tienen un lienzo de 1280 $\times$ 720 píxeles, ningún elemento visual sobresale de él y la página no tiene barras de desplazamiento. \\ \addlinespace
-Método de evaluación & Comprobación del tamaño de cada página y de la posición de cada elemento en los ficheros del informe, e inspección de los tres paneles en Power BI Desktop con la vista ajustada a la página. \\ \bottomrule
+Criterio de aceptación & Todas las páginas del informe tienen un lienzo de 1280 $\times$ 720 píxeles, ningún elemento visual sobresale de él y la página no tiene barras de desplazamiento. \\ \addlinespace
+Método de evaluación & Comprobación del tamaño de cada página y de la posición de cada elemento en los ficheros del informe, e inspección de todas las páginas en Power BI Desktop con la vista ajustada a la página. \\ \bottomrule
 \end{tabularx}
 \caption{Ficha Volere del requisito RNF03.}
 \label{tab:rnf03}
@@ -1225,7 +1240,7 @@ La especificación describe qué hará el sistema desde el punto de vista de qui
 
 \section{Modelo de casos de uso}
 \label{sec:casos_uso}
-El modelo tiene seis actores (Figura~\ref{fig:casos_uso}). Los actores principales son los tres perfiles de decisión (E, T y O), que se representan como especializaciones de un actor genérico, el usuario del CMI. Este actor reúne lo que puede hacer cualquier perfil: filtrar los resultados, consultar su evolución y cambiar de panel. Cada perfil añade la consulta de su propio panel. La desarrolladora es la única que carga y actualiza los datos, y el Portal de Datos Abiertos interviene como sistema externo porque de él sale el fichero de origen \cite{transparencia_catalunya_2024}. Las directoras del TFG y los beneficiarios indirectos de la Tabla~\ref{tab:stakeholders} no interactúan con el sistema, así que no aparecen en el modelo.
+El modelo tiene seis actores (Figura~\ref{fig:casos_uso}). Los actores principales son los tres perfiles de decisión (E, T y O), que se representan como especializaciones de un actor genérico, el usuario del CMI. Este actor reúne lo que puede hacer cualquier perfil: filtrar los resultados, consultar su evolución, cambiar de panel y consultar la calidad de los datos. Cada perfil añade la consulta de su propio panel. La desarrolladora es la única que carga y actualiza los datos, y el Portal de Datos Abiertos interviene como sistema externo porque de él sale el fichero de origen \cite{transparencia_catalunya_2024}. Las directoras del TFG y los beneficiarios indirectos de la Tabla~\ref{tab:stakeholders} no interactúan con el sistema, así que no aparecen en el modelo.
 
 \begin{figure}[H]
 \centering
@@ -1236,7 +1251,7 @@ El modelo tiene seis actores (Figura~\ref{fig:casos_uso}). Los actores principal
 
 Los paneles táctico y operativo incluyen la comparación con Cataluña (CU07), porque los dos sitúan un territorio o un contexto frente al total. El panel operativo incluye además el desglose por subcompetencias (CU08) y la distribución del alumnado por nivel de logro (CU09), que muestran en qué falla un contexto concreto. El cálculo de los indicadores, su estado y la regla de las 30 puntuaciones no forman casos de uso propios, porque el usuario no los pide: el sistema los aplica en cada consulta y se describen dentro de los casos que los usan.
 
-La Tabla~\ref{tab:casos_uso} relaciona cada caso de uso con su actor y con los requisitos funcionales que cubre. Cada requisito, de RF01 a RF18, queda cubierto por al menos un caso de uso.
+La Tabla~\ref{tab:casos_uso} relaciona cada caso de uso con su actor y con los requisitos funcionales que cubre. Cada requisito, de RF01 a RF19, queda cubierto por al menos un caso de uso.
 
 \begin{table}[H]
 \centering
@@ -1254,14 +1269,15 @@ CU06 & Consultar la evolución temporal & Usuario del CMI & RF08, RF14, RF15 \\ 
 CU07 & Comparar con Cataluña & Incluido en CU03 y CU04 & RF09, RF13, RF14 \\ \addlinespace
 CU08 & Desglosar por subcompetencias & Incluido en CU04 & RF07, RF14 \\ \addlinespace
 CU09 & Consultar la distribución por nivel de logro & Incluido en CU04 & RF04, RF12, RF14 \\ \addlinespace
-CU10 & Cambiar de panel & Usuario del CMI & RF10 \\ \bottomrule
+CU10 & Cambiar de panel & Usuario del CMI & RF10 \\ \addlinespace
+CU11 & Consultar la calidad de los datos & Usuario del CMI & RF03--RF05, RF19 \\ \bottomrule
 \end{tabularx}
 \caption{Casos de uso, actores y requisitos funcionales que cubren.}
 \label{tab:casos_uso}
 \end{table}
 
 \subsection{Descripción de los casos de uso}
-Cada caso de uso se describe con una ficha (Tablas~\ref{tab:cu01} a \ref{tab:cu10}) que indica el actor, la precondición, el flujo principal y las extensiones, que son los caminos que se apartan del flujo principal. Las extensiones se numeran con el paso del que salen; por ejemplo, 3a es una alternativa al paso 3. En los casos incluidos (CU07, CU08 y CU09), el actor es el del caso que los incluye.
+Cada caso de uso se describe con una ficha (Tablas~\ref{tab:cu01} a \ref{tab:cu11}) que indica el actor, la precondición, el flujo principal y las extensiones, que son los caminos que se apartan del flujo principal. Las extensiones se numeran con el paso del que salen; por ejemplo, 3a es una alternativa al paso 3. En los casos incluidos (CU07, CU08 y CU09), el actor es el del caso que los incluye.
 
 \begin{table}[H]
 \centering
@@ -1444,6 +1460,24 @@ Requisitos & RF10. \\ \bottomrule
 \label{tab:cu10}
 \end{table}
 
+\begin{table}[H]
+\centering
+\small
+\setstretch{1.0}\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.8cm} X @{}}
+\toprule
+\textbf{CU11} & \textbf{Consultar la calidad de los datos} \\ \midrule
+Actor principal & Usuario del CMI (E, T u O). \\ \addlinespace
+Precondición & Los datos están cargados (CU01). \\ \addlinespace
+Flujo principal & 1. El usuario abre la página de calidad de los datos.\newline 2. El sistema muestra, para todas las convocatorias, los registros y las puntuaciones cargados, el porcentaje de puntuaciones válidas, las puntuaciones marcadas y el resultado de la comparación con las medias oficiales.\newline 3. El sistema muestra las puntuaciones marcadas de cada convocatoria por motivo y las incidencias conocidas de cada una.\newline 4. El usuario elige un año, una competencia o un motivo.\newline 5. El sistema recalcula las cifras con esa selección. \\ \addlinespace
+Extensiones & 4a. El usuario elige un motivo: el gráfico muestra solo ese motivo, y las tarjetas siguen contando todas las puntuaciones de la selección. \\ \addlinespace
+Postcondición & Ninguna: la consulta no modifica los datos. \\ \addlinespace
+Requisitos & RF03--RF05, RF19. \\ \bottomrule
+\end{tabularx}
+\caption{Ficha del caso de uso CU11.}
+\label{tab:cu11}
+\end{table}
+
 \FloatBarrier
 \section{Modelo conceptual}
 \label{sec:modelo_conceptual}
@@ -1529,7 +1563,7 @@ context Convocatoria inv sinPruebaSinEvaluaciones:
 \label{sec:historias}
 Las historias de usuario recogen los requisitos como necesidades concretas de quien usa el sistema y forman el \textit{backlog} del desarrollo (Sección~\ref{sec:metodologia}). Siguen el formato \guillemotleft{}Como [perfil], quiero [acción] para [objetivo]\guillemotright{} y cada una tiene criterios de aceptación, que permiten decidir en la revisión de cada \textit{sprint} si la historia está terminada. Un caso de uso describe una interacción completa con el sistema, y una historia, una sola necesidad, así que un mismo caso de uso puede dar lugar a varias historias.
 
-La Tabla~\ref{tab:historias} agrupa las historias por perfil. La columna de trazabilidad indica el caso de uso, los requisitos y la prioridad. La prioridad sigue el alcance de la Tabla~\ref{tab:alcance}: las historias imprescindibles forman el alcance mínimo y la única opcional (HU15) corresponde a una de las extensiones.
+La Tabla~\ref{tab:historias} agrupa las historias por perfil. La columna de trazabilidad indica el caso de uso, los requisitos y la prioridad. La prioridad sigue el alcance de la Tabla~\ref{tab:alcance}: las historias imprescindibles forman el alcance mínimo y la única opcional (HU16) corresponde a una de las extensiones. HU15 se añadió durante el diseño, junto con RF19.
 
 {\small\setstretch{1.0}\renewcommand{\arraystretch}{1.15}
 \begin{longtable}{@{} p{1cm} p{10.6cm} >{\raggedright\arraybackslash}p{2.7cm} @{}}
@@ -1560,7 +1594,8 @@ HU11 & \textit{Como director o directora de un centro, quiero ver cómo se repar
 HU12 & \textit{Como usuario del CMI, quiero que se mantenga la selección de año, competencia y área al cambiar de panel para no tener que repetir los filtros.}\newline \textbullet{} Al cambiar de panel, los filtros de año, competencia y área conservan su valor.\newline \textbullet{} Cada panel cabe en una pantalla sin desplazamiento. & CU05, CU10\newline RF10, RNF03\newline Imprescindible \\ \addlinespace
 HU13 & \textit{Como desarrolladora, quiero incorporar una convocatoria nueva sustituyendo el fichero para no tener que rediseñar el modelo cada año.}\newline \textbullet{} La actualización solo requiere cambiar el fichero y, si acaso, parámetros documentados.\newline \textbullet{} El número de registros por convocatoria coincide con el del fichero. & CU01\newline RF01, RNF09\newline Imprescindible \\ \addlinespace
 HU14 & \textit{Como desarrolladora, quiero que la carga se detenga cuando el fichero tenga algo no previsto para no publicar datos erróneos.}\newline \textbullet{} Una puntuación fuera de 0--100 o un código desconocido detienen la carga.\newline \textbullet{} El mensaje indica la regla incumplida.\newline \textbullet{} Se conservan los datos de la carga anterior. & CU01\newline RF02--RF05\newline Imprescindible \\ \addlinespace
-HU15 & \textit{Como inspector o inspectora, quiero consultar el CMI desde el navegador y ver solo mi territorio para no tener que instalar Power BI Desktop.}\newline \textbullet{} El informe está publicado en Power BI Service.\newline \textbullet{} La seguridad a nivel de fila limita los datos al área del usuario. & Extensión\newline Tabla~\ref{tab:alcance}\newline Opcional \\ \addlinespace
+HU15 & \textit{Como usuario del CMI, quiero ver qué problemas tenían los datos de cada convocatoria y cómo se ha comprobado que las cifras son correctas para confiar en lo que muestran los paneles.}\newline \textbullet{} Una página muestra las puntuaciones marcadas por convocatoria y motivo, sin borrarlas.\newline \textbullet{} Cada convocatoria con alguna incidencia tiene una nota que la explica y cita la regla.\newline \textbullet{} Se indica el resultado de la comparación con las medias oficiales y la fecha de la última validación. & CU11\newline RF19\newline Añadida en el diseño \\ \addlinespace
+HU16 & \textit{Como inspector o inspectora, quiero consultar el CMI desde el navegador y ver solo mi territorio para no tener que instalar Power BI Desktop.}\newline \textbullet{} El informe está publicado en Power BI Service.\newline \textbullet{} La seguridad a nivel de fila limita los datos al área del usuario. & Extensión\newline Tabla~\ref{tab:alcance}\newline Opcional \\ \addlinespace
 \end{longtable}}
 
 % ------------------------------------------
@@ -1581,7 +1616,7 @@ La arquitectura general reparte las funciones del sistema entre sus partes. La F
     \item \textbf{ETL.} Power Query lee el fichero, comprueba que cumple las reglas de la auditoría, unifica los códigos, corrige los errores estructurales y marca la calidad de cada puntuación (RF01--RF05).
     \item \textbf{Modelo dimensional.} Los datos depurados se cargan en el motor en memoria de Power BI, en un esquema en estrella con dos tablas de hechos y seis dimensiones (Sección~\ref{sec:modelo_dimensional}).
     \item \textbf{Lógica analítica.} Las medidas DAX calculan los 12 KPIs, su estado y la regla de las 30 puntuaciones según los filtros activos en cada momento (RF11, RF13, RF14).
-    \item \textbf{Interfaz.} El informe de Power BI contiene los tres paneles, uno por perfil (RF16--RF18), con los filtros sincronizados entre ellos (RF10).
+    \item \textbf{Interfaz.} El informe de Power BI contiene los tres paneles, uno por perfil (RF16--RF18), con los filtros sincronizados entre ellos (RF10), y una página común de calidad de los datos (RF19).
 \end{enumerate}
 
 \begin{figure}[H]
@@ -1698,7 +1733,7 @@ Las seis dimensiones dan el contexto en el que se analizan los hechos. Cinco son
 
 \texttt{DimNivelLogro} tiene los cuatro niveles internos del TFG (bajo, medio-bajo, medio-alto y alto, con cortes en 55, 70 y 85) y el miembro \guillemotleft{}No aplica\guillemotright{}. Los cortes se justifican en la Sección~\ref{sec:semaforos}.
 
-\texttt{DimCalidadDato} tiene las 16 combinaciones de las cuatro marcas de calidad que asigna la ETL (RF04): no válida (bit 1), censurada (bit 2), escala no comparable en la serie (bit 4) y nivel no comparable (bit 8). Cada puntuación lleva una sola clave en lugar de cuatro columnas de 17,7 millones de filas, y cada KPI decide qué marcas excluye. La Sección~\ref{sec:reglas_limpieza} indica qué celdas recibe cada marca.
+\texttt{DimCalidadDato} tiene las 16 combinaciones de las cuatro marcas de calidad que asigna la ETL (RF04): no válida (bit 1), censurada (bit 2), escala no comparable en la serie (bit 4) y nivel no comparable (bit 8). Cada puntuación lleva una sola clave en lugar de cuatro columnas de 17,7 millones de filas, y cada KPI decide qué marcas excluye. La Sección~\ref{sec:reglas_limpieza} indica qué celdas recibe cada marca. Como una puntuación puede tener varias marcas a la vez, la columna \texttt{MotivoPrincipal} se queda con la más grave, en el orden anterior, para que la página de calidad de los datos cuente cada puntuación marcada una sola vez.
 
 Las dimensiones tienen dos jerarquías. En \texttt{DimCompetencia}, cada competencia agrupa sus subcompetencias, y en \texttt{DimContextoCentro}, cada serie comparable agrupa sus áreas territoriales. Los atributos de texto se ordenan con una columna numérica oculta, de modo que las áreas, los niveles o las situaciones de edad aparecen en su orden lógico y no en el alfabético.
 
@@ -1723,7 +1758,7 @@ La Tabla~\ref{tab:diccionario} recoge las columnas visibles de las dimensiones, 
 \texttt{TieneConvocatoria} & Booleano & Falso en 2020, año sin prueba. \\
 \texttt{TipoConvocatoria} & Texto & \guillemotleft{}Solo años con prueba (sin 2020)\guillemotright{} o \guillemotleft{}Año sin prueba (2020)\guillemotright{}; es el texto de la casilla que quita 2020 de los gráficos de evolución. \\
 \texttt{EsUltimaConvocatoria} & Booleano & Verdadero en la última convocatoria cargada. \\
-\texttt{NotaConvocatoria} & Texto & Aviso de 2020 y de 2021; vacío en el resto. \\ \addlinespace
+\texttt{NotaConvocatoria} & Texto & Incidencias de la convocatoria: 2020 sin prueba, 2021 comparada con 2019 y lo que se corrigió o marcó en los datos, con la regla que lo trata; vacío si no hubo ninguna. \\ \addlinespace
 \multicolumn{3}{@{}l}{\textit{DimContextoCentro}} \\
 \texttt{AreaTerritorial} & Texto & Área territorial (15 valores, con \guillemotleft{}Desconocida\guillemotright{}). \\
 \texttt{AreaPerimetro2025} & Texto & Área a la que corresponde el territorio con la organización de 2025. \\
@@ -1753,6 +1788,7 @@ La Tabla~\ref{tab:diccionario} recoge las columnas visibles de las dimensiones, 
 \multicolumn{3}{@{}l}{\textit{DimCalidadDato}} \\
 \texttt{NoValida}, \texttt{Censurada}, \texttt{NoComparableSerie}, \texttt{NivelNoComparable} & Booleano & Marcas de calidad de la puntuación (Sección~\ref{sec:reglas_limpieza}). \\
 \texttt{DescripcionCalidad} & Texto & \guillemotleft{}Válido\guillemotright{} o la lista de problemas de la puntuación. \\
+\texttt{MotivoPrincipal} & Texto & El problema más grave de la puntuación, o \guillemotleft{}Válido\guillemotright{}. Se ordena por \texttt{MotivoOrden}. \\
 \end{longtable}}
 
 Las columnas \texttt{Materia} y \texttt{Naturaleza} conservan su nombre técnico en el modelo, pero la interfaz las rotula \guillemotleft{}Competencia\guillemotright{} y \guillemotleft{}Titularidad\guillemotright{}, que son los términos de los informes oficiales (RNF04). Cambiar el nombre de las columnas obligaría a modificar la ETL, las medidas y la validación sin ninguna ventaja para el usuario.
@@ -1825,7 +1861,7 @@ Las reglas que solo añaden marcas informativas por registro quedan fuera del al
 
 \section{Diseño de la lógica analítica}
 \label{sec:diseno_dax}
-La lógica analítica calcula los KPIs del catálogo (Tabla~\ref{tab:kpis}) con medidas DAX, el lenguaje de cálculo de Power BI \cite{ferrari2019definitive}. Una medida no guarda ningún valor: se evalúa cada vez que cambia un filtro, con el contexto que define la selección del usuario (RF11). El modelo tiene 35 medidas en una tabla sin datos, \texttt{\_Medidas}, repartidas en carpetas: una con las medidas base (alumnos evaluados, número de puntuaciones y medias), una por cada perspectiva del CMI, una con el estado de los KPIs y una, oculta, con las medidas de texto que muestran las tarjetas (Sección~\ref{sec:impl_dax}).
+La lógica analítica calcula los KPIs del catálogo (Tabla~\ref{tab:kpis}) con medidas DAX, el lenguaje de cálculo de Power BI \cite{ferrari2019definitive}. Una medida no guarda ningún valor: se evalúa cada vez que cambia un filtro, con el contexto que define la selección del usuario (RF11). El modelo tiene 41 medidas en una tabla sin datos, \texttt{\_Medidas}, repartidas en carpetas: una con las medidas base (alumnos evaluados, número de puntuaciones y medias), una por cada perspectiva del CMI, una con el estado de los KPIs, una, oculta, con las medidas de texto que muestran las tarjetas (Sección~\ref{sec:impl_dax}) y una con las tres medidas de la página de calidad de los datos.
 
 Todas las medidas siguen las mismas reglas:
 \begin{itemize}
@@ -1963,11 +1999,11 @@ La regla de las 30 puntuaciones (RF14) se aplica en K01, K02, K03, K06 y en la m
 
 \section{Diseño de la interfaz}
 \label{sec:diseno_interfaz}
-La interfaz es el informe de Power BI con los tres paneles, uno por perfil (RF16--RF18). Parte del prototipo de la Sección~\ref{sec:mockups} y lo concreta con los elementos visuales de Power BI y con las medidas de la Sección~\ref{sec:diseno_dax}. Primero se describe lo que comparten los tres paneles y después el diseño final de cada uno, con los cambios respecto al prototipo.
+La interfaz es el informe de Power BI con los tres paneles, uno por perfil (RF16--RF18), y una cuarta página con la calidad de los datos (RF19). Parte del prototipo de la Sección~\ref{sec:mockups} y lo concreta con los elementos visuales de Power BI y con las medidas de la Sección~\ref{sec:diseno_dax}. Primero se describe lo que comparten las cuatro páginas y después el diseño final de cada una, con los cambios respecto al prototipo.
 
 \subsection{Estructura común y navegación}
 \label{sec:estructura_comun}
-Los tres paneles comparten la misma cuadrícula, para que el usuario no tenga que aprender una disposición nueva en cada uno y los elementos equivalentes estén siempre en el mismo sitio:
+Las cuatro páginas comparten la misma cuadrícula, para que el usuario no tenga que aprender una disposición nueva en cada uno y los elementos equivalentes estén siempre en el mismo sitio:
 \begin{itemize}
     \item Arriba, una cabecera a todo el ancho con el título del panel.
     \item Debajo, una fila con todos los segmentadores del panel. Los desplegables tienen el mismo ancho; la casilla que quita 2020 de los gráficos de evolución, la última de la fila, tiene al menos 290 píxeles para que su texto se lea entero.
@@ -1976,9 +2012,9 @@ Los tres paneles comparten la misma cuadrícula, para que el usuario no tenga qu
     \item Un aviso fijo sobre las limitaciones de los datos (RF15) en la cabecera de los tres paneles, a la derecha del título: las puntuaciones no están equiparadas, 2020 no tuvo prueba y 2021 se compara con 2019. Va en una caja titulada \guillemotleft{}Avisos\guillemotright{}, de fondo claro y con una barra granate a la izquierda, como un comentario en un documento. Los paneles estratégico y operativo, que muestran niveles de logro, añaden en cursiva la advertencia de que esos niveles son internos del TFG.
 \end{itemize}
 
-Cada página tiene un lienzo de 1280 $\times$ 720 píxeles y todos los elementos quedan dentro: el borde derecho más alejado está en el píxel 1264 y el inferior en el 708 (RNF03). Para cambiar de panel se usan las pestañas de página de Power BI (CU10).
+Cada página tiene un lienzo de 1280 $\times$ 720 píxeles y todos los elementos quedan dentro: el borde derecho más alejado está en el píxel 1264 y el inferior en el 708 (RNF03). Para cambiar de panel se usan las pestañas de página de Power BI (CU10); la página de calidad de los datos es la última pestaña (CU11).
 
-Los segmentadores de una misma columna están sincronizados entre los paneles: al cambiar de panel se conservan el año, la competencia, el área territorial, la titularidad, el hábitat y el género elegidos (RF10). El año es de selección única, se abre en la última convocatoria, 2025, y su lista solo ofrece los años con prueba, así que 2020 no se puede elegir. Dentro de cada panel, seleccionar un elemento de un gráfico filtra o resalta los demás (CU05). Hay dos excepciones, configuradas en las interacciones del informe. El segmentador de año no filtra los gráficos de evolución, que muestran siempre todas las convocatorias (RF08). El segmentador de área no filtra las barras de desviación por área, que muestran siempre todas las áreas (RF09). En los gráficos de evolución el eje muestra también los años sin datos, de modo que 2020 aparece como un hueco y la línea no une 2019 con 2021. En la fila de segmentadores de cada panel, el segmentador \guillemotleft{}Gráficos de evolución\guillemotright{} es una sola casilla, \guillemotleft{}Solo años con prueba (sin 2020)\guillemotright{}: al marcarla, los gráficos se quedan con los años con prueba y 2020 desaparece del eje. Este filtro solo cambia lo que se dibuja. Los KPIs que comparan convocatorias (K10, K11 y K12) ya saltan 2020 en cualquier caso, porque buscan la convocatoria anterior por el índice de convocatoria y no por el año anterior; por ejemplo, la variación de 2021 se calcula respecto a 2019.
+Los segmentadores de una misma columna están sincronizados entre los paneles: al cambiar de panel se conservan el año, la competencia, el área territorial, la titularidad, el hábitat y el género elegidos (RF10). La página de calidad de los datos solo comparte la competencia: su año no se sincroniza, porque está pensada para ver todas las convocatorias a la vez. En los paneles, el año es de selección única, se abre en la última convocatoria, 2025, y su lista solo ofrece los años con prueba, así que 2020 no se puede elegir. Dentro de cada panel, seleccionar un elemento de un gráfico filtra o resalta los demás (CU05). Hay dos excepciones, configuradas en las interacciones del informe. El segmentador de año no filtra los gráficos de evolución, que muestran siempre todas las convocatorias (RF08). El segmentador de área no filtra las barras de desviación por área, que muestran siempre todas las áreas (RF09). En los gráficos de evolución el eje muestra también los años sin datos, de modo que 2020 aparece como un hueco y la línea no une 2019 con 2021. En la fila de segmentadores de cada panel, el segmentador \guillemotleft{}Gráficos de evolución\guillemotright{} es una sola casilla, \guillemotleft{}Solo años con prueba (sin 2020)\guillemotright{}: al marcarla, los gráficos se quedan con los años con prueba y 2020 desaparece del eje. Este filtro solo cambia lo que se dibuja. Los KPIs que comparan convocatorias (K10, K11 y K12) ya saltan 2020 en cualquier caso, porque buscan la convocatoria anterior por el índice de convocatoria y no por el año anterior; por ejemplo, la variación de 2021 se calcula respecto a 2019.
 
 El informe usa un tema propio con los colores de la web del Departament d'Educació. La cabecera de cada panel es una franja roja (\#BF0000) con el texto en blanco, y los elementos visuales son cajas blancas con un borde gris claro sobre el fondo gris de la página. El texto va en gris oscuro (\#333333), y los subtítulos en un gris más claro (\#666666). La fuente es Arial.
 
@@ -2036,6 +2072,17 @@ El panel táctico (Figuras~\ref{fig:panel_tactico} y \ref{fig:captura_tactico}) 
 
 El panel operativo (Figuras~\ref{fig:panel_operativo} y \ref{fig:captura_operativo}) es el que tiene más segmentadores, porque el contexto del centro necesita tres (área, titularidad y hábitat) además del año y la competencia. Las tarjetas comparan K01 del contexto con la media de Cataluña, con la desviación (K07) y el estado de K01 y K03. Los gráficos muestran K02 por subcompetencia, la distribución por nivel de logro y la evolución del contexto frente a la de Cataluña.
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{imagenes/diseno/panel_calidad.png}
+\caption{Disposición final de la página de calidad de los datos.}
+\label{fig:panel_calidad}
+\end{figure}
+
+La página de calidad de los datos (Figura~\ref{fig:panel_calidad}) es común a los tres perfiles (RF19, CU11) y muestra el trabajo de las Secciones~\ref{sec:reglas_limpieza} y \ref{sec:val_kpis}, que no se ve en los paneles. Mantiene la cuadrícula de los demás, con su caja de avisos, que aquí recuerda que las puntuaciones marcadas no se borran, sino que cada KPI excluye solo las marcas que le afectan. Tiene segmentadores de año, competencia y motivo de la marca. Las tarjetas cuentan los registros y las puntuaciones cargados, el porcentaje de puntuaciones sin ninguna marca y las puntuaciones marcadas, y la última indica que la réplica reproduce las 72 medias oficiales. Debajo, a la izquierda, una tabla resume las incidencias de cada convocatoria con la regla que las trata (la columna \texttt{NotaConvocatoria} de \texttt{DimAnio}), y a la derecha un cuadro de texto explica cómo se comprueban las cifras y cuándo se ejecutó la última validación. Al pie, un gráfico de columnas apiladas a todo el ancho cuenta las puntuaciones marcadas de cada convocatoria por motivo principal. El segmentador de motivo filtra el gráfico, pero no las tarjetas, que siguen describiendo todas las puntuaciones de la selección.
+
+El dato de las medias oficiales no sale del modelo, porque la comparación se hace fuera de Power BI, en la validación independiente (Sección~\ref{sec:val_kpis}). Por eso esa tarjeta y el cuadro de la comprobación son texto fijo con la fecha de la última validación, que hay que actualizar al repetirla. Cargar las 72 medias oficiales como tabla del modelo permitiría dibujar la diferencia por año, pero obligaría a actualizar esa tabla a mano en cada convocatoria, en contra de RNF09.
+
 El diseño final cambia el prototipo en los puntos siguientes. Todos se deben a lo que se aprendió al construir las medidas y al revisar el informe con los requisitos:
 \begin{enumerate}
     \item En el panel estratégico solo se muestra el estado de la variación (K10). El prototipo lo ponía también en K01 y K03, pero sin un territorio con el que comparar el de K01 repetiría el de K10 y el de K03 valdría siempre neutro (Sección~\ref{sec:semaforos}). El estado de K01 y K03 está en los paneles táctico y operativo, donde se comparan con Cataluña.
@@ -2048,6 +2095,7 @@ El diseño final cambia el prototipo en los puntos siguientes. Todos se deben a 
     \item Sin ningún área ni contexto seleccionado, la desviación respecto a Cataluña vale 0, porque la selección es toda Cataluña, y el estado de K01 pasa a indicar la variación respecto a la convocatoria anterior.
     \item Cada panel tiene una casilla para quitar 2020 de los gráficos de evolución (Sección~\ref{sec:estructura_comun}), que el prototipo no tenía.
     \item Los segmentadores tienen una fila propia en los tres paneles y la cabecera ocupa todo el ancho. En el prototipo compartían franja con la cabecera, y en el panel táctico el aviso de la cabecera no cabía en una línea.
+    \item Se añade la página de calidad de los datos (RF19), que el prototipo no tenía. El análisis de calidad y la validación de las cifras solo estaban en la memoria y en el repositorio, y el usuario no tenía forma de saber por qué algunas cifras quedan en blanco o no se comparan entre convocatorias.
 \end{enumerate}
 
 % ------------------------------------------
@@ -2074,7 +2122,7 @@ TFG_Project/
   PowerBI/                     proyecto de Power BI en formato .pbip (generado)
     CMI_Educacion_Primaria.SemanticModel/   modelo semántico en TMDL: tablas,
                                             consultas M, relaciones y medidas
-    CMI_Educacion_Primaria.Report/          informe en PBIR: 3 páginas y 51 visuales
+    CMI_Educacion_Primaria.Report/          informe en PBIR: 4 páginas y 66 visuales
   trabajo_en_curso/
     generadores/               scripts que generan el modelo, las medidas,
                                el informe y las figuras de la memoria
@@ -2092,7 +2140,7 @@ El proyecto de Power BI se guarda en formato \texttt{.pbip}, que separa el model
 La carpeta \texttt{PowerBI/} no se edita a mano. Los scripts de \texttt{generadores/} escriben el modelo, las consultas, las medidas y el informe a partir de una sola fuente, de modo que un cambio se hace una vez y se regenera todo lo que depende de él. Los generadores conservan lo que Power BI Desktop añade al guardar el proyecto, como la configuración regional y la ruta local del fichero. Un cambio sigue siempre el mismo recorrido:
 \begin{enumerate}
     \item Se modifica el generador o la consulta M correspondiente y se regenera el proyecto.
-    \item Se ejecuta la validación independiente: la réplica de la ETL, las 31 pruebas de integridad y el cálculo de los KPIs de referencia, que se comparan con las medias oficiales.
+    \item Se ejecuta la validación independiente: la réplica de la ETL, las 32 pruebas de integridad y el cálculo de los KPIs de referencia, que se comparan con las medias oficiales.
     \item Se comprueban los ficheros generados con las bibliotecas y los esquemas oficiales de Microsoft: el modelo con TOM (\textit{Tabular Object Model}), las consultas con el analizador de Power Query y el informe con los esquemas JSON de PBIR.
     \item Se abre el proyecto en Power BI Desktop y se actualizan los datos.
 \end{enumerate}
@@ -2110,10 +2158,10 @@ La Tabla~\ref{tab:codigo} resume el código del proyecto. Los generadores y las 
 \textbf{Ficheros} & \textbf{Lenguaje} & \textbf{Función} \\ \midrule
 \texttt{modelo/m\_*.m} (9 ficheros) & Power Query M & Consultas de la ETL: la tabla intermedia, las seis dimensiones y las dos tablas de hechos (684 líneas). \\ \addlinespace
 \texttt{gen\_modelo.py} & Python & Escribe el modelo en TMDL a partir de las consultas M (254 líneas). \\ \addlinespace
-\texttt{gen\_medidas.py} & Python y DAX & Contiene las 35 medidas y escribe la tabla \texttt{\_Medidas} (671 líneas). \\ \addlinespace
-\texttt{gen\_pbir.py} & Python & Escribe el informe: páginas, elementos visuales, filtros e interacciones (724 líneas). \\ \addlinespace
+\texttt{gen\_medidas.py} & Python y DAX & Contiene las 41 medidas y escribe la tabla \texttt{\_Medidas} (714 líneas). \\ \addlinespace
+\texttt{gen\_pbir.py} & Python & Escribe el informe: páginas, elementos visuales, filtros e interacciones (853 líneas). \\ \addlinespace
 \texttt{validacion/} (3 ficheros) & Python y SQL (DuckDB) & Réplica de la ETL, pruebas de integridad y KPIs de referencia (1.662 líneas). \\ \addlinespace
-\texttt{herramientas/} & Python, C\# y JavaScript & Comprobación del modelo con TOM, de las consultas M, del informe y de las claves (868 líneas). \\ \bottomrule
+\texttt{herramientas/} & Python, C\# y JavaScript & Comprobación del modelo con TOM, de las consultas M, del informe y de las claves (883 líneas). \\ \bottomrule
 \end{tabularx}
 \caption{Código del proyecto por función.}
 \label{tab:codigo}
@@ -2181,7 +2229,7 @@ Las seis dimensiones se implementan de dos formas. Las cinco estáticas escriben
 
 \section{Implementación de la lógica analítica}
 \label{sec:impl_dax}
-Las 35 medidas DAX están en \texttt{gen\_medidas.py}, cada una con su nombre, su carpeta, su cadena de formato, su descripción y su expresión. El generador escribe con ellas la tabla \texttt{\_Medidas} del modelo. Las partes que se repiten en varias medidas, como la búsqueda del índice de la convocatoria o la lista de atributos del área que hay que liberar en K09, se escriben una sola vez en el generador y se insertan en cada medida, de modo que una regla común no puede quedar distinta en dos medidas.
+Las 41 medidas DAX están en \texttt{gen\_medidas.py}, cada una con su nombre, su carpeta, su cadena de formato, su descripción y su expresión. El generador escribe con ellas la tabla \texttt{\_Medidas} del modelo. Las partes que se repiten en varias medidas, como la búsqueda del índice de la convocatoria o la lista de atributos del área que hay que liberar en K09, se escriben una sola vez en el generador y se insertan en cada medida, de modo que una regla común no puede quedar distinta en dos medidas.
 
 Las expresiones de K01 y K10 están en la Sección~\ref{sec:fichas_kpis}. El estado de un KPI es la medida más corta: compara el valor con el umbral y devuelve 1, 0 o $-1$.
 
@@ -2202,17 +2250,17 @@ RETURN
 
 La palabra que ve el usuario la pone la cadena de formato de la medida, que tiene una sección para los valores positivos, otra para los negativos y otra para el cero. La primera validación del modelo con TOM falló por esta cadena: contiene comillas dobles, y TMDL exige escribirlas duplicadas y con todo el valor entre comillas. El generador escribe ahora así cualquier propiedad que contenga comillas.
 
-De las 35 medidas, 15 no calculan ningún KPI: solo preparan el valor de una tarjeta. Cuando una medida queda en blanco (por ejemplo, K09 sin un área seleccionada o K10 en la primera convocatoria), la tarjeta de Power BI muestra el texto \guillemotleft{}(En blanco)\guillemotright{}, que no se puede cambiar. Por eso cada tarjeta muestra una medida de texto, \texttt{<medida> (tarjeta)}, que devuelve un guion en ese caso y, en el resto, el valor con la misma cadena de formato que la medida original. El generador las crea a partir de la lista de medidas de las tarjetas y las oculta en una carpeta propia. Las medidas originales no cambian, porque las usan las tablas, los gráficos y la validación.
+De las 41 medidas, 18 no calculan ningún KPI: solo preparan el valor de una tarjeta. Otras tres, en la carpeta de calidad de los datos, cuentan las puntuaciones, las puntuaciones marcadas y el porcentaje de válidas para la página de calidad. Cuando una medida queda en blanco (por ejemplo, K09 sin un área seleccionada o K10 en la primera convocatoria), la tarjeta de Power BI muestra el texto \guillemotleft{}(En blanco)\guillemotright{}, que no se puede cambiar. Por eso cada tarjeta muestra una medida de texto, \texttt{<medida> (tarjeta)}, que devuelve un guion en ese caso y, en el resto, el valor con la misma cadena de formato que la medida original. El generador las crea a partir de la lista de medidas de las tarjetas y las oculta en una carpeta propia. Las medidas originales no cambian, porque las usan las tablas, los gráficos y la validación.
 
 Las descripciones de las medidas explican qué calcula cada una, qué filtros sustituye, qué puntuaciones excluye y cuándo queda en blanco. Se ven en Power BI junto al campo, y las de K10, K11 y K12 incluyen la advertencia de que las puntuaciones no están equiparadas entre convocatorias. Las medidas se han contrastado una a una con la réplica en Python, que las calcula con otra implementación (Sección~\ref{sec:val_kpis}).
 
 \section{Implementación de la interfaz}
 \label{sec:impl_interfaz}
-El informe se guarda en PBIR: cada página tiene un fichero \texttt{page.json}, y cada elemento visual, un fichero \texttt{visual.json}. Tiene 3 páginas y 51 elementos visuales (16 en el panel estratégico, 18 en el táctico y 17 en el operativo): 18 tarjetas, 14 segmentadores, 11 cuadros de texto (las tres cabeceras, la caja y la barra de los tres avisos y los títulos de la tabla y la matriz), 3 gráficos de líneas, 3 gráficos de barras, una matriz y una tabla.
+El informe se guarda en PBIR: cada página tiene un fichero \texttt{page.json}, y cada elemento visual, un fichero \texttt{visual.json}. Tiene 4 páginas y 66 elementos visuales (16 en el panel estratégico, 18 en el táctico, 17 en el operativo y 15 en la página de calidad): 22 tarjetas, 17 segmentadores, 17 cuadros de texto (las cuatro cabeceras, la caja y la barra de los cuatro avisos, los títulos de las tres tablas y matrices, el cuadro de la comprobación y la tarjeta fija de las medias oficiales), 3 gráficos de líneas, 3 gráficos de barras, un gráfico de columnas apiladas, una matriz y dos tablas.
 
 \texttt{gen\_pbir.py} tiene una función para cada tipo de elemento visual (tarjeta, segmentador, gráfico de líneas, de barras, tabla y cuadro de texto) que recibe la posición, los campos y los textos, y añade a todos el título y el texto alternativo. La posición se fija en píxeles sobre el lienzo de 1280 $\times$ 720, y el generador asigna el orden de tabulación en el mismo orden en que se colocan los elementos. Cada página guarda también sus interacciones; por ejemplo, la del panel estratégico indica que el segmentador de año no filtra el gráfico de evolución (RF08).
 
-La sincronización de los segmentadores entre paneles (RF10) se consigue con un grupo de sincronización por columna: los segmentadores de año de las tres páginas comparten el grupo \texttt{Anio}, y lo mismo ocurre con la competencia, el área y el resto. El segmentador de año se implementa así:
+La sincronización de los segmentadores entre paneles (RF10) se consigue con un grupo de sincronización por columna: los segmentadores de año de los tres paneles comparten el grupo \texttt{Anio}, y lo mismo ocurre con la competencia, el área y el resto. El año de la página de calidad tiene un grupo propio, \texttt{AnioCalidad}, para que no herede la convocatoria elegida en los paneles. El segmentador de año se implementa así:
 
 \par\vspace{2ex}\noindent\begin{minipage}{\textwidth}\small\setstretch{1.0}
 \begin{verbatim}
@@ -2241,7 +2289,7 @@ Este capítulo aplica los métodos de validación de la Sección~\ref{sec:valida
 
 \section{Pruebas de la ETL y del modelo}
 \label{sec:val_etl}
-La validación independiente repite la ETL en Python con DuckDB a partir del mismo fichero y escribe las ocho tablas del modelo. Tarda unos 11 segundos y obtiene 1.102.324 evaluaciones y 17.728.085 puntuaciones, las mismas filas que el modelo de Power BI (Tabla~\ref{tab:hechos}). Sobre esas tablas se ejecutan 31 pruebas de integridad, agrupadas en la Tabla~\ref{tab:pruebas}. Las 31 se superan.
+La validación independiente repite la ETL en Python con DuckDB a partir del mismo fichero y escribe las ocho tablas del modelo. Tarda unos 11 segundos y obtiene 1.102.324 evaluaciones y 17.728.085 puntuaciones, las mismas filas que el modelo de Power BI (Tabla~\ref{tab:hechos}). Sobre esas tablas se ejecutan 32 pruebas de integridad, agrupadas en la Tabla~\ref{tab:pruebas}. Las 32 se superan.
 
 \begin{table}[H]
 \centering
@@ -2258,7 +2306,7 @@ Alumnado & 5 & Edad y situación de edad fila a fila, fechas de nacimiento dudos
 Rango y convocatorias & 3 & Puntuaciones entre 0 y 100, 2020 sin datos e índice de convocatoria consecutivo. & RI5, RI7 \\ \addlinespace
 Niveles de logro & 3 & Límites exactos (54,99 y 55,00), nivel coherente en todas las filas y tramo bajo de la distribución igual a K03. & RI3, RI4 \\ \addlinespace
 Vigencia & 2 & Ninguna puntuación fuera del periodo de su competencia y periodo de diseño coherente por materia. & RI2 \\ \addlinespace
-Calidad del dato & 3 & Máscara de calidad en los casos conocidos y en las 16 combinaciones. & R25--R28 \\ \addlinespace
+Calidad del dato & 4 & Máscara de calidad en los casos conocidos y en las 16 combinaciones; motivo principal de cada combinación y nota en cada convocatoria con puntuaciones marcadas. & R25--R28, RF19 \\ \addlinespace
 Medias oficiales & 2 & Medias de Cataluña frente a las de los informes oficiales. & RNF06 \\ \bottomrule
 \end{tabularx}
 \caption{Pruebas de integridad de la validación independiente.}
@@ -2271,9 +2319,9 @@ Una segunda comprobación enlaza la réplica con el código M del modelo. Extrae
 
 Los ficheros del proyecto se comprueban con las bibliotecas y los esquemas oficiales de Microsoft:
 \begin{itemize}
-    \item \textbf{Modelo:} la biblioteca TOM lo deserializa y lo valida sin errores, con 9 tablas, 35 medidas y 9 relaciones de muchos a uno.
+    \item \textbf{Modelo:} la biblioteca TOM lo deserializa y lo valida sin errores, con 9 tablas, 41 medidas y 9 relaciones de muchos a uno.
     \item \textbf{Consultas M:} el analizador oficial de Power Query reconoce los 11 bloques de código M sin errores de sintaxis.
-    \item \textbf{Informe:} los 59 ficheros del informe que escribe el generador cumplen sus esquemas JSON, con 3 páginas y 51 elementos visuales, y los 36 campos que usan existen en el modelo. Los ficheros guardados por Power BI Desktop declaran una versión de esquema más reciente que Microsoft todavía no ha publicado, así que se valida la versión del generador.
+    \item \textbf{Informe:} los 75 ficheros del informe que escribe el generador cumplen sus esquemas JSON, con 4 páginas y 66 elementos visuales, y los 42 campos que usan existen en el modelo. Los ficheros guardados por Power BI Desktop declaran una versión de esquema más reciente que Microsoft todavía no ha publicado, así que se valida la versión del generador.
 \end{itemize}
 
 Las reglas de limpieza se pueden reproducir (RNF07): cada una está en el informe de calidad con las filas a las que afecta, la réplica las aplica con otra implementación y las pruebas de la Tabla~\ref{tab:pruebas} comprueban su efecto.
@@ -2353,8 +2401,8 @@ El RNF02 se cumple si la media del SUS de todos los participantes es de 68 o má
 \label{sec:val_otros_usabilidad}
 Los otros tres requisitos de usabilidad se comprueban sin usuarios:
 \begin{itemize}
-    \item \textbf{Un panel por pantalla (RNF03):} las tres páginas miden 1280 $\times$ 720 píxeles y todos los elementos visuales quedan dentro, con el borde derecho más alejado en el píxel 1264 y el inferior en el 708. El generador guarda las páginas con la vista ajustada a la página, de modo que el panel completo cabe en la ventana sin barras de desplazamiento.
-    \item \textbf{Idioma y nombres oficiales (RNF04):} toda la interfaz está en castellano, y las competencias y las áreas usan los nombres de los informes oficiales. El 1 de diciembre de 2026 se revisaron todos los textos de la versión final de los 51 elementos visuales: títulos, subtítulos, avisos, textos alternativos, nombres de los campos y valores que muestran los segmentadores y las leyendas. La lista de comprobación tenía cinco puntos: idioma, nombres oficiales, unidades, abreviaturas y coherencia entre el subtítulo y el texto alternativo de cada elemento. La revisión encontró cinco errores, que se corrigieron: al pasar el ratón sobre una tarjeta aparecía el nombre interno de su medida, al aviso le faltaba el punto final, \guillemotleft{}p.p.\guillemotright{} se escribía sin el espacio que pide la RAE, un subtítulo de estado no indicaba la unidad del umbral y el texto alternativo de la tarjeta de K03 hablaba de alumnado mientras el subtítulo hablaba de puntuaciones. Los nombres de las áreas se mantienen en catalán, como en la fuente, porque son nombres propios. La subcompetencia \guillemotleft{}Espacio, medida y datos\guillemotright{} abrevia el nombre oficial, \guillemotleft{}Espacio, medida y representación gráfica de datos\guillemotright{}, para que quepa en los gráficos. El aviso habla de niveles \guillemotleft{}internos del TFG\guillemotright{} a propósito, para dejar claro que el cuadro de mando es un trabajo académico y no una herramienta oficial del Departament d'Educació.
+    \item \textbf{Un panel por pantalla (RNF03):} las cuatro páginas miden 1280 $\times$ 720 píxeles y todos los elementos visuales quedan dentro, con el borde derecho más alejado en el píxel 1264 y el inferior en el 708. El generador guarda las páginas con la vista ajustada a la página, de modo que el panel completo cabe en la ventana sin barras de desplazamiento.
+    \item \textbf{Idioma y nombres oficiales (RNF04):} toda la interfaz está en castellano, y las competencias y las áreas usan los nombres de los informes oficiales. El 1 de diciembre de 2026 se revisaron todos los textos de la versión final de los 51 elementos visuales: títulos, subtítulos, avisos, textos alternativos, nombres de los campos y valores que muestran los segmentadores y las leyendas. La lista de comprobación tenía cinco puntos: idioma, nombres oficiales, unidades, abreviaturas y coherencia entre el subtítulo y el texto alternativo de cada elemento. La revisión encontró cinco errores, que se corrigieron: al pasar el ratón sobre una tarjeta aparecía el nombre interno de su medida, al aviso le faltaba el punto final, \guillemotleft{}p.p.\guillemotright{} se escribía sin el espacio que pide la RAE, un subtítulo de estado no indicaba la unidad del umbral y el texto alternativo de la tarjeta de K03 hablaba de alumnado mientras el subtítulo hablaba de puntuaciones. Los nombres de las áreas se mantienen en catalán, como en la fuente, porque son nombres propios. La subcompetencia \guillemotleft{}Espacio, medida y datos\guillemotright{} abrevia el nombre oficial, \guillemotleft{}Espacio, medida y representación gráfica de datos\guillemotright{}, para que quepa en los gráficos. El aviso habla de niveles \guillemotleft{}internos del TFG\guillemotright{} a propósito, para dejar claro que el cuadro de mando es un trabajo académico y no una herramienta oficial del Departament d'Educació. Los textos de la página de calidad de los datos, añadida después, se revisaron con la misma lista.
     \item \textbf{Accesibilidad (RNF05):} el informe usa un tema propio con los colores de la web del Departament d'Educació. Sobre el fondo blanco de los elementos visuales, el texto principal (\#333333) tiene una razón de contraste de 12,6:1 y los subtítulos (\#666666), de 5,7:1. El texto blanco de las cabeceras llega a 6,5:1 sobre el rojo \#BF0000. En la caja del aviso, de fondo \#FDF2F2, el texto llega a 11,5:1, el título \guillemotleft{}Avisos\guillemotright{} en granate (\#7A0000) a 10,5:1 y la nota en gris, a 5,2:1. Todas superan el mínimo de 4,5:1 de WCAG 2.1 \cite{w3c_wcag21}. Los gráficos no usan los colores corporativos, sino una paleta de ocho colores con un contraste de 3:1 o más sobre blanco, el mínimo de WCAG 2.1 para los elementos gráficos. Con una simulación de protanopía, deuteranopía y tritanopía, la diferencia de color entre dos cualesquiera de ellos ($\Delta E$ en CIELAB) es de 16 o más. Las líneas de los gráficos de evolución llevan marcadores, el estado de los KPIs se lee por el símbolo y la palabra, los niveles de logro usan una paleta apta para daltonismo y cada elemento visual tiene un texto alternativo. Por último, las capturas de los tres paneles (Figuras~\ref{fig:captura_estrategico} a \ref{fig:captura_operativo}) se pasaron por un simulador de protanopía, deuteranopía y tritanopía con las matrices de Machado, Oliveira y Fernandes \cite{machado2009daltonismo}. En los tres casos se distinguen los cuatro niveles de logro, las dos líneas del panel operativo y las seis competencias del panel estratégico, y el estado de los KPIs se sigue leyendo por el símbolo y la palabra. El caso más difícil es el gráfico de evolución del panel táctico, con ocho series: con protanopía y deuteranopía, algunos pares de series se diferencian sobre todo por la luminosidad. Para esos casos, la descripción emergente de cada punto indica el nombre de la serie.
 \end{itemize}
 
@@ -2372,10 +2420,10 @@ La Tabla~\ref{tab:cumplimiento_rnf} indica el estado de cada requisito no funcio
 RNF01 & Pendiente & Medición con el analizador de rendimiento (Sección~\ref{sec:val_rendimiento}). \\ \addlinespace
 RNF02 & Pendiente & Prueba con usuarios y cuestionario SUS (Sección~\ref{sec:val_usabilidad}). \\ \addlinespace
 RNF03 & Cumple & Lienzo de 1280 $\times$ 720 con todos los elementos dentro. \\ \addlinespace
-RNF04 & Cumple & Revisión de los textos de los 51 elementos visuales con la lista de comprobación; se corrigieron los cinco errores encontrados. \\ \addlinespace
+RNF04 & Cumple & Revisión de los textos de los 66 elementos visuales con la lista de comprobación; se corrigieron los cinco errores encontrados. \\ \addlinespace
 RNF05 & Cumple & Contraste de 5,2:1 o más en los textos del informe, colores de los gráficos con 3:1 o más sobre blanco y distinguibles con daltonismo simulado, estado legible sin color y capturas de los tres paneles revisadas con el simulador. \\ \addlinespace
 RNF06 & Cumple & 72 de 72 medias a menos de 0,5 puntos de las oficiales, con un máximo de 0,30 (Sección~\ref{sec:val_kpis}). \\ \addlinespace
-RNF07 & Cumple & Reglas documentadas en el informe de calidad y reproducidas por la réplica y las 31 pruebas. \\ \addlinespace
+RNF07 & Cumple & Reglas documentadas en el informe de calidad y reproducidas por la réplica y las 32 pruebas. \\ \addlinespace
 RNF08 & Cumple & El código de alumno no se carga en el modelo; solo se guarda si existía (\texttt{TieneCodigoAlumno}), y ningún panel muestra identificadores. \\ \addlinespace
 RNF09 & Pendiente & Prueba de carga en dos pasos, sin la última convocatoria y con el fichero completo. El diseño la permite: \texttt{DimAnio} se deriva del fichero y las claves son deterministas. \\ \addlinespace
 RNF10 & Cumple & Proyecto en formato \texttt{.pbip}, sin ficheros \texttt{.pbix}, con todo el historial en Git. \\ \addlinespace
@@ -2385,7 +2433,7 @@ RNF11 & Pendiente & Prueba en un equipo distinto con Power BI Desktop recién in
 \label{tab:cumplimiento_rnf}
 \end{table}
 
-Los requisitos funcionales se comprueban con los casos de uso. Los de integración y calidad de los datos (RF01--RF04) los cubren la réplica y las pruebas de integridad, y RF05, la prueba negativa de la Sección~\ref{sec:val_etl}. Los de los indicadores (RF11--RF15) se comprueban con los valores de referencia de la Sección~\ref{sec:val_kpis}. Los de análisis y navegación (RF06--RF10) y los de las vistas por perfil (RF16--RF18) están implementados en el informe, como describe el Capítulo~\ref{cap:diseno}; se darán por comprobados cuando se recorran los casos de uso en Power BI Desktop durante la prueba con usuarios.
+Los requisitos funcionales se comprueban con los casos de uso. Los de integración y calidad de los datos (RF01--RF04) los cubren la réplica y las pruebas de integridad, y RF05, la prueba negativa de la Sección~\ref{sec:val_etl}. Los de los indicadores (RF11--RF15) se comprueban con los valores de referencia de la Sección~\ref{sec:val_kpis}. Los de análisis y navegación (RF06--RF10) y los de las vistas por perfil (RF16--RF18) están implementados en el informe, igual que la página de calidad de los datos (RF19), cuya nota por convocatoria comprueba una de las pruebas de integridad, como describe el Capítulo~\ref{cap:diseno}; se darán por comprobados cuando se recorran los casos de uso en Power BI Desktop durante la prueba con usuarios.
 
 % ------------------------------------------
 % CAPÍTULO 11: SOSTENIBILIDAD

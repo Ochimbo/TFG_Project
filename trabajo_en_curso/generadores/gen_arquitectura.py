@@ -10,7 +10,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 RAIZ = Path(__file__).resolve().parents[2]
-SALIDA = RAIZ / "Documentation/Docu_Final/Memoria/Latex_Memoria/imagenes/especificacion"
+SALIDA = RAIZ / "Documentation/Docu_Final/Memoria/Latex_Memoria/imagenes/diseno"
 
 E = 2
 ANCHO, ALTO = 1280, 730
@@ -104,7 +104,8 @@ bloque(X[2], Y, W, H, "Modelo dimensional", "Motor VertiPaq",
 bloque(X[3], Y, 220, H, "Lógica analítica", "Medidas DAX",
        ["12 KPIs", "Semáforos", "Regla de las\n30 puntuaciones", "Comparación con\nCataluña"])
 bloque(X[4], Y, 220, H, "Interfaz", "Informe de Power BI",
-       ["Panel estratégico", "Panel táctico", "Panel operativo", "Filtros sincronizados", "Aviso de\nlimitaciones"])
+       ["Panel estratégico", "Panel táctico", "Panel operativo", "Calidad de los datos", "Filtros sincronizados",
+        "Aviso de\nlimitaciones"])
 
 YF = Y + H / 2
 flecha((X[0] + 210, YF), (X[1], YF))
@@ -117,7 +118,7 @@ cx = X[4] + 110
 for nombre, dx in (("E", -60), ("T", 0), ("O", 60)):
     actor(cx + dx, YA, nombre)
 flecha((cx, YA - 48), (cx, PY1 + 2))
-texto(cx + 10, PY1 + 30, "CU02–CU10", 12, "Italic", GRIS, anchor="lm")
+texto(cx + 10, PY1 + 30, "CU02–CU11", 12, "Italic", GRIS, anchor="lm")
 
 dx_ = X[1] + W / 2
 actor(dx_, YA, "Desarrolladora")

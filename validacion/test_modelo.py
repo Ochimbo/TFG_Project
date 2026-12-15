@@ -402,6 +402,22 @@ def test_indice_convocatoria_consecutivo():
     assert indices[2021] == indices[2019] + 1, "2021 debe ser la convocatoria siguiente a 2019"
 
 
+def test_pagina_calidad():
+    """Página de calidad de los datos: cada convocatoria con puntuaciones marcadas (R25-R28) explica sus
+    incidencias en NotaConvocatoria, y MotivoPrincipal es el problema más grave de la máscara."""
+    sin_nota = filas("""SELECT DISTINCT p.AnioKey FROM FactPuntuacion p JOIN DimAnio a ON a.AnioKey = p.AnioKey
+                        WHERE p.CalidadKey <> 0 AND a.NotaConvocatoria = '' ORDER BY 1""")
+    assert sin_nota == [], f"Convocatorias con puntuaciones marcadas y sin nota: {sin_nota}"
+    motivos = dict(filas("SELECT CalidadKey, MotivoPrincipal FROM DimCalidadDato"))
+    esperado = {0: "Válido", 1: "No válida", 2: "Censurada", 4: "No comparable en la serie",
+                8: "Nivel no comparable", 6: "Censurada", 12: "No comparable en la serie", 5: "No válida"}
+    for clave, motivo in esperado.items():
+        assert motivos[clave] == motivo, f"MotivoPrincipal de CalidadKey {clave}: {motivos[clave]!r}, se esperaba {motivo!r}"
+    orden = dict(filas("SELECT MotivoPrincipal, max(MotivoOrden) FROM DimCalidadDato GROUP BY 1"))
+    assert orden == {"Válido": 0, "No válida": 1, "Censurada": 2, "No comparable en la serie": 3,
+                     "Nivel no comparable": 4}, f"MotivoOrden incoherente: {orden}"
+
+
 # =======================================================================================
 # 5. Niveles de logro (R29) en los límites exactos
 # =======================================================================================
@@ -529,7 +545,9 @@ def test_mascara_calidad_todas_las_combinaciones():
 
 
 def test_dim_calidad_dato_bits():
-    for clave, nv, cen, ncs, nnc, desc in filas("SELECT * FROM DimCalidadDato ORDER BY CalidadKey"):
+    for clave, nv, cen, ncs, nnc, desc in filas("""SELECT CalidadKey, NoValida, Censurada, NoComparableSerie,
+                                                       NivelNoComparable, DescripcionCalidad
+                                                FROM DimCalidadDato ORDER BY CalidadKey"""):
         assert (nv, cen, ncs, nnc) == (bool(clave & 1), bool(clave & 2), bool(clave & 4), bool(clave & 8)), \
             f"DimCalidadDato {clave}: bits incoherentes {(nv, cen, ncs, nnc)}"
         assert (desc == "Válido") == (clave == 0), f"DimCalidadDato {clave}: descripción {desc!r}"

@@ -87,7 +87,7 @@ La actualización ejecuta la consulta compartida `stg_Evaluaciones` (grupo *Stag
 |---|---|
 | Dimensiones | `DimAnio`, `DimContextoCentro`, `DimPerfilAlumno`, `DimCompetencia`, `DimNivelLogro`, `DimCalidadDato` |
 | Hechos | `FactEvaluacion`, `FactPuntuacion` |
-| Medidas | `_Medidas` (35 medidas DAX) |
+| Medidas | `_Medidas` (41 medidas DAX) |
 
 ### 3.2. Lista de comprobación tras la primera actualización
 
@@ -170,7 +170,7 @@ Con los datos actuales ninguna de estas validaciones debería dispararse: el inf
 
 ## 4. Uso del cuadro de mando por perfil
 
-El informe tiene tres páginas, una por nivel de decisión, con un lienzo de 1280 × 720. Todos los segmentadores son desplegables. El de **Año** es de selección única y arranca en **2025**. Los segmentadores con el mismo campo están **sincronizados entre páginas** (grupos `Anio`, `Materia`, `AreaTerritorial`, `Naturaleza`, `Habitat` y `Genero`): un año elegido en una página se mantiene al cambiar de página. En el informe, «Competencia» es la columna `DimCompetencia[Materia]` (las seis materias con puntuación global) y «Titularidad» es `DimContextoCentro[Naturaleza]`; los nombres técnicos se conservan en el modelo (decisión D-15).
+El informe tiene cuatro páginas con un lienzo de 1280 × 720: tres, una por nivel de decisión, y una común con la calidad de los datos (apartado 4.4). Todos los segmentadores son desplegables. El de **Año** es de selección única y arranca en **2025**. Los segmentadores con el mismo campo están **sincronizados entre páginas** (grupos `Anio`, `Materia`, `AreaTerritorial`, `Naturaleza`, `Habitat` y `Genero`): un año elegido en una página se mantiene al cambiar de página. En el informe, «Competencia» es la columna `DimCompetencia[Materia]` (las seis materias con puntuación global) y «Titularidad» es `DimContextoCentro[Naturaleza]`; los nombres técnicos se conservan en el modelo (decisión D-15).
 
 Avisos que acompañan a todas las páginas: las puntuaciones **no están equiparadas** entre convocatorias (las comparaciones temporales son orientativas), **2020 no tuvo prueba** (COVID-19) y **2021 se compara con 2019**. Los niveles de logro (cortes 55/70/85) son internos del TFG, no oficiales. Una medida queda en blanco si se basa en menos de 30 puntuaciones. Los semáforos se muestran como «▲ Favorable», «● Neutro» o «▼ Desfavorable».
 
@@ -218,6 +218,20 @@ Perfil: dirección de centro. Permite situar un contexto similar al del centro (
 
 Uso típico: elegir el área, la titularidad y el hábitat que corresponden al centro, y leer la desviación (K07) y los dos estados. Sin ningún filtro de contexto, *Estado K01* se calcula con K10 (±0,5) y *Estado K03* es «● Neutro»; con contexto, *Estado K01* usa K07 (±1).
 
+### 4.4. Página 4. «Calidad de los datos»
+
+Común a los tres perfiles (RF19, CU11). Muestra qué se corrigió o marcó en los datos y cómo se comprobó que las cifras son correctas.
+
+| Elemento | Contenido |
+|---|---|
+| Segmentadores | Año (varios a la vez; grupo propio `AnioCalidad`, no se sincroniza con los paneles), Competencia (sincronizado), Motivo de la marca (`DimCalidadDato[MotivoPrincipal]`, sin «Válido»). |
+| Tarjetas | Registros cargados (`Alumnos evaluados`), `Puntuaciones`, `% puntuaciones válidas`, `Puntuaciones marcadas` y «72 de 72» medias oficiales (texto fijo). El motivo no filtra las tarjetas. |
+| Tabla de incidencias | `DimAnio[NotaConvocatoria]` de los años con alguna incidencia, con la regla que la trata. |
+| Cómo se comprueba | Cuadro de texto con la réplica, las pruebas, la detención de la carga y la fecha de la última validación (constante `FECHA_VALIDACION` de `gen_pbir.py`). |
+| Columnas apiladas | `Puntuaciones marcadas` por año y motivo principal, a todo el ancho; 2020 aparece como hueco. |
+
+Al repetir la validación (apartado 6), actualizar `FECHA_VALIDACION` en `gen_pbir.py` y, si cambia el resultado del contraste oficial, el texto de la tarjeta y del cuadro de la comprobación.
+
 ---
 
 ## 5. Incorporación de una nueva convocatoria (ejemplo: 2026)
@@ -243,7 +257,7 @@ Cuando la Generalitat publique un nuevo fichero con 2026, el procedimiento gener
 | Códigos de categorías | `m_stg.m`, reglas R09 (género), R10 (naturaleza), R11 (hábitat) | Si la Generalitat cambia los literales, la actualización falla con el mensaje de la regla; añadir el nuevo literal al mapeo. |
 | Estructura del fichero | `m_stg.m`, `ColumnasCsv` y `CamposPuntuacion`; `m_FactPuntuacion.m`, `ClaveCompetencia`; `m_DimCompetencia.m` | Una columna nueva o renombrada (por ejemplo, una nueva competencia) detiene la carga en la comprobación de cabecera. Requiere ampliar las listas, la dimensión de competencias (`AnioInicio`, `AnioFin`, `PeriodoDisenoInicio`) y las medidas si procede. |
 | Rotaciones de columnas | `m_stg.m`, lista `Rotaciones` (R03, R04) | Solo si se detecta de nuevo un desorden de columnas en algún año. |
-| Notas de convocatoria | `m_DimAnio.m`, registro `Notas` | Opcional, si 2026 requiere una nota (como 2020 y 2021). |
+| Notas de convocatoria | `m_DimAnio.m`, registro `Notas`, y `etl_referencia.py`, `NOTAS_CONVOCATORIA` | Obligatorio si 2026 tiene puntuaciones marcadas (R25–R28): la prueba `test_pagina_calidad` exige una nota en cada convocatoria con marcas. Opcional en los demás casos. |
 | Réplica Python y valores de control | `validacion/etl_referencia.py`, `test_modelo.py`, `kpis_referencia.py` | Replicar las mismas reglas, añadir la media oficial de 2026 del Quadern correspondiente y actualizar los recuentos esperados. Los CSV de `resultados/` están fijados en 2025 (`kpi_area_2025.csv`, etc.). |
 | Este documento y los valores esperados | Apartado 3.2 | Actualizar los recuentos y los KPIs de control. |
 
@@ -306,8 +320,8 @@ Si no se indica `--schemas` ni `PBIR_SCHEMAS`, `validar_pbir.py` busca los esque
 | Orden | Generador | Qué produce | Comando |
 |---|---|---|---|
 | 1 | `trabajo_en_curso/generadores/modelo/gen_modelo.py` | El modelo TMDL (salvo `_Medidas.tmdl`): `database`, `model`, `relationships`, `expressions` (parámetro `RutaDatos` y `stg_Evaluaciones`) y las 8 tablas, con el M tomado de `generadores/modelo/m_*.m`. También el `.pbip` y el `.gitignore` de `PowerBI/`. | `python trabajo_en_curso/generadores/modelo/gen_modelo.py PowerBI` |
-| 2 | `trabajo_en_curso/generadores/gen_medidas.py` | `_Medidas.tmdl` con las 35 medidas, sus carpetas de visualización, formatos y descripciones. | `python trabajo_en_curso/generadores/gen_medidas.py PowerBI/CMI_Educacion_Primaria.SemanticModel/definition/tables/_Medidas.tmdl` |
-| 3 | `trabajo_en_curso/generadores/gen_pbir.py` | El informe PBIR completo (3 páginas, 51 visuales) y `pbir_referencias.json` (campos del modelo que usa el informe, para `validar_pbir.py`). **Borra y recrea** `definition/`, `definition.pbir` y `StaticResources/` de `CMI_Educacion_Primaria.Report`; conserva `.platform` y `.pbi/`. Copia el tema base desde `trabajo_en_curso/referencias_pbir/`. | `python trabajo_en_curso/generadores/gen_pbir.py` |
+| 2 | `trabajo_en_curso/generadores/gen_medidas.py` | `_Medidas.tmdl` con las 41 medidas, sus carpetas de visualización, formatos y descripciones. | `python trabajo_en_curso/generadores/gen_medidas.py PowerBI/CMI_Educacion_Primaria.SemanticModel/definition/tables/_Medidas.tmdl` |
+| 3 | `trabajo_en_curso/generadores/gen_pbir.py` | El informe PBIR completo (4 páginas, 66 visuales) y `pbir_referencias.json` (campos del modelo que usa el informe, para `validar_pbir.py`). **Borra y recrea** `definition/`, `definition.pbir` y `StaticResources/` de `CMI_Educacion_Primaria.Report`; conserva `.platform` y `.pbi/`. Copia el tema base desde `trabajo_en_curso/referencias_pbir/`. | `python trabajo_en_curso/generadores/gen_pbir.py` |
 
 Los generadores respetan lo que Power BI Desktop añade al guardar el proyecto (decisión D-19): `gen_modelo.py` conserva `definition/cultures/` (y su `ref cultureInfo`), `.platform`, `.pbi/` y el valor actual de `RutaDatos`, y escribe `compatibilityLevel: 1606`, el nivel que fija Desktop.
 

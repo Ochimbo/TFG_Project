@@ -33,7 +33,7 @@ python validacion/kpis_referencia.py     # 3. KPIs de referencia -> validacion/r
 | `test_modelo.py` | 31 comprobaciones del contrato §6 y de las decisiones D-01, D-05, D-10, D-13 y D-17: recuentos, claves huérfanas, rotaciones R03/R04 (con control negativo sobre el CSV original), códigos sin mapear, área de 2024 («Barcelonès»), rango [0,100], 2020 sin datos, `IndiceConvocatoria`, límites de nivel 55/70/85, distribución por nivel frente a K03, vigencia de las competencias (RI2), periodos de diseño por materia, máscara de `DimCalidadDato` y medias de Cataluña frente a los Quaderns (criterio de aceptación de 0,5 y alerta de 0,2). |
 | `kpis_referencia.py` | En `resultados/` (versionada): `kpi_cataluna_por_anio_materia.csv`, `kpi_area_2025.csv`, `kpi_global_por_anio.csv`, `kpi_subcompetencia_2025.csv` (K02 por materia y subcompetencia), `kpi_niveles_2025.csv` (medida `Puntuaciones por nivel de logro` y su % por competencia), `semaforos_2025.csv` y `contraste_oficial.csv`. |
 
-Estado el 12/11/2026: ETL 1.102.324 evaluaciones y 17.728.085 puntuaciones; 31 de 31 tests correctos;
+Estado el 14/12/2026: ETL 1.102.324 evaluaciones y 17.728.085 puntuaciones; 32 de 32 tests correctos;
 72 de 72 medias dentro de 0,5 puntos de la oficial (máximo 0,30) y 70 de 72 dentro de 0,2.
 
 Notas para leer los CSV:

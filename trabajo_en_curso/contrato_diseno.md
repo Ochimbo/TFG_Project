@@ -100,7 +100,7 @@ R23/R24 flags de global incoherente/recortada, comprobación de nº fijo de fila
 ### DimAnio (M: años 2009..max(Anio de los datos), 2020 incluido sin datos)
 AnioKey int64 (=Anio) | Anio int64 | Curso string "(Anio-1)-Anio" | TieneConvocatoria boolean | TipoConvocatoria string ("Solo años con prueba (sin 2020)"/"Año sin prueba (2020)", D-D08) |
 IndiceConvocatoria int64 (1..N solo en años con datos; null en 2020) | EsUltimaConvocatoria boolean |
-NotaConvocatoria string ("Sin prueba por la COVID-19" en 2020; "Primera convocatoria tras la COVID-19 (se compara con 2019)" en 2021; "" resto)
+NotaConvocatoria string ("Sin prueba por la COVID-19" en 2020; "Primera convocatoria tras la COVID-19 (se compara con 2019)" en 2021; desde el 14/12/2026 también las incidencias de 2010, 2011, 2013-2019, 2022 y 2024 con su regla, para la página de calidad; "" resto)
 
 ### DimContextoCentro (M estática: producto cartesiano de §5.1 x naturaleza {1,2} x hábitat {0,1,2,3})
 ContextoKey | AreaCodigo (oculta) | AreaTerritorial (nombre de los informes oficiales: código 3 -> "Barcelona Comarques"; códigos 4 y 5 -> "Barcelonès" (D-05); 99 -> "Desconocida") |
@@ -128,7 +128,7 @@ Asignación (solo globales): <55 ->1; [55,70) ->2; [70,85) ->3; >=85 ->4. Subcom
 
 ### DimCalidadDato (M estática, 16 filas, máscara de bits)
 CalidadKey (0..15) | NoValida bool (bit 1) | Censurada bool (bit 2) | NoComparableSerie bool (bit 4) |
-NivelNoComparable bool (bit 8) | DescripcionCalidad string ("Válido" si 0; si no, lista de problemas)
+NivelNoComparable bool (bit 8) | DescripcionCalidad string ("Válido" si 0; si no, lista de problemas) | MotivoPrincipal string (primer bit activo: "No válida", "Censurada", "No comparable en la serie", "Nivel no comparable"; "Válido" si 0) | MotivoOrden int64 (0..4; orden de MotivoPrincipal)
 Reglas de asignación por (CampoOrigen, Anio) en FactPuntuacion:
 - bit 1 NoValida (R25): PANG_EE en 2015.
 - bit 2 Censurada (R26): PCAT_EE en 2018; PANG, PANG_CO, PANG_CE en 2015 (toda la columna-año).
@@ -261,9 +261,10 @@ contexto tiene != 1 año con convocatoria. Puntuaciones NO equiparadas entre con
 - `Estado K10` = K10 >= 0,5 -> 1; <= -0,5 -> -1; si no 0.
 Formatos: puntuaciones "0.0"; porcentajes "0.0%"; brechas/variaciones "+0.0;-0.0;0.0"; posición "0"; recuentos "#,0";
 semáforos `"▲ Favorable";"▼ Desfavorable";"● Neutro"` (secciones positivo;negativo;cero; en TMDL se escribe entrecomillado con las
-comillas interiores duplicadas; D-12). Además, 15 medidas de texto `<medida> (tarjeta)`, ocultas en la carpeta «6. Tarjetas»: el valor de cada tarjeta o «—» si está en blanco (generadas a partir de `TARJETAS` en `gen_medidas.py`). Total: 35 medidas.
+comillas interiores duplicadas; D-12). Además, 15 medidas de texto `<medida> (tarjeta)`, ocultas en la carpeta «6. Tarjetas»: el valor de cada tarjeta o «—» si está en blanco (generadas a partir de `TARJETAS` en `gen_medidas.py`). Desde el 14/12/2026, carpeta «7. Calidad de los datos»: `Puntuaciones`, `Puntuaciones marcadas` (CalidadKey <> 0) y `% puntuaciones válidas`, con sus tres medidas de tarjeta (18 en total). Total: 41 medidas.
 
 ## 8. Informe PBIR — 3 páginas (lienzo 1280x720), 41 visuales (actualizado el 12/11/2026: D-11 a D-15 y D-19)
+Nota (14/12/2026): el informe tiene ahora 4 páginas y 66 visuales; la cuarta, «Calidad de los datos» (RF19, CU11), se describe en la memoria (8.4) y en la guía de uso (4.4).
 Nota (30/11/2026): este apartado describe el informe del 12/11/2026. La disposición actual (51 visuales, cuadrícula común,
 aviso en la cabecera de los tres paneles, casilla «Solo años con prueba (sin 2020)», D-D08 en lugar de D-19 para el año por defecto) está en
 `trabajo_en_curso/generadores/gen_pbir.py` y en la memoria (8.5).

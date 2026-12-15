@@ -100,13 +100,15 @@ class Layout:
         return {"x": x, "y": y, "z": self.n * 1000, "height": h, "width": w, "tabOrder": self.n * 1000}
 
 
-def slicer(name, pos, field, display, sync_group, single=False, default_in=None, solo=None, casilla=False):
+def slicer(name, pos, field, display, sync_group, single=False, default_in=None, solo=None, casilla=False,
+           solo_excluye=False):
     """Segmentador desplegable o, con casilla=True, lista con casillas de verificación y sin «Seleccionar todo».
 
     default_in: valores seleccionados al abrir el informe. Se guardan como selección del segmentador
     (objects.general.filter), igual que en los ejemplos oficiales de PBIR. No deben ir en filterConfig:
     un filtro de objeto visual sobre un segmentador restringe la lista de valores que ofrece (D-D08).
-    solo: (campo, valores) para restringir a propósito los valores de la lista (filtro de objeto visual).
+    solo: (campo, valores) para restringir a propósito los valores de la lista (filtro de objeto visual);
+    con solo_excluye=True, la lista ofrece todos los valores menos esos.
     """
     objects = {
         "data": [{"properties": {"mode": lit("'Basic'" if casilla else "'Dropdown'")}}],
@@ -130,7 +132,7 @@ def slicer(name, pos, field, display, sync_group, single=False, default_in=None,
         "syncGroup": {"groupName": sync_group, "fieldChanges": True, "filterChanges": True},
         "drillFilterOtherVisuals": True,
     }
-    filters = [categorical_filter(f"f_{name}_solo", solo[0], solo[1])] if solo else None
+    filters = [categorical_filter(f"f_{name}_solo", solo[0], solo[1], negate=solo_excluye)] if solo else None
     return visual(name, pos, vis, filters)
 
 
@@ -662,6 +664,122 @@ def page3():
     return pid, page(pid, "Operativo - Dirección de centro", v, inter), v
 
 
+# Página de calidad de los datos (RF19, CU11): enseña qué se corrigió o marcó en los datos y cómo se comprobó que
+# las cifras son correctas. Misma cuadrícula que los otros paneles; el gráfico ocupa todo el ancho de abajo.
+AVISO_CALIDAD = "Las puntuaciones marcadas no se borran: solo se excluyen de los KPI a los que afectan."
+NOTA_CALIDAD = "Datos: Avaluació de sisè (Generalitat de Catalunya), 2009–2025; 2020 sin prueba (COVID-19)."
+FECHA_VALIDACION = "14 de diciembre de 2026"  # última ejecución de validacion/ (réplica, pruebas y contraste oficial)
+H_FRANJA_CALIDAD = 170  # incidencias y comprobación, entre las tarjetas y el gráfico
+
+
+def tarjeta_texto(name, pos, titulo, subtitulo, valor, alt):
+    """Cuadro de texto con el aspecto de una tarjeta, para un dato fijo que no sale del modelo (el resultado de la
+    validación con las medias oficiales, que se calcula fuera de Power BI)."""
+    parrafos = [
+        {"textRuns": [run(titulo, 11, bold=True)]},
+        {"textRuns": [run(subtitulo, 9, colour=TEXTO_SECUNDARIO)]},
+        {"textRuns": [run(valor, TAMANO_VALOR)], "horizontalTextAlignment": "center"},
+    ]
+    return textbox(name, pos, parrafos, alt=alt, fondo="#FFFFFF", borde="#DDDDDD")
+
+
+def page4():
+    L = Layout()
+    pid = "Calidad_Datos"
+    v = []
+    v.append(header("p4_cabecera", L.pos(X0, Y_CABECERA, ANCHO, H_CABECERA),
+                    "Calidad de los datos y metodología",
+                    "Qué se ha corregido, qué se ha marcado y cómo se ha comprobado", size=15))
+    caja_aviso("p4_cabecera_aviso", L, v, AVISO_CALIDAD, NOTA_CALIDAD)
+    motivo = col("DimCalidadDato", "MotivoPrincipal")
+    fila_segmentadores(L, v, [
+        # Año propio (sin sincronizar con los paneles): aquí interesa ver todas las convocatorias a la vez
+        ("p4_seg_anio", lambda name, pos: slicer(name, pos, f_anio(), "Año", "AnioCalidad",
+                                                 solo=(col("DimAnio", "TieneConvocatoria"), ["true"]))),
+        ("p4_seg_materia", segmentador(f_materia(), ETQ_COMPETENCIA, "Materia")),
+        ("p4_seg_motivo", lambda name, pos: slicer(name, pos, motivo, "Motivo de la marca", "MotivoCalidad",
+                                                   solo=(motivo, [txt("Válido")]), solo_excluye=True)),
+    ])
+    xs, w = repartir(5)
+    cards = [
+        ("p4_tarjeta_registros", "Alumnos evaluados", "Registros cargados", "Alumnos evaluados en la selección",
+         "registros de Datos.csv cargados, uno por alumno evaluado"),
+        ("p4_tarjeta_puntuaciones", "Puntuaciones", "Puntuaciones", "Globales y subcompetencias",
+         "puntuaciones cargadas, globales y de subcompetencias"),
+        ("p4_tarjeta_validas", "% puntuaciones válidas", "Puntuaciones válidas", "Sin ninguna marca de calidad",
+         "porcentaje de puntuaciones sin ninguna marca de calidad"),
+        ("p4_tarjeta_marcadas", "Puntuaciones marcadas", "Puntuaciones marcadas", "Excluidas de algún KPI",
+         "puntuaciones con alguna marca de calidad, que se excluyen de los KPI afectados"),
+    ]
+    for x, (name, m, title, sub, alt) in zip(xs, cards):
+        v.append(card(name, L.pos(x, Y_TARJETAS, w, H_TARJETAS), m + " (tarjeta)", title, sub,
+                      alt=f"Tarjeta: {alt}", value_size=TAMANO_VALOR))
+    v.append(tarjeta_texto("p4_tarjeta_oficiales", L.pos(xs[4], Y_TARJETAS, w, H_TARJETAS), "Medias oficiales",
+                           "Reproducidas a menos de 0,5 puntos", "72 de 72",
+                           "Tarjeta: 72 de 72 medias de Cataluña reproducidas a menos de 0,5 puntos de las oficiales"))
+    # Franja intermedia: incidencias por convocatoria (tabla con el título a la izquierda) y cómo se comprueba
+    w_inc = 760
+    tabla_vals = [proj(f_anio(), "Año"), proj(col("DimAnio", "NotaConvocatoria"), "Incidencia")]
+    tabla = {
+        "visualType": "tableEx",
+        "query": {
+            "queryState": {"Values": {"projections": tabla_vals}},
+            "sortDefinition": {"sort": [{"field": f_anio(), "direction": "Ascending"}]},
+        },
+        "visualContainerObjects": container_objects(
+            "Incidencias por convocatoria", None,
+            "Tabla con lo que se corrigió o marcó en los datos de cada convocatoria y la regla que lo trata"),
+        "drillFilterOtherVisuals": True,
+    }
+    w_tabla = w_inc - ANCHO_TITULO_TABLA - 4
+    formato_tabla(tabla, tamano=11, anchos={"DimAnio.Anio": 60, "DimAnio.NotaConvocatoria": w_tabla - 20 - 60})
+    tabla["objects"]["values"][0]["properties"]["wordWrap"] = lit("true")
+    tabla["objects"]["total"] = [{"properties": {"totals": lit("false")}}]
+    filtro_notas = [categorical_filter("f_p4_solo_con_nota", col("DimAnio", "NotaConvocatoria"), [txt("")], negate=True)]
+    bloque_tabla(L, v, "p4_tabla_incidencias", X0, Y_GRAFICOS, w_inc, H_FRANJA_CALIDAD,
+                 ["Incidencias", "por", "convocatoria"], ["Qué se corrigió", "o marcó"], tabla)
+    v[-1]["filterConfig"] = {"filters": filtro_notas}  # solo los años con alguna incidencia
+    x_comp = X0 + w_inc + HUECO
+    v.append(textbox("p4_comprobacion", L.pos(x_comp, Y_GRAFICOS, X0 + ANCHO - x_comp, H_FRANJA_CALIDAD), [
+        {"textRuns": [run("Cómo se comprueba que las cifras son correctas", 12, bold=True)]},
+        {"textRuns": [run("• Réplica independiente en Python: 72 de 72 medias de Cataluña a menos de 0,5 puntos "
+                          "de las oficiales (diferencia máxima 0,30).", 10)]},
+        {"textRuns": [run("• Pruebas automáticas del modelo y de las reglas de limpieza.", 10)]},
+        {"textRuns": [run("• La carga se detiene si aparece un valor no previsto (R02, R09–R11).", 10)]},
+        {"textRuns": [run("• Las columnas desordenadas de 2016 y 2017 se comprueban con pruebas de regresión.", 10)]},
+        {"textRuns": [run(f"Última validación: {FECHA_VALIDACION}", 9, colour=TEXTO_SECUNDARIO, italic=True)]},
+    ], alt="Cómo se comprueba que las cifras son correctas: réplica en Python con 72 de 72 medias oficiales "
+           "reproducidas, pruebas automáticas, detención de la carga y pruebas de regresión", fondo="#FFFFFF",
+        borde="#DDDDDD"))
+    # Gráfico de columnas apiladas a todo el ancho: puntuaciones marcadas por convocatoria y motivo principal
+    y_graf = Y_GRAFICOS + H_FRANJA_CALIDAD + HUECO
+    v.append(visual("p4_columnas_marcadas", L.pos(X0, y_graf, ANCHO, Y_FIN - y_graf), {
+        "visualType": "columnChart",
+        "query": {
+            "queryState": {
+                "Category": {"projections": [proj(f_anio(), "Año", active=True)], "showAll": True},
+                "Series": {"projections": [proj(motivo, "Motivo de la marca")]},
+                "Y": {"projections": [proj(meas("Puntuaciones marcadas"), "Puntuaciones marcadas")]},
+            },
+            "sortDefinition": {"sort": [{"field": f_anio(), "direction": "Ascending"}]},
+        },
+        "objects": {
+            "legend": [{"properties": LEYENDA}],
+            "categoryAxis": [{"properties": {"axisType": lit("'Categorical'"), "showAxisTitle": lit("false")}}],
+            "valueAxis": [{"properties": {"showAxisTitle": lit("false")}}],
+        },
+        "visualContainerObjects": container_objects(
+            "Puntuaciones marcadas por convocatoria y motivo",
+            "Se conservan en el modelo; cada KPI excluye solo las marcas que le afectan",
+            "Gráfico de columnas apiladas con el número de puntuaciones marcadas en cada convocatoria, por motivo"),
+        "drillFilterOtherVisuals": True,
+    }))
+    # El motivo filtra el gráfico, pero no las tarjetas: el porcentaje de válidas y los totales son de toda la selección
+    inter = [("p4_seg_motivo", t) for t in ("p4_tarjeta_registros", "p4_tarjeta_puntuaciones", "p4_tarjeta_validas",
+                                             "p4_tarjeta_marcadas")]
+    return pid, page(pid, "Calidad de los datos", v, inter), v
+
+
 def write(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
@@ -717,7 +835,7 @@ def main():
     custom_dst.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(CUSTOM_THEME_SRC, custom_dst)
     order = []
-    for builder in (page1, page2, page3):
+    for builder in (page1, page2, page3, page4):
         pid, pg, visuals = builder()
         order.append(pid)
         write(d / "pages" / pid / "page.json", pg)
