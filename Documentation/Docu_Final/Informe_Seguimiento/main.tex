@@ -1,0 +1,267 @@
+\documentclass[12pt, a4paper, oneside]{report}
+
+% ==========================================
+% INFORME DE SEGUIMIENTO DEL TFG
+% Comparte con la memoria la bibliografía, las imágenes y los apartados comunes
+% (../Memoria/Latex_Memoria/apartados_comunes/), que se escriben una sola vez.
+% ==========================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage[spanish, es-tabla, es-noshorthands]{babel}
+\usepackage[top=3cm, bottom=3cm, left=3cm, right=2.5cm]{geometry}
+\usepackage{graphicx}
+\graphicspath{{../Memoria/Latex_Memoria/}}
+\usepackage{xcolor}
+\usepackage{setspace}
+\setstretch{1.3}
+\usepackage{enumitem}
+\setlist{noitemsep, topsep=3pt, parsep=0pt, partopsep=0pt}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{amsmath, amssymb}
+\usepackage{csquotes}
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf, skip=6pt}
+\usepackage[nottoc]{tocbibind}
+\usepackage{cite}
+
+% Datos que debe completar la estudiante: salen en rojo y entre corchetes
+\newcommand{\pendiente}[1]{\textcolor{red}{[#1]}}
+% Ruta de los apartados comunes con la memoria
+\newcommand{\comun}[1]{\input{../Memoria/Latex_Memoria/apartados_comunes/#1}}
+
+\usepackage{titlesec}
+\titleformat{\chapter}[hang]{\normalfont\Large\bfseries}{\thechapter.\quad}{0pt}{}
+\titlespacing*{\chapter}{0pt}{0pt}{12pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.\quad}{0pt}{}
+\titleformat{\subsection}{\normalfont\bfseries}{\thesubsection.\quad}{0pt}{}
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\setlength{\headheight}{15pt}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\ #1}{}}
+\fancyhead[R]{\small\leftmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=blue, urlcolor=blue,
+    pdftitle={Informe de seguimiento del TFG - Kiara Kristin Rodríguez Uribe},
+    pdfauthor={Kiara Kristin Rodríguez Uribe}}
+
+\begin{document}
+
+% ------------------------------------------
+% PORTADA
+% ------------------------------------------
+\begin{titlepage}
+    \thispagestyle{empty}
+    \includegraphics[height=1.8cm]{imagenes/logos/logo_upc.png}
+    \hfill
+    \includegraphics[height=2.3cm]{imagenes/logos/logo_fib.png}
+
+    \vspace{2.5cm}
+    \begin{center}
+        \HRule \\[0.4cm]
+        {\Large \bfseries DISEÑO E IMPLEMENTACIÓN DE UN CUADRO DE MANDO INTEGRAL PARA EL SOPORTE A LA TOMA DE DECISIONES EN EL SISTEMA DE EDUCACIÓN PRIMARIA DE CATALUÑA} \\[0.2cm]
+        \HRule \\[1.5cm]
+        {\large \textbf{Trabajo de Final de Grado}}\\[0.2cm]
+        {\large \textbf{Informe de seguimiento}}\\[0.3cm]
+        {\large Grado en Ingeniería Informática (Sistemas de Información)}\\[1.5cm]
+    \end{center}
+    \vfill
+    \begin{flushleft}
+    \normalsize
+    \begin{tabular}{@{} l l @{}}
+        \textbf{Estudiante:}   & Kiara Kristin Rodríguez Uribe \\
+        \textbf{Directora:}    & Carme Martín Escofet (Dept. ESSI) \\
+        \textbf{Codirectora:}  & Maria Hitz Martinez (Dept. ESSI) \\
+        \textbf{Fecha:}        & 17 de diciembre de 2026
+    \end{tabular}
+    \end{flushleft}
+\end{titlepage}
+\setcounter{page}{2}
+
+\tableofcontents
+
+% ------------------------------------------
+% 1. CONTEXTUALIZACIÓN
+% ------------------------------------------
+\chapter{Contextualización}
+\label{cap:contexto}
+
+\section{Contexto del proyecto}
+Este TFG de la especialidad de Sistemas de Información construye un Cuadro de Mando Integral (CMI) en Power BI para apoyar la toma de decisiones en la educación primaria de Cataluña. Cada curso, el Departamento de Educación y el Consell Superior d'Avaluació del Sistema Educatiu evalúan al alumnado de 6.º de primaria para saber qué dominio tiene de las competencias básicas al terminar la etapa \cite{csase_resultats}. Los resultados anonimizados de cada alumno se publican en el Portal de Datos Abiertos de la Generalitat \cite{transparencia_catalunya_2024}: más de 1,1 millones de registros de las convocatorias de 2009 a 2025, con las puntuaciones por competencia y subcompetencia y datos del alumno y del centro.
+
+El cuadro de mando está pensado para tres niveles de decisión: el Departamento de Educación (estratégico), la inspección territorial (táctico) y la dirección de los centros (operativo).
+
+\section{Cómo se gestiona hoy el problema}
+Hoy los resultados de sexto se pueden consultar de tres maneras, y ninguna resuelve el problema:
+\begin{itemize}
+    \item Los informes del Consell Superior d'Avaluació \cite{csase_resultats} dan agregados fiables en PDF, con cortes fijados de antemano que no se pueden filtrar ni cruzar.
+    \item El visor del Portal de Datos Abiertos \cite{transparencia_catalunya_2024} permite consultas y gráficos sencillos sobre la tabla plana, pero no tiene un modelo dimensional, indicadores ni vistas por perfil.
+    \item El fichero se puede descargar y analizar con una hoja de cálculo, pero ocupa 240 MB, cada usuario repite el mismo trabajo y es fácil equivocarse.
+\end{itemize}
+Además, el fichero tiene problemas de calidad que alteran los resultados si no se tratan: columnas de puntuación rotadas en 2016 y 2017, columnas desalineadas en 2010, códigos que cambian entre convocatorias y la reorganización territorial de 2024. Quien analiza los datos por su cuenta tiene que detectarlos y corregirlos sin ayuda.
+
+\section{Productos similares}
+La propia UPC publica en Power BI una aplicación con el rendimiento académico de su estudiantado de grado y máster, con filtros sincronizados entre informes \cite{gpaq2021rendiment}. Es un cuadro de mando de indicadores sin perspectivas ni objetivos estratégicos y se centra en la universidad. En la investigación, el CMI se ha adaptado al sector público \cite{niven2008balanced} y se ha validado en escuelas públicas de Tailandia \cite{rompho2020balanced}, y en Suecia figura entre las herramientas de autoevaluación de las escuelas \cite[p.~166]{oecd2015sweden}. Una revisión de 267 documentos encontró muchos menos estudios en primaria y secundaria que en la universidad \cite{coskun2023strategic}. La analítica educativa se ha centrado sobre todo en modelos predictivos y en plataformas de aprendizaje en línea \cite{romero2010educational}. No hay ninguna herramienta que relacione los resultados de sexto con objetivos estratégicos.
+
+\section{Tecnologías}
+El proyecto usa Power BI Desktop, con Power Query (lenguaje M) para la ETL y DAX para las medidas, sobre un modelo dimensional en estrella \cite{kimball2013data}. Se eligió con una matriz de decisión ponderada frente a Tableau, Apache Superset y Dash o Streamlit (Capítulo~\ref{cap:alternativas}): es gratuito en el desarrollo, integra la ETL y su motor VertiPaq trabaja con más de un millón de filas sin problemas \cite{ferrari2019definitive}. Además, es la herramienta que usa la UPC para publicar sus propios datos de rendimiento.
+
+Alrededor de Power BI se usan Python y DuckDB para la validación independiente y para los scripts que generan el proyecto y las figuras, Git y GitHub para el control de versiones y el seguimiento, y \LaTeX{} con Pandoc para la memoria.
+
+% ------------------------------------------
+% 2. PLANIFICACIÓN
+% ------------------------------------------
+\chapter{Planificación}
+\label{cap:planificacion}
+La planificación inicial, entregada en GEP, reparte las 540 horas del TFG (18 ECTS $\times$ 30 h) en 23 tareas y 19 semanas, del 14 de septiembre de 2026 a la defensa, entre el 19 y el 25 de enero de 2027. Este capítulo compara esa planificación con el estado actual.
+
+\comun{seguimiento_planificacion}
+
+% ------------------------------------------
+% 3. METODOLOGÍA Y RIGOR
+% ------------------------------------------
+\chapter{Metodología y rigor}
+\label{cap:metodologia}
+La metodología inicial combina el ciclo de vida de Kimball para proyectos de \textit{Data Warehouse} \cite{kimball2008lifecycle} con prácticas de Scrum \cite{schwaber2020scrum}. Cada subobjetivo tiene un criterio de aceptación verificable: conteos de registros antes y después de la ETL, contraste de las medias con las oficiales (tolerancia de 0,5 puntos), medición del rendimiento y prueba con usuarios con el cuestionario SUS \cite{brooke1996sus}.
+
+\comun{cambios_metodologia}
+
+\comun{uso_ia}
+
+% ------------------------------------------
+% 4. ANÁLISIS DE ALTERNATIVAS
+% ------------------------------------------
+\chapter{Análisis de alternativas}
+\label{cap:alternativas}
+
+\section{Plataforma}
+La plataforma se eligió con seis criterios ponderados según su importancia para el proyecto. Cada alternativa se puntúa de 1 (muy deficiente) a 5 (excelente) y se calcula la puntuación ponderada $S = \sum_i w_i \cdot p_i$ (Tabla~\ref{tab:matriz_decision}).
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{} X c c c c c @{}}
+\toprule
+\textbf{Criterio} & \textbf{Peso} & \textbf{Power BI} & \textbf{Tableau} & \textbf{Superset} & \textbf{Dash/Streamlit} \\ \midrule
+C1. Coste de licencia en desarrollo & 20\% & 5 & 3 & 5 & 5 \\
+C2. ETL integrada en la herramienta & 20\% & 5 & 3 & 1 & 3 \\
+C3. Rendimiento con más de 1 M de filas & 20\% & 5 & 4 & 3 & 3 \\
+C4. Facilidad de uso para usuarios no técnicos & 15\% & 4 & 4 & 3 & 3 \\
+C5. Curva de aprendizaje y documentación & 10\% & 4 & 3 & 2 & 2 \\
+C6. Mantenibilidad y escalabilidad & 15\% & 4 & 4 & 3 & 2 \\ \midrule
+\textbf{Puntuación ponderada ($S$)} & \textbf{100\%} & \textbf{4,60} & \textbf{3,50} & \textbf{2,90} & \textbf{3,15} \\ \bottomrule
+\end{tabularx}
+\caption{Matriz de decisión ponderada de plataformas BI.}
+\label{tab:matriz_decision}
+\end{table}
+
+Power BI Desktop es gratuito \cite{ms_powerbi_pricing} e integra Power Query y el motor columnar VertiPaq \cite{ferrari2019definitive}. Tableau requiere licencias comerciales y una herramienta aparte para la ETL \cite{tableau_pricing}. Apache Superset es libre, pero depende de una base de datos externa y de SQL para preparar los datos \cite{apache_superset}. Dash o Streamlit obligan a programar toda la interfaz y la lógica de negocio, lo que encarece el mantenimiento. Power BI obtiene la mejor puntuación, con más de un punto de ventaja sobre Tableau.
+
+\section{Decisiones de diseño}
+Además de la plataforma, el proyecto ha tenido que elegir entre varias alternativas en el diseño y en la forma de trabajar. La Tabla~\ref{tab:alternativas_diseno} resume las principales.
+
+\begin{table}[H]
+\centering
+\small
+\setstretch{1.0}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{3.6cm} X @{}}
+\toprule
+\textbf{Decisión} & \textbf{Alternativas} & \textbf{Opción elegida y motivo} \\ \midrule
+Estructura de los datos & Tabla plana como el fichero; modelo relacional normalizado; modelo en estrella. & Estrella con dos tablas de hechos (evaluaciones y puntuaciones). Reduce las uniones, se comprime mejor en VertiPaq y usa conceptos que el usuario reconoce \cite{kimball2013data}. La tabla de evaluaciones permite contar alumnos sin depender de la competencia filtrada. \\ \addlinespace
+Puntuaciones dudosas & Borrarlas; corregirlas por imputación; marcarlas. & Marcarlas con el motivo. Cada KPI excluye solo las marcas que le afectan y el usuario puede ver qué se ha marcado. Borrar habría perdido información e imputar habría inventado valores. \\ \addlinespace
+Dónde limpiar los datos & Precalcular en Python y cargar un fichero limpio; limpiar en Power Query. & Power Query, para que la limpieza forme parte del proyecto y se repita al cargar una convocatoria nueva (RNF09). Python se usa solo para la réplica que valida el resultado. \\ \addlinespace
+Construcción del proyecto & Editar a mano en Power BI Desktop; generarlo con código. & Generarlo con scripts. Cada cambio queda en Git como texto, se propaga a las cuatro páginas y se comprueba con los esquemas de Microsoft. \\ \addlinespace
+Comprobación de los KPIs & Revisar a mano unos cuantos valores; réplica independiente. & Réplica en Python y DuckDB con pruebas automáticas, que se repite tras cada cambio y reproduce las 72 medias oficiales. \\ \addlinespace
+Comparación en el panel operativo & Ranking de centros; comparación de un contexto con Cataluña. & Contexto (área, titularidad y hábitat). El fichero no identifica centros y la ley no permite clasificarlos con estos resultados \cite{loe2006}. \\ \addlinespace
+Niveles de logro & Niveles oficiales; cortes propios. & Cortes en 55, 70 y 85 puntos, porque el fichero no trae los oficiales. Se eligieron comparando varios cortes con los porcentajes oficiales de 35 combinaciones de competencia y año. \\ \addlinespace
+Colores & Colores corporativos; paleta accesible. & Colores del Departamento en las cabeceras y una paleta distinguible con daltonismo en los gráficos (RNF05). \\ \bottomrule
+\end{tabularx}
+\caption{Alternativas consideradas en las principales decisiones de diseño.}
+\label{tab:alternativas_diseno}
+\end{table}
+
+% ------------------------------------------
+% 5. INTEGRACIÓN DE CONOCIMIENTOS
+% ------------------------------------------
+\chapter{Integración de conocimientos}
+\label{cap:integracion}
+\comun{integracion}
+
+% ------------------------------------------
+% 6. LEYES Y REGULACIONES
+% ------------------------------------------
+\chapter{Identificación de leyes y regulaciones}
+\label{cap:leyes}
+\comun{leyes}
+
+% ------------------------------------------
+% 7. COMPETENCIAS TÉCNICAS
+% ------------------------------------------
+\chapter{Competencias técnicas}
+\label{cap:competencias}
+Antes de este informe se revisaron las competencias técnicas asociadas al TFG para comprobar que corresponden al trabajo hecho. Se ha propuesto a las directoras un único cambio: bajar CSI2.2 de \guillemotleft{}bastante\guillemotright{} a \guillemotleft{}un poco\guillemotright{}, porque el proyecto no incluye el despliegue del sistema en una organización. El resto se mantiene.
+
+\comun{competencias}
+
+% ------------------------------------------
+% 8. IMPLICACIÓN, INICIATIVA Y TOMA DE DECISIONES
+% ------------------------------------------
+\chapter{Implicación, iniciativa y toma de decisiones}
+\label{cap:implicacion}
+
+\section{Seguimiento con las directoras}
+Desde el 2 de noviembre, cada reunión con las directoras termina con un acta y con sus peticiones convertidas en \textit{issues} de GitHub dentro de una \textit{milestone} con la fecha de la reunión siguiente (Figuras~\ref{fig:github_kanban} y \ref{fig:github_semanas}). Antes de cada reunión, las dudas que necesitan su opinión se recogen también como \textit{issues}, para que la reunión se dedique a decidir. De las 25 \textit{issues} abiertas hasta ahora, 21 están cerradas. Las cuatro abiertas son las pruebas manuales que faltan y las tres de este informe.
+
+\section{Decisiones propias}
+Las directoras pidieron centrar las reuniones en la memoria y dejaron las cuestiones técnicas del CMI a criterio de la estudiante. Esas decisiones se han tomado con un criterio explícito y están justificadas en la memoria:
+\begin{itemize}
+    \item Las 19 decisiones sobre el tratamiento de los datos (D-01 a D-19), registradas con su evidencia, como la comparación de 2021 con 2019 o la forma en que la ETL aplica las reglas de limpieza.
+    \item Los umbrales del estado de cada KPI y los cortes de los niveles de logro, elegidos tras compararlos con los porcentajes oficiales.
+    \item Comparar contextos de centro en lugar de centros, por los motivos técnicos, legales y éticos del Capítulo~\ref{cap:leyes}.
+    \item Ampliar el alcance con la página de calidad de los datos, para que el trabajo de auditoría y validación se vea en el producto.
+    \item Revisar las competencias técnicas y proponer bajar el nivel de CSI2.2.
+\end{itemize}
+
+\section{Obstáculos y soluciones}
+La Tabla~\ref{tab:obstaculos} resume los principales obstáculos del proyecto y cómo se han resuelto.
+
+\begin{table}[H]
+\centering
+\small
+\setstretch{1.0}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{5.2cm} X @{}}
+\toprule
+\textbf{Obstáculo} & \textbf{Solución} \\ \midrule
+Columnas de puntuación rotadas en 2016 y 2017. & Reglas de la ETL que las recolocan, con pruebas de regresión que comprueban el resultado. \\ \addlinespace
+Columnas desalineadas en 2010. & El hábitat y la edad de ese año no se usan, porque no son fiables. \\ \addlinespace
+Códigos que cambian entre convocatorias y reorganización territorial de 2024. & Unificación de códigos en la ETL y series territoriales comparables en el panel táctico. \\ \addlinespace
+Puntuaciones no equiparadas entre convocatorias y 2020 sin prueba por la COVID-19. & Comparaciones temporales solo en el periodo de diseño estable, avisos en los paneles y opción de quitar 2020 de los gráficos de evolución. \\ \addlinespace
+Puntuaciones acumuladas en un valor mínimo (censuradas). & Marca de calidad propia; los KPIs sensibles a esa acumulación las excluyen. \\ \addlinespace
+El fichero no trae los niveles oficiales de logro. & Cortes propios elegidos por comparación con los porcentajes oficiales. \\ \addlinespace
+Comprobar que las cifras de Power BI son correctas. & Réplica independiente y contraste con las 72 medias oficiales. \\ \addlinespace
+Los colores corporativos no garantizaban el contraste ni la distinción con daltonismo. & Tema propio: colores del Departamento en las cabeceras y paleta accesible en los gráficos, comprobada con un simulador. \\ \bottomrule
+\end{tabularx}
+\caption{Obstáculos del proyecto y soluciones aplicadas.}
+\label{tab:obstaculos}
+\end{table}
+
+\section{Comportamiento ético}
+El proyecto solo usa datos abiertos y anonimizados y no muestra ningún identificador. Los paneles advierten de los límites de las cifras, como la falta de equiparación entre convocatorias, para que no se saquen conclusiones que los datos no permiten, y no clasifican centros. El uso de la inteligencia artificial se declara en detalle (Sección~\ref{sec:uso_ia}), con el reparto del trabajo y las comprobaciones que revisan su resultado.
+
+\bibliographystyle{IEEEtran}
+\bibliography{../Memoria/Latex_Memoria/bibliografia}
+
+\end{document}
