@@ -1,6 +1,8 @@
 # Prueba con usuarios del CMI (RNF02)
 
-Material para la prueba de usabilidad de la issue #22 (punto 4) y de la Sección 10.4 de la memoria. Contiene el guion de la sesión, las tareas con sus respuestas, la hoja de registro, el cuestionario SUS y la plantilla de la evaluación heurística.
+Resumen de la prueba de usabilidad de la issue #22 y de la Sección 10.4 de la memoria. El material que se imprime está en
+[`../Prueba_usuarios/`](../Prueba_usuarios/): el cuadernillo del participante, el de la moderadora y la plantilla Excel
+para registrar los resultados. Si este documento y los cuadernillos no coinciden, valen los cuadernillos.
 
 **Criterio de aceptación (RNF02):** al menos 5 participantes y una puntuación SUS media de 68 o más.
 
@@ -16,152 +18,95 @@ Material para la prueba de usabilidad de la issue #22 (punto 4) y de la Sección
 
 - Mínimo 5 personas; mejor si hay al menos una de cada perfil.
 - No hace falta que conozcan Power BI: lo que se mide es si el panel se entiende sin ayuda.
-- No se guarda ningún dato personal. Cada participante se identifica como P1, P2…; solo se anota su perfil.
+- No se recoge el nombre de nadie. Cada participante se identifica con un código (P01, P02…) y firma la hoja de
+  consentimiento, que le informa de que los resultados se publicarán con ese código en el repositorio del proyecto.
 
-## 2. Preparación (antes de cada sesión)
+## 2. Material
 
-1. Abrir `PowerBI/CMI_Educacion_Primaria.pbip` en Power BI Desktop con los datos actualizados.
-2. Dejar el informe en el **panel estratégico**, con **Año = 2025**, **Competencia = Todas** y la casilla de gráficos de evolución **sin marcar**. Si un participante anterior cambió algo, volver a este estado (o cerrar sin guardar y reabrir).
-3. Ocultar los paneles laterales de Power BI (Filtros, Visualizaciones, Datos) para que solo se vea el informe.
-4. Tener a mano un cronómetro (el del móvil sirve) y una copia de la hoja de registro (Sección 5).
-5. Duración prevista: 20–25 minutos por participante.
+| Fichero | Qué es | Copias |
+|---|---|---|
+| `Prueba_usuarios_participante.pdf` | Consentimiento, cuestionario inicial, dificultad de cada tarea (SEQ), SUS con la valoración global y preguntas abiertas. | Una por participante |
+| `Prueba_usuarios_moderadora.pdf` | Guion de la sesión, tareas con las respuestas esperadas, hoja de registro, hoja de puntuación del SUS y resumen. No se entrega al participante. | Guion y tareas: una. Registro y puntuación: una por participante. |
+| `Plantilla_resultados_prueba_usuarios.xlsx` | Plantilla para pasar a limpio los cuadernillos. Calcula el SUS, los resultados por participante y por tarea, el estado del RNF02 y las horas dedicadas. | Una para toda la prueba |
 
-## 3. Guion de la moderadora
+## 3. Sesión (unos 30 minutos)
 
-Leer al empezar:
+Antes de cada sesión: proyecto abierto en Power BI Desktop con los datos actualizados, en el panel estratégico, con la
+convocatoria de 2025 seleccionada y el resto de filtros sin tocar; cuadernillo impreso con el código asignado; hoja de
+registro y cronómetro preparados.
 
-> Gracias por participar. Voy a enseñarte un cuadro de mando con los resultados de la prueba de competencias de sexto de primaria en Cataluña. No se evalúa a ti, sino al cuadro de mando: si algo no se entiende, el fallo es del diseño.
->
-> Te pediré diez tareas cortas. Intenta hacerlas sola o solo y, si puedes, di en voz alta lo que piensas mientras buscas. No te puedo ayudar durante la tarea; si te quedas bloqueado, dímelo y pasamos a la siguiente.
->
-> Al final rellenarás un cuestionario de diez preguntas. No se guarda ningún dato personal. ¿Empezamos?
-
-Durante la sesión:
-
-- Leer cada tarea en voz alta (o darla impresa) y poner en marcha el cronómetro.
-- No ayudar ni dar pistas. Si la persona pregunta, responder: «¿Qué harías tú?».
-- Parar el cronómetro cuando dé la respuesta o cuando se rinda. Tiempo máximo por tarea: 3 minutos.
-- Anotar dudas, comentarios y errores (por ejemplo, «busca el área en la tarjeta en vez de en el gráfico»).
+1. **Bienvenida y consentimiento (3 min).** Explicar el objetivo, insistir en que se evalúa el cuadro de mando y no a la
+   persona, y firmar la hoja 1 del cuadernillo.
+2. **Cuestionario inicial (2 min).** Hoja 2: perfil, experiencia con cuadros de mando, con los informes de resultados y
+   con datos o indicadores.
+3. **Presentación (3 min).** Mostrar los tres paneles y los segmentadores, sin hacer ninguna de las tareas.
+4. **Tareas (15 min).** Leer cada tarea en voz alta y pedir que piense en voz alta. Antes de cada tarea, restablecer los
+   filtros. Ayudar solo si se bloquea, y anotarlo. Después de cada tarea, el participante marca la dificultad (SEQ) en la
+   hoja 3.
+5. **Cuestionarios finales (5 min).** Hojas 4 y 5: SUS, valoración global y comentarios. No comentar las respuestas.
+6. **Cierre (2 min).** Agradecer la participación y resolver dudas.
 
 ## 4. Tareas
 
-Las tareas siguen los casos de uso de la memoria. Las respuestas esperadas salen de los ficheros de validación (`validacion/resultados/`) y son solo para la moderadora.
+Las respuestas esperadas proceden de la validación independiente en Python; en el cuadro de mando aparecen redondeadas a
+un decimal.
 
-**Hoja para el participante** (se puede imprimir solo esta tabla):
+| N.º | Panel | Tarea | Respuesta esperada |
+|---|---|---|---|
+| 1 | Estratégico | Consulte la puntuación media de matemáticas en Cataluña en la convocatoria de 2025 y el porcentaje de alumnado con nivel bajo. | 70,4 puntos (K01) y 22,7 % (K03). |
+| 2 | Estratégico | Indique qué competencia ha bajado más en 2025 respecto a la convocatoria anterior. | Ciencias: −8,2 puntos (K10). |
+| 3 | Estratégico | Observe la evolución de matemáticas desde 2009. ¿En qué convocatoria se obtuvo la media más alta? ¿Qué ocurre en 2020? | 2014 (81,0 puntos). En 2020 no hubo prueba: aparece como un hueco. |
+| 4 | Táctico | En matemáticas y en 2025, indique qué área territorial queda más por debajo de la media de Cataluña y por cuántos puntos. | Barcelonès: −3,6 puntos (K07). |
+| 5 | Táctico | En matemáticas y en 2025, ¿puntúan más los niños o las niñas? ¿Cuál es la diferencia? | Los niños: +4,6 puntos (K04). |
+| 6 | Táctico | Seleccione el área de Girona. ¿Qué posición ocupa entre las áreas en lengua castellana en 2025? | 9.ª de 12 (K09). |
+| 7 | Operativo | En el panel operativo y sin definir ningún contexto, indique qué subcompetencia de matemáticas tiene la puntuación más baja en 2025. | Relaciones y cambio: 66,1 puntos (K02). |
+| 8 | Operativo | Defina como contexto el área del Penedès. ¿Sus resultados de matemáticas en 2025 están por encima o por debajo de Cataluña? | Por debajo: −1,1 puntos (K07), con estado desfavorable. |
+| 9 | Todos | Cambie el año a 2023 en el panel operativo y vuelva al panel estratégico. ¿Qué año muestra? | 2023: el año se mantiene entre paneles. |
 
-| N.º | Tarea |
+**Resultado de cada tarea:** *Sí* (da la respuesta esperada sin ayuda), *Con ayuda* (la da después de una pista de la
+moderadora) o *No* (no llega a la respuesta esperada o abandona). El tiempo se cuenta desde que se termina de leer la
+tarea hasta que el participante da su respuesta.
+
+**Dificultad de cada tarea (SEQ):** «En general, ¿le ha resultado fácil o difícil hacer esta tarea?», de 1 (muy difícil)
+a 7 (muy fácil).
+
+## 5. Cuestionario SUS y valoración global
+
+Versión en castellano del System Usability Scale (Brooke, 1996), de 1 (totalmente en desacuerdo) a 5 (totalmente de
+acuerdo):
+
+| N.º | Afirmación |
 |---|---|
-| T1 | ¿Cuál es la puntuación media global de 2025? ¿Ha mejorado o empeorado respecto a la convocatoria anterior? |
-| T2 | En 2025, ¿qué competencia es la que más ha bajado respecto a la convocatoria anterior? |
-| T3 | Mirando todas las convocatorias, ¿en qué año obtuvo Matemáticas su puntuación media más alta? |
-| T4 | ¿Qué porcentaje de puntuaciones estaba en nivel bajo en la convocatoria de 2019? |
-| T5 | Ve al panel de inspección. En Matemáticas 2025, ¿qué área territorial tiene la media más baja y cuántos puntos está por debajo de Cataluña? |
-| T6 | En el mismo panel, en Lengua francesa 2025, ¿Girona está por encima o por debajo de Cataluña? ¿Es una situación favorable o desfavorable? |
-| T7 | En Matemáticas 2025, ¿quién obtiene mejor puntuación, los niños o las niñas? ¿Por cuántos puntos? |
-| T8 | Ve al panel de dirección de centro. Imagina que diriges un centro **público** del **Vallès Occidental** en un municipio de **más de 100.000 habitantes**. En Lengua castellana 2025, ¿tu contexto está mejor o peor que Cataluña? |
-| T9 | Sin ningún filtro de contexto, ¿qué parte (subcompetencia) de Matemáticas tiene la puntuación más baja en 2025? |
-| T10 | En Lengua inglesa 2025, ¿qué porcentaje de las puntuaciones está en el nivel de logro alto? |
+| 1 | Creo que me gustaría usar este cuadro de mando con frecuencia. |
+| 2 | El cuadro de mando me ha parecido innecesariamente complejo. |
+| 3 | El cuadro de mando me ha parecido fácil de usar. |
+| 4 | Creo que necesitaría la ayuda de una persona con conocimientos técnicos para poder usar este cuadro de mando. |
+| 5 | Las distintas funciones del cuadro de mando están bien integradas. |
+| 6 | El cuadro de mando me ha parecido demasiado inconsistente. |
+| 7 | Imagino que la mayoría de las personas aprendería a usar este cuadro de mando muy rápidamente. |
+| 8 | El cuadro de mando me ha parecido muy engorroso de usar. |
+| 9 | Me he sentido muy seguro o segura al usar el cuadro de mando. |
+| 10 | He necesitado aprender muchas cosas antes de poder manejar el cuadro de mando. |
 
-**Respuestas y criterio de éxito** (solo para la moderadora):
+**Cálculo:** en las afirmaciones impares la contribución es *r* − 1 y en las pares, 5 − *r*, donde *r* es la respuesta.
+Si falta una respuesta, se toma *r* = 3. La puntuación SUS es la suma de las contribuciones multiplicada por 2,5 y va de
+0 a 100. La puntuación del CMI es la media de todos los participantes. Ejemplo: respuestas 4, 2, 4, 1, 4, 2, 5, 2, 4, 2 →
+(3+3+3+4+3+3+4+3+3+3) × 2,5 = 80.
 
-| N.º | Caso de uso | Panel | Respuesta esperada | Se da por completada si… |
-|---|---|---|---|---|
-| T1 | CU02 | Estratégico | 72,5; empeora (variación −1,7, ▼ Desfavorable) | Da la media y dice que empeora |
-| T2 | CU02 | Estratégico | Ciencias (−8,2 puntos) | Nombra Ciencias |
-| T3 | CU06 | Estratégico | 2014 (81,0) | Dice 2014 |
-| T4 | CU05 | Estratégico | 15,1 % (cambiando el año a 2019) | Da un valor entre 15,0 y 15,2 % |
-| T5 | CU03, CU10 | Táctico | Barcelonès, −3,6 puntos | Nombra Barcelonès y la diferencia aproximada |
-| T6 | CU07 | Táctico | Por debajo (−4,0); ▼ Desfavorable | Dice «por debajo» y «desfavorable» |
-| T7 | CU03 | Táctico | Los niños, por 4,6 puntos | Dice «niños» y un valor cercano a 4,6 |
-| T8 | CU04, CU07 | Operativo | La que muestre la tarjeta «Estado de K01» con los tres filtros bien puestos | Pone los tres filtros y lee el estado |
-| T9 | CU08 | Operativo | Relaciones y cambio (66,1) | Nombra «Relaciones y cambio» |
-| T10 | CU09 | Operativo | 39,4 % | Da un valor cercano a 39 % |
+**Valoración global:** «En conjunto, ¿cómo calificaría la facilidad de uso de este cuadro de mando?», con siete opciones:
+la peor imaginable, pésima, mala, aceptable, buena, excelente y la mejor imaginable (Bangor et al., 2009).
 
-Si la respuesta es correcta pero la persona necesitó más de 3 minutos o una pista, se anota como **parcial**.
+**Preguntas abiertas:** qué le ha gustado o le ha resultado más útil, qué le ha resultado más difícil o confuso, qué
+información o función echa en falta y qué cambiaría para que fuera más fácil de usar.
 
-## 5. Hoja de registro
+## 6. Resultados
 
-Una hoja por participante.
-
-**Participante:** P__ **Perfil:** ______________ **Fecha:** ___/___/2026 **¿Ha usado Power BI antes?** Sí / No
-
-| Tarea | Resultado (✓ completada / ~ parcial / ✗ no completada) | Tiempo (s) | Errores o dudas observadas |
-|---|---|---|---|
-| T1 | | | |
-| T2 | | | |
-| T3 | | | |
-| T4 | | | |
-| T5 | | | |
-| T6 | | | |
-| T7 | | | |
-| T8 | | | |
-| T9 | | | |
-| T10 | | | |
-
-**Comentarios del participante al terminar** (qué le ha costado, qué cambiaría):
-
-&nbsp;
-
-&nbsp;
-
-## 6. Cuestionario SUS
-
-Se rellena al terminar las tareas, sin ayuda y sin pensarlo mucho. Versión en castellano del System Usability Scale (Brooke, 1996).
-
-**Participante:** P__
-
-Marca de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo):
-
-| N.º | Afirmación | 1 | 2 | 3 | 4 | 5 |
-|---|---|---|---|---|---|---|
-| 1 | Creo que me gustaría usar este cuadro de mando con frecuencia. | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 2 | He encontrado el cuadro de mando innecesariamente complejo. | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 3 | He pensado que el cuadro de mando era fácil de usar. | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 4 | Creo que necesitaría la ayuda de una persona con conocimientos técnicos para usarlo. | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 5 | Las distintas funciones del cuadro de mando están bien integradas. | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 6 | He encontrado demasiadas incoherencias en el cuadro de mando. | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 7 | Imagino que la mayoría de las personas aprenderían a usarlo muy rápidamente. | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 8 | He encontrado el cuadro de mando muy engorroso de usar. | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 9 | Me he sentido con mucha seguridad al usar el cuadro de mando. | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 10 | He necesitado aprender muchas cosas antes de poder usarlo. | ☐ | ☐ | ☐ | ☐ | ☐ |
-
-**Cálculo de la puntuación** (lo hace la moderadora):
-
-1. Preguntas impares (1, 3, 5, 7, 9): respuesta − 1.
-2. Preguntas pares (2, 4, 6, 8, 10): 5 − respuesta.
-3. Sumar los diez valores y multiplicar por 2,5. El resultado va de 0 a 100.
-4. La puntuación del CMI es la media de todos los participantes. Criterio de RNF02: **68 o más**.
-
-Ejemplo: respuestas 4, 2, 4, 1, 4, 2, 5, 2, 4, 2 → (3+3+3+4+3+3+4+3+3+3) × 2,5 = 80.
-
-## 7. Evaluación heurística
-
-La hace la estudiante (o una persona con conocimientos de diseño de interfaces) recorriendo los tres paneles, sin participantes. Se usan las diez heurísticas de Nielsen (1993). Gravedad: 0 = no es un problema, 1 = estético, 2 = menor, 3 = importante, 4 = grave.
-
-| N.º | Heurística | Problema encontrado (panel y elemento) | Gravedad (0–4) |
-|---|---|---|---|
-| H1 | Visibilidad del estado del sistema (¿se ve qué filtros están aplicados?) | | |
-| H2 | Coincidencia entre el sistema y el mundo real (términos de los informes oficiales) | | |
-| H3 | Control y libertad del usuario (¿se puede deshacer un filtro fácilmente?) | | |
-| H4 | Coherencia y estándares (mismos nombres y colores en los tres paneles) | | |
-| H5 | Prevención de errores (¿se puede llegar a una vista engañosa?) | | |
-| H6 | Reconocer antes que recordar (¿hace falta recordar qué es cada KPI?) | | |
-| H7 | Flexibilidad y eficiencia de uso | | |
-| H8 | Diseño estético y minimalista (¿sobra información?) | | |
-| H9 | Ayuda a reconocer, diagnosticar y recuperarse de errores (tarjetas con «—», avisos) | | |
-| H10 | Ayuda y documentación (subtítulos, avisos, guía de uso) | | |
-
-## 8. Resultados
-
-Al terminar todas las sesiones, pasar a Claude (o a la memoria) esta tabla:
-
-| Participante | Perfil | Tareas completadas (de 10) | Parciales | Tiempo total (min) | SUS |
-|---|---|---|---|---|---|
-| P1 | | | | | |
-| P2 | | | | | |
-| P3 | | | | | |
-| P4 | | | | | |
-| P5 | | | | | |
-| **Media** | | | | | |
-
-Además: los comentarios que se repitan en varios participantes y los problemas de la evaluación heurística con gravedad 3 o 4. Con eso se redacta la Sección 10.4 y se decide si hace falta algún cambio en los paneles antes de la entrega.
+1. Pasar los cuadernillos a la plantilla Excel. La hoja «Resumen» calcula, para cada participante, las tareas
+   completadas sin ayuda, el SEQ medio, el SUS y la valoración global, la media de todos ellos, los resultados por tarea y
+   el estado del RNF02.
+2. Revisar que ningún comentario permita identificar a nadie y subir la plantilla rellenada a
+   `Prueba_usuarios/resultados/`. Las hojas de papel no se suben, porque llevan la firma del participante.
+3. Redactar los resultados en la Sección 10.4.2 de la memoria, actualizar la fila del RNF02 en la tabla de cumplimiento
+   de los requisitos no funcionales y marcar la tarea en la issue #22.
+4. Anotar las horas dedicadas a la prueba (sesiones, preparación y análisis) en la tabla de horas del seguimiento de la
+   planificación.
