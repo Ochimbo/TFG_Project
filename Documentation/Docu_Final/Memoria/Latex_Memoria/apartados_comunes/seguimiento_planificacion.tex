@@ -59,17 +59,36 @@ Octubre & Primera versión del CMI: ETL, modelo, medidas y validación (15 de oc
 2 nov -- 16 dic & Gestión del repositorio: tablero Kanban y vista por semanas, etiquetas, \textit{milestones} y paso de las actas a \textit{issues} (T5) & 10 \\
 Sep -- dic & Correos con las directoras (T5) & 2 \\
 7 nov -- 16 dic & Escritura, revisión, relectura y corrección de la memoria fuera de las sesiones de cada semana (T6) & 22 \\
-Week 1 (2--8 nov) & Memoria a partir de GEP, requisitos, estado del arte y diagramas de la especificación & 16 \\
-Week 2 (9--15 nov) & Decisiones de datos D-01 a D-19, Volere, OCL y capítulo de diseño & 29 \\
+Week 1 (2--8 nov) & Memoria a partir de GEP, requisitos, estado del arte y diagramas de la especificación & 22 \\
+Week 2 (9--15 nov) & Decisiones de datos D-01 a D-19, Volere, OCL y capítulo de diseño & 20 \\
 Week 3 (16--22 nov) & Capítulos de implementación y de validación y anexo de código & 21 \\
-Week 4 (23 nov -- 1 dic) & Tema accesible, rediseño de los paneles y pruebas manuales & 21 \\
+Week 4 (23 nov -- 1 dic) & Tema accesible, rediseño de los paneles y pruebas manuales & 26 \\
 Week 5 (2--16 dic) & Diseño de la prueba con usuarios, página de calidad e informe de seguimiento & 36 \\ \midrule
-\multicolumn{2}{@{}l}{\textbf{Total estimado}} & \textbf{277} \\ \bottomrule
+\multicolumn{2}{@{}l}{\textbf{Total estimado}} & \textbf{279} \\ \bottomrule
 \end{tabularx}
 \caption{Dedicación estimada hasta el 16 de diciembre de 2026, a partir del historial de Git.}
 \label{tab:horas_estimadas}
 \end{table}
 
-Hasta la semana 13 estaban previstas unas 346 horas, el 64\% de las 540 del proyecto, y la estimación es de unas 277. La diferencia tiene dos causas. La primera es que la herramienta de IA ha reducido mucho el tiempo de escribir código y figuras (Sección~\ref{sec:uso_ia}), que en la planificación eran la parte más larga de las tareas T12 a T18. La segunda es que en septiembre y octubre la dedicación fue menor de la prevista, porque coincidió con los entregables de GEP. Las horas que quedan se dedicarán a las pruebas pendientes, al cierre de la memoria y a la defensa, y permiten valorar la segunda ampliación.
+La Tabla~\ref{tab:horas_fases} compara la estimación con las horas que la planificación inicial asignaba a cada fase hasta el 16 de diciembre. Las fechas de las fases no coinciden exactamente con las de los bloques de trabajo, así que la comparación es aproximada.
+
+\begin{table}[H]
+\centering
+\small
+\setstretch{1.0}\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{} l >{\raggedright\arraybackslash}p{3.1cm} X r r @{}}
+\toprule
+\textbf{Fase} & \textbf{Periodo} & \textbf{Trabajo previsto} & \textbf{Previstas} & \textbf{Estimadas} \\ \midrule
+I & 14 sep -- 11 oct & GEP y perfilado de los datos & 94 & 85 \\
+II & 12 oct -- 6 dic & Requisitos, KPIs, modelo, ETL, medidas y paneles & 220 & 114 \\
+III & 7 -- 16 dic & Validación y prueba con usuarios (parte transcurrida) & 46 & 36 \\
+-- & 2 nov -- 16 dic & Seguimiento y memoria fuera de las sesiones de trabajo (T5 y T6) & -- & 44 \\ \midrule
+\multicolumn{3}{@{}l}{\textbf{Total hasta el 16 de diciembre}} & \textbf{360} & \textbf{279} \\ \bottomrule
+\end{tabularx}
+\caption{Horas previstas por fase en la planificación inicial y horas estimadas. En la planificación, el seguimiento y la memoria están repartidos dentro de las fases.}
+\label{tab:horas_fases}
+\end{table}
+
+Hasta el 16 de diciembre estaban previstas unas 360 horas, el 67\% de las 540 del proyecto, y la estimación es de unas 279. Casi toda la diferencia está en la fase II. Tiene dos causas. La primera es que la herramienta de IA ha reducido mucho el tiempo de escribir código y figuras (Sección~\ref{sec:uso_ia}), que en la planificación eran la parte más larga de las tareas T12 a T18. La segunda es que la construcción se adelantó y se concentró en pocas semanas: la primera versión del CMI estuvo lista el 15 de octubre y, hasta las reuniones de noviembre, el trabajo se centró en los entregables de GEP. Además, parte del trabajo de las Week 4 y 5 se ha aplazado y está a medias: las sesiones de la prueba con usuarios reales, el paso de sus resultados a la plantilla y su redacción en la memoria, y las pruebas manuales que quedan de la issue \#22 (rendimiento, carga de una convocatoria nueva y prueba en otro equipo). Las horas previstas para esas semanas que no se han usado corresponden a ese trabajo pendiente, que se hará junto con el cierre de la memoria y la defensa. Si queda margen, se valorará la segunda ampliación.
 
 En los costes, el cambio de herramientas no tiene efecto: los scripts en Python y la compilación local de \LaTeX{} son gratuitos, igual que draw.io, Figma y Overleaf, a los que sustituyen. El único coste nuevo es la suscripción a Claude Pro, de 18,00 euros al mes sin IVA (21,78 con IVA), que se imputa entera al proyecto porque solo se ha usado para él. Se han pagado dos cuotas, el 9 de noviembre y el 9 de diciembre, y está prevista una tercera el 9 de enero, de modo que el coste es de 54,00 euros sin IVA. Lo cubre la partida de contingencia (1.530,20 euros), de la que consume un 3,5\%. Si la dedicación final queda por debajo de las 540 horas, el coste de personal real también será menor que el presupuestado.
