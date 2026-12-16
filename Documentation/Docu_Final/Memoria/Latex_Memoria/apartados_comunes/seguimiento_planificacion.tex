@@ -43,7 +43,7 @@ Si el calendario lo permite, habrá una segunda ampliación antes del cierre, qu
 \subsection{Efecto en los objetivos y en los costes}
 Ningún objetivo se ha reducido. La página de calidad refuerza los subobjetivos de auditoría de los datos (SO1) y de validación (SO6), y las extensiones opcionales previstas (publicación en Power BI Service, análisis predictivo y fuentes adicionales) siguen fuera del alcance.
 
-Las horas no se han registrado tarea a tarea, así que se han estimado a partir del historial de Git. Cada \textit{commit} indica la semana y la \textit{issue} que resuelve, y su fecha y el volumen de cambios permiten asignar el trabajo a un bloque del proyecto. Cada día de trabajo con la herramienta de IA se cuenta como una sesión de unas 5 a 6 horas: el plan usado limita el uso a periodos de 5 horas, y a ese tiempo se suma el de esperar, revisar y rehacer. Aparte se cuenta el trabajo que no deja \textit{commits}: las reuniones y los correos con las directoras, la preparación del repositorio y de las \textit{issues} y la relectura de la memoria. La Tabla~\ref{tab:horas_estimadas} resume el resultado. La estimación se repetirá al cierre con el mismo método.
+Las horas no se han registrado tarea a tarea durante el proyecto, así que son una estimación de la estudiante. Para hacerla se ha partido del historial de Git, donde cada \textit{commit} indica la semana y la \textit{issue} que resuelve, y se ha completado con el calendario de trabajo de la estudiante, que incluye el tiempo de revisar, rehacer y probar en Power BI Desktop. Aparte se cuenta el trabajo que no deja \textit{commits}: las reuniones y los correos con las directoras, la preparación del repositorio y de las \textit{issues} y la relectura de la memoria. La Tabla~\ref{tab:horas_estimadas} resume el resultado. Al cierre del proyecto las horas se estimarán con el mismo método.
 
 \begin{table}[H]
 \centering
@@ -54,19 +54,19 @@ Las horas no se han registrado tarea a tarea, así que se han estimado a partir 
 \textbf{Periodo} & \textbf{Trabajo} & \textbf{Horas} \\ \midrule
 14 sep -- 12 oct & Entregables de GEP (T1--T4) & 50 \\
 Septiembre y octubre & Perfilado y auditoría de los datos (T7): sesiones de trabajo, corrección de errores y repasos del informe de calidad & 35 \\
-Octubre & Primera versión del CMI: ETL, modelo, medidas y validación (15 de octubre), cuatro sesiones de trabajo & 25 \\
+Octubre & Primera versión del CMI: ETL, modelo, medidas y validación (15 de octubre) & 36 \\
 2 nov -- 16 dic & Reuniones con las directoras, actas y preparación (T5) & 10 \\
-2 nov -- 16 dic & Gestión del repositorio: tablero Kanban y vista por semanas, etiquetas, \textit{milestones} y paso de las actas a \textit{issues} (T5) & 10 \\
+2 nov -- 16 dic & Gestión del repositorio: tablero Kanban y vista por semanas, etiquetas, \textit{milestones} y paso de las actas a \textit{issues} (T5) & 15 \\
 Sep -- dic & Correos con las directoras (T5) & 2 \\
-7 nov -- 16 dic & Escritura, revisión, relectura y corrección de la memoria fuera de las sesiones de cada semana (T6) & 22 \\
-Week 1 (2--8 nov) & Memoria a partir de GEP, requisitos, estado del arte y diagramas de la especificación & 22 \\
-Week 2 (9--15 nov) & Decisiones de datos D-01 a D-19, Volere, OCL y capítulo de diseño & 20 \\
-Week 3 (16--22 nov) & Capítulos de implementación y de validación y anexo de código & 21 \\
-Week 4 (23 nov -- 1 dic) & Tema accesible, rediseño de los paneles y pruebas manuales & 26 \\
-Week 5 (2--16 dic) & Diseño de la prueba con usuarios, página de calidad e informe de seguimiento & 36 \\ \midrule
-\multicolumn{2}{@{}l}{\textbf{Total estimado}} & \textbf{279} \\ \bottomrule
+7 nov -- 16 dic & Escritura, revisión, relectura y corrección de la memoria fuera de las sesiones de cada semana (T6) & 25 \\
+Week 1 (2--8 nov) & Memoria a partir de GEP, requisitos, estado del arte y diagramas de la especificación & 31 \\
+Week 2 (9--15 nov) & Decisiones de datos D-01 a D-19, Volere, OCL y capítulo de diseño & 28 \\
+Week 3 (16--22 nov) & Capítulos de implementación y de validación y anexo de código & 30 \\
+Week 4 (23 nov -- 1 dic) & Tema accesible, rediseño de los paneles y pruebas manuales & 31 \\
+Week 5 (2--16 dic) & Diseño de la prueba con usuarios, página de calidad e informe de seguimiento & 53 \\ \midrule
+\multicolumn{2}{@{}l}{\textbf{Total estimado}} & \textbf{346} \\ \bottomrule
 \end{tabularx}
-\caption{Dedicación estimada hasta el 16 de diciembre de 2026, a partir del historial de Git.}
+\caption{Dedicación estimada hasta el 16 de diciembre de 2026.}
 \label{tab:horas_estimadas}
 \end{table}
 
@@ -80,16 +80,16 @@ La Tabla~\ref{tab:horas_fases} compara la estimación con las horas que la plani
 \toprule
 \textbf{Fase} & \textbf{Periodo} & \textbf{Trabajo previsto} & \textbf{Previstas} & \textbf{Estimadas} \\ \midrule
 I & 14 sep -- 11 oct & GEP y perfilado de los datos & 94 & 85 \\
-II & 12 oct -- 6 dic & Requisitos, KPIs, modelo, ETL, medidas y paneles & 220 & 114 \\
-III & 7 -- 16 dic & Validación y prueba con usuarios (parte transcurrida) & 46 & 36 \\
--- & 2 nov -- 16 dic & Seguimiento y memoria fuera de las sesiones de trabajo (T5 y T6) & -- & 44 \\ \midrule
-\multicolumn{3}{@{}l}{\textbf{Total hasta el 16 de diciembre}} & \textbf{360} & \textbf{279} \\ \bottomrule
+II & 12 oct -- 6 dic & Requisitos, KPIs, modelo, ETL, medidas y paneles & 220 & 156 \\
+III & 7 -- 16 dic & Validación y prueba con usuarios (parte transcurrida) & 46 & 53 \\
+-- & 2 nov -- 16 dic & Seguimiento y memoria fuera de las sesiones de trabajo (T5 y T6) & -- & 52 \\ \midrule
+\multicolumn{3}{@{}l}{\textbf{Total hasta el 16 de diciembre}} & \textbf{360} & \textbf{346} \\ \bottomrule
 \end{tabularx}
 \caption{Horas previstas por fase en la planificación inicial y horas estimadas. En la planificación, el seguimiento y la memoria están repartidos dentro de las fases.}
 \label{tab:horas_fases}
 \end{table}
 
-Hasta el 16 de diciembre estaban previstas unas 360 horas, el 67\% de las 540 del proyecto, y la estimación es de unas 279. Casi toda la diferencia está en la fase II. Tiene dos causas. La primera es que la herramienta de IA ha reducido mucho el tiempo de escribir código y figuras (Sección~\ref{sec:uso_ia}), que en la planificación eran la parte más larga de las tareas T12 a T18. El tiempo ahorrado se ha dedicado a revisar y validar los resultados, con la réplica independiente y las pruebas automáticas, y a ampliar el alcance con la página de calidad de los datos; las decisiones, el diseño y la validación siguen siendo trabajo de la estudiante (Tabla~\ref{tab:uso_ia}). La segunda es que la construcción se adelantó y se concentró en pocas semanas: la primera versión del CMI estuvo lista el 15 de octubre y, hasta las reuniones de noviembre, el trabajo se centró en los entregables de GEP. Además, parte del trabajo de las Week 4 y 5 se ha aplazado y está a medias: las sesiones de la prueba con usuarios reales, el paso de sus resultados a la plantilla y su redacción en la memoria, y las pruebas manuales que quedan de la issue \#22 (rendimiento, carga de una convocatoria nueva y prueba en otro equipo). Las horas previstas para esas semanas que no se han usado corresponden a ese trabajo pendiente, que se hará junto con el cierre de la memoria y la defensa. La prueba de usabilidad (T21) tenía 15 horas previstas y ya está llevando más tiempo del planificado: organizar las sesiones con participantes reales de los perfiles del CMI, coordinar sus horarios y preparar el material ha resultado más costoso de lo esperado, y aún faltan las sesiones, el paso de los resultados y su análisis.
+Hasta el 16 de diciembre estaban previstas unas 360 horas, el 67\% de las 540 del proyecto, y la estimación es de unas 346. Casi toda la diferencia está en la fase II. Tiene dos causas. La primera es que la herramienta de IA ha reducido mucho el tiempo de escribir código y figuras (Sección~\ref{sec:uso_ia}), que en la planificación eran la parte más larga de las tareas T12 a T18. El tiempo ahorrado se ha dedicado a revisar y validar los resultados, con la réplica independiente y las pruebas automáticas, y a ampliar el alcance con la página de calidad de los datos; las decisiones, el diseño y la validación siguen siendo trabajo de la estudiante (Tabla~\ref{tab:uso_ia}). La segunda es que la construcción se adelantó y se concentró en pocas semanas: la primera versión del CMI estuvo lista el 15 de octubre y, hasta las reuniones de noviembre, el trabajo se centró en los entregables de GEP. Además, parte del trabajo de las Week 4 y 5 se ha aplazado y está a medias: las sesiones de la prueba con usuarios reales, el paso de sus resultados a la plantilla y su redacción en la memoria, y las pruebas manuales que quedan de la issue \#22 (rendimiento, carga de una convocatoria nueva y prueba en otro equipo). Las horas previstas para esas semanas que no se han usado corresponden a ese trabajo pendiente, que se hará junto con el cierre de la memoria y la defensa. La prueba de usabilidad (T21) tenía 15 horas previstas y ya está llevando más tiempo del planificado: organizar las sesiones con participantes reales de los perfiles del CMI, coordinar sus horarios y preparar el material ha resultado más costoso de lo esperado, y aún faltan las sesiones, el paso de los resultados y su análisis.
 
 Con el tiempo restante se plantea una segunda ampliación del alcance: integrar fuentes de datos adicionales, una de las extensiones opcionales que el alcance del proyecto preveía desde el principio. Consistiría en conectar el modelo con indicadores de contexto por territorio, como los socioeconómicos, para cruzarlos con los resultados de las competencias. Igual que la primera ampliación, solo se abordará después de terminar las pruebas pendientes y sin poner en riesgo la defensa.
 
