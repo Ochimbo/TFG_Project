@@ -1,7 +1,7 @@
 % Apartado común a la memoria (capítulo de Metodología) y al informe de seguimiento.
 \section{Uso de la inteligencia artificial}
 \label{sec:uso_ia}
-Este apartado declara el uso de inteligencia artificial generativa en el TFG, siguiendo la guía de buenas prácticas de la UPC \cite{upc_guia_ia} y las recomendaciones de la biblioteca sobre cómo declararlo \cite{upc_biblio_ia}: qué herramienta se ha usado, con qué finalidad, en qué partes del trabajo, cómo se ha revisado el resultado y quién es responsable del contenido.
+Este apartado declara el uso de inteligencia artificial generativa en el TFG, siguiendo la guía de buenas prácticas de la UPC \cite{upc_guia_ia}, las guías de la biblioteca sobre la IA generativa \cite{upc_biblio_ia_inici}, sobre su uso en los estudios \cite{upc_biblio_ia_estudis} y sobre cómo citarla \cite{upc_biblio_ia}: qué herramienta se ha usado, con qué finalidad, en qué partes del trabajo, cómo se ha revisado el resultado y quién es responsable del contenido.
 
 \subsection{Herramienta y finalidad}
 Durante el proyecto se ha usado Claude, de Anthropic, a través de Claude Code, su asistente de programación para Visual Studio Code \cite{anthropic_claude_code}. La versión del modelo ha cambiado a lo largo del proyecto; la última usada es Claude Opus 5.5. No se ha usado ninguna otra herramienta de inteligencia artificial.
@@ -11,7 +11,7 @@ Se ha usado como apoyo en cuatro tareas:
     \item \textbf{Código:} la estudiante y la herramienta han escrito en cooperación los generadores del proyecto de Power BI, los scripts de la validación independiente y las herramientas de comprobación. La estudiante define qué debe hacer cada script, lo ejecuta y revisa su resultado.
     \item \textbf{Figuras:} todos los diagramas de la memoria se generan con scripts. La estudiante decide qué muestra cada figura y la herramienta ha ayudado a escribir el código que la dibuja.
     \item \textbf{Redacción:} los textos de la memoria parten de borradores de la estudiante. La herramienta propone mejoras de redacción y la estudiante las revisa y las modifica antes de darlas por buenas.
-    \item \textbf{Power BI:} el proyecto de Power BI lo ha construido la estudiante, con la guía de la herramienta sobre el uso de Power BI Desktop, de Power Query y de DAX.
+    \item \textbf{Power BI:} el contenido del proyecto de Power BI es de la estudiante: el modelo dimensional, las reglas de limpieza de la ETL, la definición de cada medida DAX y el diseño de cada panel. Los ficheros del proyecto no se editan a mano en Power BI Desktop, sino que los escriben los generadores del primer punto a partir de esa definición. La estudiante abre cada versión en Power BI Desktop, actualiza los datos y revisa los paneles; cuando algo no es correcto, decide la corrección, se cambia el generador y se vuelve a generar el proyecto. La herramienta también le ha servido de guía para aprender Power Query, DAX y el formato de los ficheros de Power BI.
 \end{itemize}
 
 \subsection{Reparto del trabajo}
@@ -25,7 +25,7 @@ La guía de la UPC resume el criterio en una frase: la IA propone y las personas
 \toprule
 \textbf{Parte del trabajo} & \textbf{Estudiante} & \textbf{Herramienta de IA} \\ \midrule
 Decisiones del proyecto & Objetivos, alcance, perfiles de usuario, catálogo de KPIs y umbrales, reglas de limpieza de los datos, diseño de los paneles, ampliaciones del alcance y elección de las competencias. & Plantea alternativas cuando se le piden. No toma ninguna decisión. \\ \addlinespace
-Proyecto de Power BI & Construye el modelo, la ETL, las medidas y los paneles, y los revisa en Power BI Desktop. & Guía sobre el uso de la herramienta. \\ \addlinespace
+Proyecto de Power BI & Define el modelo, la ETL, las medidas y los paneles, genera el proyecto, lo abre en Power BI Desktop y revisa cada versión. & Coopera en los generadores que escriben los ficheros y guía sobre Power Query y DAX. \\ \addlinespace
 Generadores, validación y herramientas & Define qué hace cada script, lo ejecuta y revisa los resultados. & Coopera en la escritura del código. \\ \addlinespace
 Figuras y diagramas & Decide el contenido de cada figura y la revisa. & Ayuda a escribir el código de los scripts que las dibujan. \\ \addlinespace
 Redacción de la memoria & Escribe los borradores, revisa las mejoras propuestas y las modifica. & Propone mejoras de redacción. \\ \addlinespace
