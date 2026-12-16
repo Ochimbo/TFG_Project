@@ -7,6 +7,11 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{textcomp}
+% Tectonic compila con XeTeX, que ignora inputenc: sin esto, «º» y «·» salen como «ž» y «ů» con la fuente T1
+\usepackage{newunicodechar}
+\newunicodechar{º}{\textordmasculine}
+\newunicodechar{ª}{\textordfeminine}
+\newunicodechar{·}{\textperiodcentered}
 
 % 'es-noshorthands' evita conflictos de babel con TikZ y pgfgantt
 % Catalán e inglés solo para el resumen; el idioma principal es el último (castellano)
