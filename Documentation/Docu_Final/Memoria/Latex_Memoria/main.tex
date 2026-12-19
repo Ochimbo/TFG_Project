@@ -2415,8 +2415,87 @@ El RNF02 se cumple si la media del SUS de todos los participantes es de 68 o má
 
 \subsection{Resultados de la prueba con usuarios}
 \label{sec:val_resultados_prueba}
-% PENDIENTE: tabla con, para cada participante, perfil, tareas completadas sin ayuda (de 9), SEQ medio, SUS y valoración global,
-% y la fila de la media; después, conclusiones: si se cumple el RNF02 y los problemas encontrados por panel.
+La prueba se hizo entre el 10 y el 18 de diciembre de 2026 con 15 participantes, el triple del mínimo previsto. Siete tienen uno de los perfiles del CMI: dos el estratégico, dos el táctico y tres el operativo. Los otros ocho tienen perfiles parecidos: dos docentes de tecnología, dos personas que trabajan con Power BI, dos profesionales de formación y análisis de personas en recursos humanos, y dos estudiantes, uno de Ingeniería Informática y otro de Educación Primaria. En cuanto a la experiencia, cinco usaban Power BI u otra herramienta de cuadros de mando habitualmente, cinco alguna vez y cinco nunca. Las sesiones duraron entre 16 y 29 minutos, 22 de media. La Tabla~\ref{tab:resultados_prueba} resume los resultados de cada participante, y la plantilla con todos los datos está en el repositorio del proyecto.
+
+\begin{table}[H]
+\centering
+\small
+\setstretch{1.0}\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{} l >{\raggedright\arraybackslash}X l c c c l @{}}
+\toprule
+\textbf{Part.} & \textbf{Perfil} & \textbf{Power BI} & \textbf{Sin ayuda} & \textbf{SEQ} & \textbf{SUS} & \textbf{Valoración} \\ \midrule
+P01 & Docente de tecnología & Alguna vez & 9 & 6,1 & 82,5 & Buena \\
+P02 & Docente de tecnología e informática & Habitual & 9 & 6,4 & 95,0 & Excelente \\
+P03 & Analista de BI & Habitual & 9 & 6,9 & 90,0 & Excelente \\
+P04 & Consultor/a con Power BI & Habitual & 9 & 6,6 & 90,0 & Excelente \\
+P05 & Formación en recursos humanos & Alguna vez & 8 & 5,3 & 72,5 & Buena \\
+P06 & Análisis de personas en RR.\,HH. & Habitual & 9 & 6,3 & 85,0 & Excelente \\
+P07 & Operativo & Nunca & 7 & 5,2 & 70,0 & Buena \\
+P08 & Operativo & Nunca & 7 & 5,2 & 67,5 & Buena \\
+P09 & Estudiante de Ingeniería Informática & Alguna vez & 9 & 6,2 & 82,5 & Buena \\
+P10 & Estudiante de Educación Primaria & Nunca & 6 & 4,8 & 62,5 & Aceptable \\
+P11 & Táctico & Alguna vez & 9 & 6,1 & 80,0 & Buena \\
+P12 & Táctico & Nunca & 7 & 5,2 & 72,5 & Buena \\
+P13 & Estratégico & Habitual & 9 & 6,9 & 90,0 & Excelente \\
+P14 & Estratégico & Alguna vez & 8 & 6,1 & 80,0 & Buena \\
+P15 & Operativo & Nunca & 5 & 4,3 & 57,5 & Aceptable \\ \midrule
+\multicolumn{3}{@{}l}{\textbf{Media}} & \textbf{8,0} & \textbf{5,9} & \textbf{78,5} & \\ \bottomrule
+\end{tabularx}
+\caption{Resultados de la prueba con usuarios. \guillemotleft{}Sin ayuda\guillemotright{} es el número de tareas, de nueve, completadas sin ayuda de la moderadora; \guillemotleft{}SEQ\guillemotright{}, la media de la dificultad de las tareas (de 1 a 7); \guillemotleft{}Valoración\guillemotright{}, la escala de adjetivos.}
+\label{tab:resultados_prueba}
+\end{table}
+
+La media del SUS es de 78,5 puntos, por encima de los 68 del criterio de aceptación, así que el RNF02 se cumple. Con 15 participantes, el intervalo de confianza al 95\% de la media, calculado con la distribución $t$ de Student, va de 72,4 a 84,6 puntos, de modo que el criterio se cumple también teniendo en cuenta el tamaño de la muestra. La mediana es de 80 y las puntuaciones van de 57,5 a 95. Trece participantes valoran el cuadro de mando como bueno o excelente y dos como aceptable, en línea con lo que corresponde a sus puntuaciones SUS en la escala de adjetivos \cite{bangor2009adjective}. Los siete participantes con un perfil del CMI tienen una media de 73,9, también por encima del criterio, y los otros ocho, de 82,5.
+
+La experiencia previa con Power BI explica buena parte de las diferencias. Los cinco participantes que lo usan habitualmente tienen un SUS medio de 90; los que lo han usado alguna vez, de 79,5, y los que no lo habían usado nunca, de 66. Los tres participantes por debajo de 68 (P08, P10 y P15) están en este último grupo, y dos de ellos son del perfil operativo.
+
+De las 135 tareas, 120 se completaron sin ayuda (89\%), 13 con ayuda y 2 no se completaron. La SEQ media es de 5,9 sobre 7. Por paneles, el estratégico es el más fácil: 43 de 45 tareas sin ayuda y una SEQ media de 6,1. En el táctico se completaron sin ayuda 36 de 45, con una SEQ de 5,6, y en el operativo, 26 de 30, también con 5,6. La tarea 9, que comprueba que el año seleccionado se mantiene al cambiar de panel (CU10), la completaron todos sin ayuda. La más difícil fue la 6, la posición de Girona entre las áreas en lengua castellana: nueve participantes la completaron sin ayuda, cinco con ayuda y uno no la completó, con una SEQ de 5,0 y 70 segundos de media.
+
+Las observaciones de la moderadora y las respuestas a las preguntas abiertas señalan cinco problemas de usabilidad:
+\begin{itemize}
+    \item Los filtros de una tarea se quedan aplicados en la siguiente. Le pasó a cuatro participantes, y es la causa de una de las dos tareas no completadas (P10 en la tarea 8). Seis participantes piden un botón para quitar todos los filtros y dos, ver en algún sitio qué filtros están activos.
+    \item Los códigos de los KPIs (K01 a K12) en los títulos de las tarjetas no se entienden sin el glosario. Lo mencionan cinco participantes, y P15 necesitó ayuda en la tarea 2 porque no sabía qué era K10.
+    \item Los segmentadores de la parte superior pasan desapercibidos al principio. Tres participantes buscaron el área en las tarjetas o en los gráficos antes que en el desplegable, y a los que no habían usado Power BI les costó combinar dos o tres segmentadores a la vez. Es la causa de la otra tarea no completada (P15 en la tarea 6).
+    \item En el panel táctico cuesta encontrar la tarjeta de la posición del área (K09) entre las demás: P08 necesitó que se la indicaran en la tarea 6, y P11 lo menciona en sus comentarios.
+    \item El nombre del selector \guillemotleft{}Gráficos de evolución\guillemotright{} no deja claro qué elementos cambia.
+\end{itemize}
+
+Las mejoras que se derivan de estos problemas son pequeñas y no cambian el diseño de los paneles: un botón para restablecer los filtros, un texto con los filtros aplicados, una descripción emergente con el nombre completo de cada KPI junto a su código, segmentadores más visibles y un nombre más claro para el selector. Entre lo que más valoran los participantes están los colores de estado de los KPIs, la coherencia entre páginas, que el año se mantenga al cambiar de panel, la comparación con centros de contexto parecido en el panel operativo y la página de calidad de los datos.
+
+\subsection{Evaluación heurística}
+\label{sec:val_heuristica}
+Las cuatro páginas del informe se revisaron con las diez heurísticas de Nielsen \cite{nielsen1993usability}, con la convocatoria de 2025 seleccionada y sin otros filtros, como en las capturas de las Figuras~\ref{fig:captura_estrategico} a \ref{fig:captura_calidad}. Lo que depende de la interacción, como el filtrado cruzado o la búsqueda de un segmentador, se valoró con las observaciones de la prueba con usuarios. Cada problema se clasifica con la escala de gravedad de Nielsen: 1 si es solo estético, 2 si es menor, 3 si es importante y 4 si impide usar el sistema. La Tabla~\ref{tab:heuristica} recoge los quince problemas encontrados.
+
+\begin{table}[H]
+\centering
+\small
+\setstretch{1.0}\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{} l >{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{2.3cm} X c @{}}
+\toprule
+\textbf{ID} & \textbf{Heur.} & \textbf{Página} & \textbf{Problema} & \textbf{Grav.} \\ \midrule
+H01 & 1, 6 & Todas & No se ve qué filtros hay aplicados, y el filtrado cruzado al pulsar un gráfico no aparece en ningún sitio. & 3 \\
+H02 & 3 & Todas & No hay una forma rápida de volver al estado inicial: hay que deshacer cada segmentador. & 3 \\
+H03 & 2, 6, 10 & Todas & Los títulos de las tarjetas usan los códigos K01 a K12, y el glosario no está en el informe. & 2 \\
+H04 & 1 & Todas & Los segmentadores pasan desapercibidos al principio. & 2 \\
+H05 & 4 & Táctico y operativo & El orden de los segmentadores cambia: el año es el primero en el estratégico y el táctico y el cuarto en el operativo. & 2 \\
+H06 & 4, 9 & Táctico & El aviso no explica los cortes de los niveles ni el mínimo de 30 puntuaciones, aunque el panel usa K03 y deja indicadores en blanco. & 2 \\
+H07 & 2, 8 & Táctico y operativo & Las leyendas se cortan; en el operativo hay dos series \guillemotleft{}Lengua\ldots\guillemotright{} que no se distinguen. & 2 \\
+H08 & 8 & Operativo & En el gráfico de subcompetencias las etiquetas de datos se solapan, y el eje de 0 a 100 reduce las diferencias. & 2 \\
+H09 & 5 & Todas & El nombre del selector \guillemotleft{}Gráficos de evolución\guillemotright{} no dice que oculta o muestra 2020. & 2 \\
+H10 & 1 & Táctico & La tarjeta de la posición del área (K09) tiene el mismo formato que las brechas y se confunde con ellas. & 1 \\
+H11 & 4 & Estratégico & El título no sigue el patrón de los demás paneles (\guillemotleft{}Visión táctica\guillemotright{}, \guillemotleft{}Visión operativa\guillemotright{}). & 1 \\
+H12 & 1 & Operativo & Sin contexto elegido, la línea del contexto queda tapada por la de Cataluña y parece que falta una serie. & 1 \\
+H13 & 2, 8 & Operativo & Los nombres largos de algunas subcompetencias se cortan. & 1 \\
+H14 & 2 & Calidad & La tabla de incidencias cita las reglas por su código (R12, R27\ldots), que el usuario no conoce. & 1 \\
+H15 & 7 & Todas & No hay atajos para los contextos frecuentes ni una forma rápida de exportar. & 1 \\ \bottomrule
+\end{tabularx}
+\caption{Problemas de la evaluación heurística. Heurísticas: 1, visibilidad del estado; 2, lenguaje del usuario; 3, control y libertad; 4, consistencia; 5, prevención de errores; 6, reconocer antes que recordar; 7, flexibilidad; 8, diseño minimalista; 9, recuperación de errores; 10, ayuda y documentación.}
+\label{tab:heuristica}
+\end{table}
+
+Ningún problema impide usar el cuadro de mando. Dos son importantes (H01 y H02), siete son menores y seis, solo estéticos. Los dos importantes son los mismos que más afectaron a los participantes: los filtros que se quedan aplicados de una tarea a otra y la falta de un botón para quitarlos. Los cinco problemas de la prueba con usuarios aparecen también en la evaluación (H01 a H04, H09 y H10). La revisión añade los que se ven mirando las páginas con detenimiento pero no llegaron a molestar en las tareas, como el orden de los segmentadores, el aviso incompleto del panel táctico, las leyendas cortadas y las etiquetas solapadas.
+
+La evaluación confirma también lo que funciona. El estado de los KPIs se lee por el símbolo y la palabra, no solo por el color. Cada tarjeta lleva un subtítulo con lo que mide y su umbral, y la caja de avisos recuerda en todas las páginas las limitaciones de los datos. Cuando un indicador no tiene sentido, el panel lo dice en lugar de mostrar un valor engañoso, como la tarjeta K09, que muestra un guion y el texto \guillemotleft{}Elija una sola área\guillemotright{}. Las cuatro páginas comparten la cuadrícula, la cabecera y los colores, y el año se mantiene al cambiar de página.
 
 \subsection{Otros requisitos de usabilidad y accesibilidad}
 \label{sec:val_otros_usabilidad}
@@ -2439,7 +2518,7 @@ La Tabla~\ref{tab:cumplimiento_rnf} indica el estado de cada requisito no funcio
 \toprule
 \textbf{ID} & \textbf{Estado} & \textbf{Evidencia} \\ \midrule
 RNF01 & Pendiente & Medición con el analizador de rendimiento (Sección~\ref{sec:val_rendimiento}). \\ \addlinespace
-RNF02 & Pendiente & Prueba con usuarios y cuestionario SUS (Sección~\ref{sec:val_usabilidad}). \\ \addlinespace
+RNF02 & Cumple & SUS medio de 78,5 con 15 participantes (criterio: 68 con al menos cinco), y 120 de 135 tareas completadas sin ayuda (Sección~\ref{sec:val_resultados_prueba}). \\ \addlinespace
 RNF03 & Cumple & Lienzo de 1280 $\times$ 720 con todos los elementos dentro. \\ \addlinespace
 RNF04 & Cumple & Revisión de los textos de los 66 elementos visuales con la lista de comprobación; se corrigieron los cinco errores encontrados. \\ \addlinespace
 RNF05 & Cumple & Contraste de 5,2:1 o más en los textos del informe, colores de los gráficos con 3:1 o más sobre blanco y distinguibles con daltonismo simulado, estado legible sin color y capturas de los tres paneles revisadas con el simulador. \\ \addlinespace
@@ -2454,7 +2533,7 @@ RNF11 & Pendiente & Prueba en un equipo distinto con Power BI Desktop recién in
 \label{tab:cumplimiento_rnf}
 \end{table}
 
-Los requisitos funcionales se comprueban con los casos de uso. Los de integración y calidad de los datos (RF01--RF04) los cubren la réplica y las pruebas de integridad, y RF05, la prueba negativa de la Sección~\ref{sec:val_etl}. Los de los indicadores (RF11--RF15) se comprueban con los valores de referencia de la Sección~\ref{sec:val_kpis}. Los de análisis y navegación (RF06--RF10) y los de las vistas por perfil (RF16--RF18) están implementados en el informe, igual que la página de calidad de los datos (RF19), cuya nota por convocatoria comprueba una de las pruebas de integridad, como describe el Capítulo~\ref{cap:diseno}; se darán por comprobados cuando se recorran los casos de uso en Power BI Desktop durante la prueba con usuarios.
+Los requisitos funcionales se comprueban con los casos de uso. Los de integración y calidad de los datos (RF01--RF04) los cubren la réplica y las pruebas de integridad, y RF05, la prueba negativa de la Sección~\ref{sec:val_etl}. Los de los indicadores (RF11--RF15) se comprueban con los valores de referencia de la Sección~\ref{sec:val_kpis}. Los de análisis y navegación (RF06--RF10) y los de las vistas por perfil (RF16--RF18) se comprobaron en la prueba con usuarios, cuyas nueve tareas recorren en Power BI Desktop los casos de uso CU02 a CU08 y CU10 (Sección~\ref{sec:val_resultados_prueba}). Ninguna tarea usa la página de calidad de los datos (RF19, CU11). Su nota por convocatoria la comprueba una de las pruebas de integridad, como describe el Capítulo~\ref{cap:diseno}, y el resto de la página se revisó en la evaluación heurística (Sección~\ref{sec:val_heuristica}).
 
 % ------------------------------------------
 % CAPÍTULO 11: SOSTENIBILIDAD
