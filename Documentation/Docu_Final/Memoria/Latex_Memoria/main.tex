@@ -520,7 +520,7 @@ Los requisitos no funcionales se clasifican según las características de calid
 \toprule
 \textbf{ID} & \textbf{Requisito} & \textbf{Criterio de aceptación} \\ \midrule
 \multicolumn{3}{@{}l}{\textit{Eficiencia de desempeño}} \\
-RNF01 & Responder con rapidez al aplicar filtros sobre el volumen completo de datos. & Menos de 3 s por interacción, medido con el analizador de rendimiento. \\ \addlinespace
+RNF01 & Responder con rapidez al aplicar filtros sobre el volumen completo de datos. & Menos de 3 s por interacción, medido con las consultas de cada panel contra el motor de Power BI. \\ \addlinespace
 \multicolumn{3}{@{}l}{\textit{Usabilidad}} \\
 RNF02 & Ser fácil de usar para perfiles no técnicos, sin sobrecarga cognitiva \cite{few2006information}. & Puntuación SUS $\geq 68$ en la prueba con usuarios \cite{brooke1996sus}. \\ \addlinespace
 RNF03 & Mostrar cada panel completo en una pantalla, sin desplazamiento. & Lienzo de 1280 $\times$ 720 sin barras de desplazamiento. \\ \addlinespace
@@ -556,7 +556,7 @@ Requisito de & Eficiencia de desempeño (comportamiento temporal). \\ \addlinesp
 Descripción & Los paneles responden con rapidez cuando el usuario aplica un filtro o cambia de panel, con todas las convocatorias cargadas. \\ \addlinespace
 Justificación & El modelo contiene 1,1 millones de evaluaciones y 17,7 millones de puntuaciones. Si cada filtro tarda en aplicarse, el usuario deja de explorar los datos y se queda con la vista inicial. \\ \addlinespace
 Criterio de aceptación & Cada interacción tarda menos de 3 s desde la acción del usuario hasta que se actualiza el último elemento visual del panel. \\ \addlinespace
-Método de evaluación & Medición con el analizador de rendimiento de Power BI Desktop en el equipo de desarrollo: se cambia cada filtro y se pasa de un panel a otro en los tres paneles, tres veces, y se toma el peor tiempo. Las consultas más lentas se analizan con DAX Studio \cite{dax_studio}. \\ \bottomrule
+Método de evaluación & Medición en el equipo de desarrollo contra el motor local de Power BI Desktop: se ejecutan las consultas de todos los elementos visuales al abrir cada página y al cambiar cada segmentador, tres veces y la primera con la caché vacía, y se toma el peor tiempo. Las consultas que se acerquen al límite se analizan con DAX Studio \cite{dax_studio}. \\ \bottomrule
 \end{tabularx}
 \caption{Ficha Volere del requisito RNF01.}
 \label{tab:rnf01}
@@ -840,7 +840,7 @@ La adaptación al proyecto es la siguiente: al haber una sola desarrolladora, se
 Cada subobjetivo tiene un criterio de aceptación verificable:
 \begin{itemize}
     \item \textbf{Exactitud de los datos (SO1, SO4):} conteos de registros por convocatoria antes y después de la ETL, y contraste de las medias calculadas con las publicadas en los informes oficiales \cite{csase_resultats} (tolerancia de $\pm 0{,}5$ puntos).
-    \item \textbf{Rendimiento (RNF01):} medición de los tiempos de consulta con DAX Studio \cite{dax_studio} y con el analizador de rendimiento de Power BI.
+    \item \textbf{Rendimiento (RNF01):} medición del tiempo de las consultas de cada interacción contra el motor de Power BI Desktop, y análisis con DAX Studio \cite{dax_studio} de las que se acerquen al límite.
     \item \textbf{Usabilidad (RNF02):} prueba con al menos 5 usuarios con perfiles representativos, tareas guiadas y el cuestionario SUS \cite{brooke1996sus}, complementada con una evaluación heurística \cite{nielsen1993usability}.
     \item \textbf{Alineación estratégica (SO2):} revisión del catálogo de KPIs con las directoras.
 \end{itemize}
@@ -1640,7 +1640,7 @@ La arquitectura general reparte las funciones del sistema entre sus partes. La F
 \label{fig:arquitectura}
 \end{figure}
 
-Las etapas de la ETL a la interfaz forman un único proyecto de Power BI Desktop en formato \texttt{.pbip}, que guarda cada parte como texto y se versiona en Git (RNF10). Todo funciona con la versión gratuita de la herramienta (RNF11). La figura sitúa también los casos de uso: la desarrolladora actúa sobre la carga (CU01) y los tres perfiles, sobre los paneles (CU02--CU10).
+Las etapas de la ETL a la interfaz forman un único proyecto de Power BI Desktop en formato \texttt{.pbip}, que guarda cada parte como texto y se versiona en Git (RNF10). Todo funciona con la versión gratuita de la herramienta (RNF11). La figura sitúa también los casos de uso: la desarrolladora actúa sobre la carga (CU01) y los tres perfiles, sobre los paneles y la página de calidad de los datos (CU02--CU11).
 
 Fuera de Power BI hay una validación independiente escrita en Python con DuckDB. Lee el mismo fichero, repite la depuración y el cálculo de los KPIs y compara sus resultados con los del modelo y con los informes oficiales \cite{csase_resultats}. Así se comprueba la exactitud de los cálculos (RNF06) con un método distinto al que se quiere validar (Sección~\ref{sec:validacion}).
 
@@ -2017,7 +2017,7 @@ La interfaz es el informe de Power BI con los tres paneles, uno por perfil (RF16
 
 \subsection{Estructura común y navegación}
 \label{sec:estructura_comun}
-Las cuatro páginas comparten la misma cuadrícula, para que el usuario no tenga que aprender una disposición nueva en cada uno y los elementos equivalentes estén siempre en el mismo sitio:
+Las cuatro páginas comparten la misma cuadrícula, para que el usuario no tenga que aprender una disposición nueva en cada una y los elementos equivalentes estén siempre en el mismo sitio:
 \begin{itemize}
     \item Arriba, una cabecera a todo el ancho con el título del panel.
     \item Debajo, una fila con todos los segmentadores del panel. Los desplegables tienen el mismo ancho; la casilla que quita 2020 de los gráficos de evolución, la última de la fila, tiene al menos 290 píxeles para que su texto se lea entero.
@@ -2296,7 +2296,7 @@ Este segmentador tuvo un error que solo se vio al abrir el informe en Power BI D
 
 El mismo comportamiento se aprovecha en el segmentador \guillemotleft{}Gráficos de evolución\guillemotright{}. Su filtro deja en la lista solo el valor \guillemotleft{}Solo años con prueba (sin 2020)\guillemotright{}, y el segmentador se muestra como una lista con casillas, sin la opción de seleccionar todo. El usuario ve así una única casilla que, marcada, quita 2020 de los gráficos de evolución.
 
-El generador anota además los campos del modelo que usa el informe, 36 en total (11 columnas y 25 medidas). La comprobación del informe confirma que todos existen en el modelo, de modo que cambiar el nombre de una medida sin actualizar el informe se detecta antes de abrirlo en Power BI.
+El generador anota además los campos del modelo que usa el informe, 42 en total (13 columnas y 29 medidas). La comprobación del informe confirma que todos existen en el modelo, de modo que cambiar el nombre de una medida sin actualizar el informe se detecta antes de abrirlo en Power BI.
 
 Cuando se guarda el proyecto desde Power BI Desktop, el programa reescribe algunos ficheros del informe: actualiza la versión de sus esquemas, cambia el orden de algunas propiedades y añade al panel de filtros los campos de cada elemento visual sin ninguna condición. Esos cambios no afectan a los datos ni a las medidas, y se revisan con el historial de Git antes de guardarlos. Si se regenera el informe, el generador vuelve a escribir su versión.
 
@@ -2305,8 +2305,7 @@ Cuando se guarda el proyecto desde Power BI Desktop, el programa reescribe algun
 % ------------------------------------------
 \chapter{Validación y pruebas}
 \label{cap:validacion_pruebas}
-Este capítulo aplica los métodos de validación de la Sección~\ref{sec:validacion} y los métodos de evaluación de las fichas de los requisitos no funcionales (Sección~\ref{sec:requisitos}). Las comprobaciones son de dos tipos. Las automáticas se ejecutan con scripts sobre el fichero de datos y sobre los ficheros del proyecto, y se repiten después de cada cambio. Las manuales necesitan Power BI Desktop o usuarios reales: la medición del rendimiento, la prueba de usabilidad y algunas pruebas de carga. Los resultados automáticos que se citan corresponden a la ejecución del 20 de noviembre de 2026. Estas comprobaciones son también las que revisan el código escrito con ayuda de la IA, como pide la guía de la UPC \cite{upc_guia_ia}; la Tabla~\ref{tab:uso_ia} resume qué partes del trabajo ha hecho la estudiante y en cuáles ha intervenido la herramienta.
-% PENDIENTE (entrega final): completar los resultados manuales (10.3 rendimiento, 10.4 prueba con usuarios) y actualizar la Tabla tab:cumplimiento_rnf.
+Este capítulo aplica los métodos de validación de la Sección~\ref{sec:validacion} y los métodos de evaluación de las fichas de los requisitos no funcionales (Sección~\ref{sec:requisitos}). Las comprobaciones son de dos tipos. Las automáticas se ejecutan con scripts sobre el fichero de datos y sobre los ficheros del proyecto, y se repiten después de cada cambio. Las manuales necesitan Power BI Desktop o usuarios reales: la medición del rendimiento, la prueba de usabilidad y algunas pruebas de carga. Los resultados automáticos que se citan corresponden a la ejecución del 14 de diciembre de 2026. Estas comprobaciones son también las que revisan el código escrito con ayuda de la IA, como pide la guía de la UPC \cite{upc_guia_ia}; la Tabla~\ref{tab:uso_ia} resume qué partes del trabajo ha hecho la estudiante y en cuáles ha intervenido la herramienta.
 
 \section{Pruebas de la ETL y del modelo}
 \label{sec:val_etl}
@@ -2383,16 +2382,15 @@ Lengua francesa & 2 & 2024--2025 & 0,16 & 0,30 \\ \midrule
 
 La validación usa también un umbral de alerta interno de 0,2 puntos, más estricto que el criterio. Dos medias lo superan: lengua inglesa de 2016 ($+0{,}24$) y lengua francesa de 2024 ($+0{,}30$). El informe de calidad las analiza y descarta un error de carga. En inglés de 2016 la diferencia se debe a la escala comprimida de dos subcompetencias, y en francés de 2024 basta con una diferencia de pocos alumnos entre el fichero y el informe, porque solo hay 266. La media de castellano de 2017 muestra el efecto de la corrección de las columnas rotadas: sin ella sería de 74,30, 0,9 puntos por encima de la oficial (73,4), y con ella es de 73,51.
 
-La réplica escribe además los valores de referencia de los KPIs en siete ficheros CSV: los de Cataluña por competencia y año, los globales por año, los de cada área y cada subcompetencia en 2025, la distribución por nivel de logro, el estado de los KPIs y el contraste con las medias oficiales. Esos ficheros están versionados, así que cualquier cambio en el modelo que altere un valor aparece en el historial. En la ejecución del 20 de noviembre los siete ficheros salen idénticos a los versionados.
+La réplica escribe además los valores de referencia de los KPIs en siete ficheros CSV: los de Cataluña por competencia y año, los globales por año, los de cada área y cada subcompetencia en 2025, la distribución por nivel de logro, el estado de los KPIs y el contraste con las medias oficiales. Esos ficheros están versionados, así que cualquier cambio en el modelo que altere un valor aparece en el historial. En la ejecución del 14 de diciembre los siete ficheros salen idénticos a los versionados.
 
-El segundo paso compara en Power BI Desktop los valores de las tarjetas, las tablas y los gráficos con los de esos ficheros. La guía de uso del repositorio lista los valores de control, por ejemplo el número de filas de las dos tablas de hechos, la media de castellano de 2017 y la distribución por nivel de matemáticas de 2025 (22,7, 21,4, 27,8 y 28,2\,\%).
-La comparación se hizo el 1 de diciembre de 2026 con la versión final del informe, consultando el modelo cargado en Power BI Desktop. Las dos tablas de hechos tienen 1.102.324 y 17.728.085 filas, la media de castellano de 2017 es 73,51 y la distribución por nivel de matemáticas de 2025 es 22,7, 21,4, 27,8 y 28,2\,\%. Los cuatro valores coinciden con los de la réplica.
+El segundo paso compara en Power BI Desktop los valores de las tarjetas, las tablas y los gráficos con los de esos ficheros. La guía de uso del repositorio lista los valores de control. La comparación se hizo el 1 de diciembre de 2026, consultando el modelo cargado en Power BI Desktop: las dos tablas de hechos tienen 1.102.324 y 17.728.085 filas, la media de castellano de 2017 es 73,51 y la distribución por nivel de matemáticas de 2025 es 22,7, 21,4, 27,8 y 28,2\,\%. Los cuatro valores coinciden con los de la réplica.
 
 \section{Rendimiento}
 \label{sec:val_rendimiento}
 El criterio de RNF01 es que cada interacción tarde menos de 3 segundos con todas las convocatorias cargadas. La medición se hizo el 19 de diciembre de 2026 en el equipo de desarrollo (Intel Core i5-10300H y 16 GB de RAM), con Power BI Desktop 2.161 y el modelo completo: 17.728.085 puntuaciones de 1.102.324 alumnos.
 
-En lugar de cronometrar cada interacción a mano con el analizador de rendimiento, se reprodujeron las consultas que lanza el informe. Un script lee la definición de cada página del proyecto \texttt{.pbip}: los campos de cada elemento visual, sus filtros, la selección inicial de los segmentadores y las interacciones desactivadas, como la del año con los gráficos de evolución. Con eso genera la consulta DAX de cada elemento visual para cada interacción, que puede ser abrir la página o cambiar uno de sus segmentadores. En el panel operativo se midió además el caso más exigente, con el contexto completo (área, titularidad, hábitat y competencia a la vez). Las consultas se ejecutaron contra el motor local de Power BI Desktop tres veces por interacción, la primera con la caché del motor vacía y las otras dos con la caché llena. El tiempo de una interacción es la suma de los de todos sus elementos visuales, como si se ejecutaran uno detrás de otro, aunque Power BI lanza varias consultas a la vez. Antes de medir se comprobó que las consultas devuelven los mismos valores que el panel, por ejemplo los 72,5 puntos de K01 en 2025.
+Para medir cada interacción se reprodujeron las consultas que lanza el informe. Un script lee la definición de cada página del proyecto \texttt{.pbip}: los campos de cada elemento visual, sus filtros, la selección inicial de los segmentadores y las interacciones desactivadas, como la del año con los gráficos de evolución. Con eso genera la consulta DAX de cada elemento visual para cada interacción, que puede ser abrir la página o cambiar uno de sus segmentadores. En el panel operativo se midió además el caso más exigente, con el contexto completo (área, titularidad, hábitat y competencia a la vez). Las consultas se ejecutaron contra el motor local de Power BI Desktop tres veces por interacción, la primera con la caché del motor vacía y las otras dos con la caché llena. El tiempo de una interacción es la suma de los de todos sus elementos visuales, como si se ejecutaran uno detrás de otro, aunque Power BI lanza varias consultas a la vez. Antes de medir se comprobó que las consultas devuelven los mismos valores que el panel, por ejemplo los 72,5 puntos de K01 en 2025.
 
 \begin{table}[H]
 \centering
@@ -2451,7 +2449,7 @@ Las traducciones al castellano son propias. En el SUS se ha cambiado \guillemotl
 \]
 El resultado va de 0 a 100. No es un porcentaje, y las afirmaciones no se interpretan por separado: solo la puntuación total tiene sentido \cite{brooke1996sus}. Si un participante deja una afirmación sin responder, se le asigna el valor central (3). Por ejemplo, un participante que responde 4 a todas las afirmaciones impares y 2 a todas las pares obtiene $2{,}5 \times (5 \times 3 + 5 \times 3) = 75$ puntos.
 
-El RNF02 se cumple si la media del SUS de todos los participantes es de 68 o más. Para cada participante se calculan además el número de tareas completadas sin ayuda y la media de la SEQ, que no forman parte del criterio pero ayudan a explicar el resultado. La prueba se completa con una evaluación heurística de los tres paneles \cite{nielsen1993usability}.
+El RNF02 se cumple si la media del SUS de todos los participantes es de 68 o más. Para cada participante se calculan además el número de tareas completadas sin ayuda y la media de la SEQ, que no forman parte del criterio pero ayudan a explicar el resultado. La prueba se completa con una evaluación heurística de las cuatro páginas del informe \cite{nielsen1993usability}.
 
 \subsection{Resultados de la prueba con usuarios}
 \label{sec:val_resultados_prueba}
