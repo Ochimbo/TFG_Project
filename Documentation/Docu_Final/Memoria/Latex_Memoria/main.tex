@@ -2384,10 +2384,44 @@ La comparación se hizo el 1 de diciembre de 2026 con la versión final del info
 
 \section{Rendimiento}
 \label{sec:val_rendimiento}
-El criterio de RNF01 es que cada interacción tarde menos de 3 segundos con todas las convocatorias cargadas. La medición se hace con el analizador de rendimiento de Power BI Desktop, en el equipo de desarrollo: en los tres paneles se cambia cada segmentador y se pasa de un panel a otro, tres veces, y se anota el peor tiempo de cada interacción, desde la acción hasta que se actualiza el último elemento visual. Las consultas más lentas se analizan con DAX Studio \cite{dax_studio}.
+El criterio de RNF01 es que cada interacción tarde menos de 3 segundos con todas las convocatorias cargadas. La medición se hizo el 19 de diciembre de 2026 en el equipo de desarrollo (Intel Core i5-10300H y 16 GB de RAM), con Power BI Desktop 2.161 y el modelo completo: 17.728.085 puntuaciones de 1.102.324 alumnos.
 
-El diseño ya reduce el trabajo de cada consulta. Los datos están importados en el motor en memoria, las claves son enteras y las relaciones filtran en un solo sentido. Las medidas que previsiblemente costarán más son las que comparan convocatorias o áreas, de K09 a K12, porque evalúan K01 varias veces para cada valor que muestran; son las primeras que se analizarán si alguna interacción supera el límite.
-% PENDIENTE: tabla con el peor tiempo de cada interacción por panel y, si hace falta, análisis con DAX Studio.
+En lugar de cronometrar cada interacción a mano con el analizador de rendimiento, se reprodujeron las consultas que lanza el informe. Un script lee la definición de cada página del proyecto \texttt{.pbip}: los campos de cada elemento visual, sus filtros, la selección inicial de los segmentadores y las interacciones desactivadas, como la del año con los gráficos de evolución. Con eso genera la consulta DAX de cada elemento visual para cada interacción, que puede ser abrir la página o cambiar uno de sus segmentadores. En el panel operativo se midió además el caso más exigente, con el contexto completo (área, titularidad, hábitat y competencia a la vez). Las consultas se ejecutaron contra el motor local de Power BI Desktop tres veces por interacción, la primera con la caché del motor vacía y las otras dos con la caché llena. El tiempo de una interacción es la suma de los de todos sus elementos visuales, como si se ejecutaran uno detrás de otro, aunque Power BI lanza varias consultas a la vez. Antes de medir se comprobó que las consultas devuelven los mismos valores que el panel, por ejemplo los 72,5 puntos de K01 en 2025.
+
+\begin{table}[H]
+\centering
+\small
+\setstretch{1.0}\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{} l X r r @{}}
+\toprule
+\textbf{Página} & \textbf{Interacción} & \textbf{Caché vacía (ms)} & \textbf{Caché llena (ms)} \\ \midrule
+Estratégico & Abrir la página & 232 & 122 \\
+Estratégico & Año: 2019 & 180 & 103 \\
+Estratégico & Competencia: Matemáticas & 233 & 101 \\ \addlinespace
+Táctico & Abrir la página & 252 & 95 \\
+Táctico & Año: 2019 & 198 & 86 \\
+Táctico & Competencia: Matemáticas & 218 & 87 \\
+Táctico & Área: Penedès & 201 & 70 \\
+Táctico & Género: niña & 273 & 84 \\ \addlinespace
+Operativo & Abrir la página & 147 & 75 \\
+Operativo & Año: 2019 & 104 & 58 \\
+Operativo & Competencia: Matemáticas & 141 & 102 \\
+Operativo & Área: Penedès & 161 & 84 \\
+Operativo & Hábitat: hasta 10.000 hab. & 164 & 62 \\
+Operativo & Titularidad: pública & 150 & 66 \\
+Operativo & Contexto completo & 181 & 79 \\ \addlinespace
+Calidad & Abrir la página & 69 & 27 \\
+Calidad & Año: 2019 & 46 & 23 \\
+Calidad & Competencia: Matemáticas & 44 & 20 \\
+Calidad & Motivo: censurada & 22 & 10 \\ \bottomrule
+\end{tabularx}
+\caption{Tiempo de las consultas de cada interacción: suma de los elementos visuales de la página. Con la caché llena se da la peor de las dos repeticiones.}
+\label{tab:rendimiento}
+\end{table}
+
+La Tabla~\ref{tab:rendimiento} recoge los resultados. La interacción más lenta es cambiar el género en el panel táctico, con 273 ms con la caché vacía, menos de una décima parte del límite. Con la caché llena ninguna pasa de 122 ms. La consulta más lenta es la de la tabla resumen del panel estratégico, con 82 ms, porque calcula K10 y K11 para cada competencia. Como se preveía, las medidas que comparan convocatorias o áreas son las que más cuestan, pero quedan muy lejos del límite, así que no ha hecho falta analizar ninguna con DAX Studio. El diseño explica estos tiempos: los datos están importados en el motor en memoria, las claves son enteras y las relaciones filtran en un solo sentido.
+
+La medición no incluye el tiempo que tarda Power BI en dibujar los elementos visuales, que el analizador de rendimiento sí cuenta. Para que una interacción superara los 3 segundos, el dibujo de la página tendría que tardar más de 2,7, así que el margen es amplio y el RNF01 se cumple.
 
 \section{Usabilidad y accesibilidad}
 \label{sec:val_usabilidad}
@@ -2517,7 +2551,7 @@ La Tabla~\ref{tab:cumplimiento_rnf} indica el estado de cada requisito no funcio
 \begin{tabularx}{\textwidth}{@{} p{1.3cm} >{\raggedright\arraybackslash}p{2.2cm} X @{}}
 \toprule
 \textbf{ID} & \textbf{Estado} & \textbf{Evidencia} \\ \midrule
-RNF01 & Pendiente & Medición con el analizador de rendimiento (Sección~\ref{sec:val_rendimiento}). \\ \addlinespace
+RNF01 & Cumple & La interacción más lenta tarda 273 ms con la caché vacía y todas las convocatorias cargadas (límite: 3 s) (Sección~\ref{sec:val_rendimiento}). \\ \addlinespace
 RNF02 & Cumple & SUS medio de 78,5 con 15 participantes (criterio: 68 con al menos cinco), y 120 de 135 tareas completadas sin ayuda (Sección~\ref{sec:val_resultados_prueba}). \\ \addlinespace
 RNF03 & Cumple & Lienzo de 1280 $\times$ 720 con todos los elementos dentro. \\ \addlinespace
 RNF04 & Cumple & Revisión de los textos de los 66 elementos visuales con la lista de comprobación; se corrigieron los cinco errores encontrados. \\ \addlinespace
