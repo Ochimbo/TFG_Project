@@ -2,7 +2,7 @@
 % Empieza después del título del capítulo.
 Un cuadro de mando para la administración educativa necesita conocimientos de varias disciplinas: la gestión estratégica decide qué medir, la ingeniería de datos y la estadística deciden cómo calcularlo, el diseño de interfaces decide cómo mostrarlo y el derecho decide qué se puede mostrar. La Tabla~\ref{tab:integracion} resume qué se ha aplicado de cada una y dónde.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \small
 \setstretch{1.0}\renewcommand{\arraystretch}{1.15}
@@ -40,6 +40,5 @@ Algunas soluciones del proyecto no siguen un procedimiento estándar y se han di
     \item \textbf{Proyecto de Power BI generado con código.} Los ficheros del informe y del modelo se escriben con scripts a partir de una sola fuente y se comprueban con las bibliotecas y los esquemas de Microsoft. Así un proyecto de Power BI tiene un historial de cambios legible y se puede reconstruir entero.
     \item \textbf{Validación independiente.} Una segunda implementación de la ETL en Python y DuckDB reconstruye el modelo y calcula los KPIs fuera de Power BI. Si las dos implementaciones dan lo mismo y coinciden con las medias oficiales, es muy poco probable que las dos tengan el mismo error.
     \item \textbf{Marcas de calidad en lugar de borrados.} Las puntuaciones dudosas se conservan con una marca que indica el motivo, y cada KPI excluye solo las marcas que le afectan. La página de calidad de los datos enseña al usuario qué se ha marcado y por qué.
-    \item \textbf{Figuras que no se desactualizan.} Los esquemas de los paneles de la memoria se dibujan a partir de los ficheros del informe, de modo que siempre coinciden con lo implementado.
     \item \textbf{Comentarios del Drive conservados.} La memoria se escribe en \LaTeX{}, pero las directoras la comentan en un \texttt{.docx}. Un script copia sus comentarios a cada versión nueva para que no se pierdan los hilos abiertos.
 \end{itemize}

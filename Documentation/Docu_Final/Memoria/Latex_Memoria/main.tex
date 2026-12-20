@@ -1,4 +1,4 @@
-\documentclass[12pt, a4paper, oneside]{report}
+\documentclass[11pt, a4paper, oneside]{report}
 
 % ==========================================
 % PAQUETES Y CONFIGURACIÓN
@@ -69,12 +69,20 @@
 
 % Personalización de títulos
 \usepackage{titlesec}
+\usepackage{needspace}
+% Los capítulos no abren página nueva si en la actual queda al menos la mitad libre
+\titleclass{\chapter}{straight}
 \titleformat{\chapter}[hang]
   {\normalfont\Large\bfseries}
   {\thechapter.\quad}
   {0pt}
   {}
-\titlespacing*{\chapter}{0pt}{0pt}{12pt}
+\titlespacing*{\chapter}{0pt}{4ex plus 1ex}{12pt}
+
+\makeatletter
+\let\cmi@chapter\chapter
+\renewcommand{\chapter}{\par\Needspace*{0.5\textheight}\cmi@chapter}
+\makeatother
 
 \titleformat{\section}
   {\normalfont\large\bfseries}
@@ -172,6 +180,7 @@ Sobre este modelo se define un catálogo de 12 indicadores clave (KPI), organiza
 \noindent\textbf{Palabras clave:} Cuadro de Mando Integral, \textit{Business Intelligence}, Power BI, calidad de datos, modelo dimensional, evaluación educativa, datos abiertos.
 \end{revisado}
 
+\clearpage
 \begin{otherlanguage}{catalan}
 \chapter*{Resum}
 \begin{revisado}
@@ -186,6 +195,7 @@ Sobre aquest model es defineix un catàleg de 12 indicadors clau (KPI), organitz
 \end{revisado}
 \end{otherlanguage}
 
+\clearpage
 \begin{otherlanguage}{english}
 \chapter*{Abstract}
 \begin{revisado}
@@ -204,9 +214,9 @@ On top of this model, a catalogue of 12 key performance indicators (KPIs) is def
 % ------------------------------------------
 % ÍNDICES (GENERAL, TABLAS Y FIGURAS)
 % ------------------------------------------
+\clearpage
 \tableofcontents
-\listoftables
-\listoffigures
+\clearpage
 
 % ------------------------------------------
 % CAPÍTULO 1: CONTEXTUALIZACIÓN
@@ -512,7 +522,7 @@ RF19 & Ofrecer una página de calidad de los datos que muestre cuántas puntuaci
 \subsection{Requisitos no funcionales}
 Los requisitos no funcionales se clasifican según las características de calidad del producto de la norma ISO/IEC 25010 \cite{iso25010_2011}. Cada uno tiene un criterio de aceptación que permite comprobar si se cumple (Tabla~\ref{tab:rnf}). Después de la tabla, una ficha para cada requisito añade la justificación y el método de evaluación.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \footnotesize
 \renewcommand{\arraystretch}{1.05}
@@ -743,13 +753,13 @@ Los tres paneles compartirán la misma estructura para que el usuario no tenga q
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{imagenes/mockups/mockup_estrategico.png}
+\includegraphics[width=0.8\textwidth]{imagenes/mockups/mockup_estrategico.png}
 \caption{Mockup del panel estratégico (Departamento de Educación).}
 \label{fig:mockup_estrategico}
 \end{figure}
 
 El panel estratégico (Figura~\ref{fig:mockup_estrategico}) dará al Departamento de Educación una visión global de Cataluña (RF16):
-\begin{enumerate}
+\begin{enumerate}[nosep]
     \item Filtros de año y competencia. El año será de selección única y se abrirá en la última convocatoria.
     \item Tarjetas con la puntuación media (K01), el alumnado en nivel bajo (K03), la dispersión (K06), la variación respecto a la convocatoria anterior (K10), el porcentaje de competencias que mejoran (K12) y el alumnado evaluado. K01, K03 y K10 mostrarán su estado, que indica si el valor es favorable, neutro o desfavorable (RF13).
     \item Evolución de K01 por competencia en todas las convocatorias, sea cual sea el año elegido (RF08). El año 2020, sin prueba, aparecerá como un hueco señalado.
@@ -760,13 +770,13 @@ El panel estratégico (Figura~\ref{fig:mockup_estrategico}) dará al Departament
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{imagenes/mockups/mockup_tactico.png}
+\includegraphics[width=0.8\textwidth]{imagenes/mockups/mockup_tactico.png}
 \caption{Mockup del panel táctico (inspección y coordinación territorial).}
 \label{fig:mockup_tactico}
 \end{figure}
 
 El panel táctico (Figura~\ref{fig:mockup_tactico}) servirá a la inspección para comparar territorios y detectar brechas (RF17):
-\begin{enumerate}
+\begin{enumerate}[nosep]
     \item Filtros de año, competencia y área territorial.
     \item Tarjetas con la brecha de género (K04), la brecha entre centros públicos y privados (K05), la diferencia entre municipios urbanos y rurales (K08) y la posición del área seleccionada (K09).
     \item Barras con la desviación de cada área respecto a Cataluña (K07). Mostrarán siempre todas las áreas, aunque se filtre una, para no perder la comparación (RF09).
@@ -776,13 +786,13 @@ El panel táctico (Figura~\ref{fig:mockup_tactico}) servirá a la inspección pa
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{imagenes/mockups/mockup_operativo.png}
+\includegraphics[width=0.8\textwidth]{imagenes/mockups/mockup_operativo.png}
 \caption{Mockup del panel operativo (dirección de centro).}
 \label{fig:mockup_operativo}
 \end{figure}
 
 El panel operativo (Figura~\ref{fig:mockup_operativo}) permitirá a una dirección de centro situar su contexto frente a Cataluña (RF18):
-\begin{enumerate}
+\begin{enumerate}[nosep]
     \item Filtros de área, titularidad y hábitat para definir el contexto del centro, además del año y la competencia. El panel compara un contexto y no un centro concreto (Sección~\ref{sec:preguntas}).
     \item Tarjetas con K01 del contexto, su desviación respecto a Cataluña (K07), la media de Cataluña como referencia y el estado del KPI.
     \item Puntuación media por subcompetencia (K02), agrupada por competencia (RF07).
@@ -1939,7 +1949,7 @@ K03 sigue el mismo esquema con dos condiciones más: excluye las puntuaciones ce
 
 K10 busca la convocatoria anterior por su índice y compara las dos medias con las mismas competencias: las que tienen un diseño de prueba estable desde la convocatoria anterior.
 
-\par\vspace{2ex}\noindent\begin{minipage}{\textwidth}\footnotesize\setstretch{1.0}
+\par\vspace{2ex}{\footnotesize\setstretch{1.0}
 \begin{verbatim}
 K10 Variación interanual =
 VAR _i =
@@ -1973,7 +1983,7 @@ RETURN
            _actual - _anterior )
   )
 \end{verbatim}
-\end{minipage}\par\vspace{2.5ex}
+}\par\vspace{2.5ex}
 
 Tres KPIs necesitan una aclaración sobre la calidad de los datos:
 \begin{itemize}
@@ -2032,18 +2042,11 @@ Los segmentadores de una misma columna están sincronizados entre los paneles: a
 
 El informe usa un tema propio con los colores de la web del Departament d'Educació. La cabecera de cada panel es una franja roja (\#BF0000) con el texto en blanco, y los elementos visuales son cajas blancas con un borde gris claro sobre el fondo gris de la página. El texto va en gris oscuro (\#333333), y los subtítulos en un gris más claro (\#666666). La fuente es Arial.
 
-Para la accesibilidad (RNF05), los gráficos no usan los colores corporativos, sino una paleta de ocho colores que se distinguen con daltonismo y contrastan lo suficiente con el fondo blanco (Sección~\ref{sec:val_usabilidad}). Las líneas de los gráficos de evolución llevan marcadores. Los cuatro niveles de logro usan una paleta divergente de naranja a violeta de ColorBrewer (PuOr) \cite{harrower2003colorbrewer}, que se distingue con deuteranopía y con protanopía. El estado de los KPIs se lee por el símbolo y la palabra (Sección~\ref{sec:semaforos}), y no solo por el color, y cada elemento visual tiene un texto alternativo para los lectores de pantalla. Toda la interfaz está en castellano, con los términos de los informes oficiales (RNF04).
+Para la accesibilidad (RNF05), los gráficos usan una paleta de ocho colores apta para daltonismo en lugar de los colores corporativos, y los niveles de logro, la paleta divergente PuOr de ColorBrewer \cite{harrower2003colorbrewer}. El estado de los KPIs se lee por el símbolo y la palabra (Sección~\ref{sec:semaforos}) y cada elemento visual tiene un texto alternativo. La Sección~\ref{sec:val_otros_usabilidad} da los contrastes y el resultado de la simulación de daltonismo.
 
 \subsection{Diseño final de los paneles}
 \label{sec:paneles}
-Cada panel se presenta con dos figuras. La primera es un esquema de su disposición, generado con un script a partir de los ficheros del informe, de modo que cada caja tiene la posición, el tamaño, el título y los campos del elemento visual real. La segunda es una captura del panel en Power BI Desktop con los datos cargados, la convocatoria de 2025 y sin otros filtros. La guía de uso del repositorio explica cómo se usa cada panel.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{imagenes/diseno/panel_estrategico.png}
-\caption{Disposición final del panel estratégico (Departamento de Educación).}
-\label{fig:panel_estrategico}
-\end{figure}
+Cada panel se presenta con una captura en Power BI Desktop, con los datos cargados, la convocatoria de 2025 y sin otros filtros. La guía de uso del repositorio explica cómo se usa cada panel.
 
 \begin{figure}[H]
 \centering
@@ -2052,14 +2055,7 @@ Cada panel se presenta con dos figuras. La primera es un esquema de su disposici
 \label{fig:captura_estrategico}
 \end{figure}
 
-El panel estratégico (Figuras~\ref{fig:panel_estrategico} y \ref{fig:captura_estrategico}) tiene los segmentadores de año y competencia y siete tarjetas: K01, K03, K06, K10 con su estado en una tarjeta propia, K12 y el alumnado evaluado. El gráfico de líneas muestra K01 de cada competencia en todas las convocatorias, y la tabla resume K01, K10 con su estado, K11 y K03 de cada competencia en la convocatoria elegida.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{imagenes/diseno/panel_tactico.png}
-\caption{Disposición final del panel táctico (inspección y coordinación territorial).}
-\label{fig:panel_tactico}
-\end{figure}
+El panel estratégico (Figura~\ref{fig:captura_estrategico}) tiene los segmentadores de año y competencia y siete tarjetas: K01, K03, K06, K10 con su estado en una tarjeta propia, K12 y el alumnado evaluado. El gráfico de líneas muestra K01 de cada competencia en todas las convocatorias, y la tabla resume K01, K10 con su estado, K11 y K03 de cada competencia en la convocatoria elegida.
 
 \begin{figure}[H]
 \centering
@@ -2068,14 +2064,7 @@ El panel estratégico (Figuras~\ref{fig:panel_estrategico} y \ref{fig:captura_es
 \label{fig:captura_tactico}
 \end{figure}
 
-El panel táctico (Figuras~\ref{fig:panel_tactico} y \ref{fig:captura_tactico}) añade los segmentadores de área territorial y de género. Las tarjetas muestran las brechas (K04, K05 y K08), la posición del área (K09) y el estado de K01 y K03 del área frente a Cataluña. Las barras ordenan las áreas por su desviación respecto a Cataluña (K07), con la puntuación media y la posición en la descripción emergente. La matriz cruza el área con la titularidad, y el gráfico de evolución agrupa las áreas en series comparables.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{imagenes/diseno/panel_operativo.png}
-\caption{Disposición final del panel operativo (dirección de centro).}
-\label{fig:panel_operativo}
-\end{figure}
+El panel táctico (Figura~\ref{fig:captura_tactico}) añade los segmentadores de área territorial y de género. Las tarjetas muestran las brechas (K04, K05 y K08), la posición del área (K09) y el estado de K01 y K03 del área frente a Cataluña. Las barras ordenan las áreas por su desviación respecto a Cataluña (K07), con la puntuación media y la posición en la descripción emergente. La matriz cruza el área con la titularidad, y el gráfico de evolución agrupa las áreas en series comparables.
 
 \begin{figure}[H]
 \centering
@@ -2084,14 +2073,7 @@ El panel táctico (Figuras~\ref{fig:panel_tactico} y \ref{fig:captura_tactico}) 
 \label{fig:captura_operativo}
 \end{figure}
 
-El panel operativo (Figuras~\ref{fig:panel_operativo} y \ref{fig:captura_operativo}) es el que tiene más segmentadores, porque el contexto del centro necesita tres (área, titularidad y hábitat) además del año y la competencia. Las tarjetas comparan K01 del contexto con la media de Cataluña, con la desviación (K07) y el estado de K01 y K03. Los gráficos muestran K02 por subcompetencia, la distribución por nivel de logro y la evolución del contexto frente a la de Cataluña.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{imagenes/diseno/panel_calidad.png}
-\caption{Disposición final de la página de calidad de los datos.}
-\label{fig:panel_calidad}
-\end{figure}
+El panel operativo (Figura~\ref{fig:captura_operativo}) es el que tiene más segmentadores, porque el contexto del centro necesita tres (área, titularidad y hábitat) además del año y la competencia. Las tarjetas comparan K01 del contexto con la media de Cataluña, con la desviación (K07) y el estado de K01 y K03. Los gráficos muestran K02 por subcompetencia, la distribución por nivel de logro y la evolución del contexto frente a la de Cataluña.
 
 \begin{figure}[H]
 \centering
@@ -2100,7 +2082,7 @@ El panel operativo (Figuras~\ref{fig:panel_operativo} y \ref{fig:captura_operati
 \label{fig:captura_calidad}
 \end{figure}
 
-La página de calidad de los datos (Figuras~\ref{fig:panel_calidad} y \ref{fig:captura_calidad}) es común a los tres perfiles (RF19, CU11) y muestra el trabajo de las Secciones~\ref{sec:reglas_limpieza} y \ref{sec:val_kpis}, que no se ve en los paneles. Mantiene la cuadrícula de los demás, con su caja de avisos, que aquí recuerda que las puntuaciones marcadas no se borran, sino que cada KPI excluye solo las marcas que le afectan. Tiene segmentadores de año, competencia y motivo de la marca. Las tarjetas cuentan los registros y las puntuaciones cargados, el porcentaje de puntuaciones sin ninguna marca y las puntuaciones marcadas, y la última indica que la réplica reproduce las 72 medias oficiales. Debajo, a la izquierda, una tabla resume las incidencias de cada convocatoria con la regla que las trata (la columna \texttt{NotaConvocatoria} de \texttt{DimAnio}), y a la derecha un cuadro de texto explica cómo se comprueban las cifras y cuándo se ejecutó la última validación. Al pie, un gráfico de columnas apiladas a todo el ancho cuenta las puntuaciones marcadas de cada convocatoria por motivo principal. El segmentador de motivo filtra el gráfico, pero no las tarjetas, que siguen describiendo todas las puntuaciones de la selección.
+La página de calidad de los datos (Figura~\ref{fig:captura_calidad}) es común a los tres perfiles (RF19, CU11) y muestra el trabajo de las Secciones~\ref{sec:reglas_limpieza} y \ref{sec:val_kpis}, que no se ve en los paneles. Mantiene la cuadrícula de los demás, con su caja de avisos, que aquí recuerda que las puntuaciones marcadas no se borran, sino que cada KPI excluye solo las marcas que le afectan. Tiene segmentadores de año, competencia y motivo de la marca. Las tarjetas cuentan los registros y las puntuaciones cargados, el porcentaje de puntuaciones sin ninguna marca y las puntuaciones marcadas, y la última indica que la réplica reproduce las 72 medias oficiales. Debajo, a la izquierda, una tabla resume las incidencias de cada convocatoria con la regla que las trata (la columna \texttt{NotaConvocatoria} de \texttt{DimAnio}), y a la derecha un cuadro de texto explica cómo se comprueban las cifras y cuándo se ejecutó la última validación. Al pie, un gráfico de columnas apiladas a todo el ancho cuenta las puntuaciones marcadas de cada convocatoria por motivo principal. El segmentador de motivo filtra el gráfico, pero no las tarjetas, que siguen describiendo todas las puntuaciones de la selección.
 
 El dato de las medias oficiales no sale del modelo, porque la comparación se hace fuera de Power BI, en la validación independiente (Sección~\ref{sec:val_kpis}). Por eso esa tarjeta y el cuadro de la comprobación son texto fijo con la fecha de la última validación, que hay que actualizar al repetirla. Cargar las 72 medias oficiales como tabla del modelo permitiría dibujar la diferencia por año, pero obligaría a actualizar esa tabla a mano en cada convocatoria, en contra de RNF09.
 
@@ -2311,7 +2293,7 @@ Este capítulo aplica los métodos de validación de la Sección~\ref{sec:valida
 \label{sec:val_etl}
 La validación independiente repite la ETL en Python con DuckDB a partir del mismo fichero y escribe las ocho tablas del modelo. Tarda unos 11 segundos y obtiene 1.102.324 evaluaciones y 17.728.085 puntuaciones, las mismas filas que el modelo de Power BI (Tabla~\ref{tab:hechos}). Sobre esas tablas se ejecutan 32 pruebas de integridad, agrupadas en la Tabla~\ref{tab:pruebas}. Las 32 se superan.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \small
 \setstretch{1.0}\renewcommand{\arraystretch}{1.1}
@@ -2504,7 +2486,7 @@ Las mejoras que se derivan de estos problemas son pequeñas y no cambian el dise
 \label{sec:val_heuristica}
 Las cuatro páginas del informe se revisaron con las diez heurísticas de Nielsen \cite{nielsen1993usability}, con la convocatoria de 2025 seleccionada y sin otros filtros, como en las capturas de las Figuras~\ref{fig:captura_estrategico} a \ref{fig:captura_calidad}. Lo que depende de la interacción, como el filtrado cruzado o la búsqueda de un segmentador, se valoró con las observaciones de la prueba con usuarios. Cada problema se clasifica con la escala de gravedad de Nielsen: 1 si es solo estético, 2 si es menor, 3 si es importante y 4 si impide usar el sistema. La Tabla~\ref{tab:heuristica} recoge los quince problemas encontrados.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \small
 \setstretch{1.0}\renewcommand{\arraystretch}{1.1}
@@ -2548,7 +2530,7 @@ Los otros tres requisitos de usabilidad se comprueban sin usuarios:
 \label{sec:val_requisitos}
 La Tabla~\ref{tab:cumplimiento_rnf} indica el estado de cada requisito no funcional frente a su criterio de aceptación. \guillemotleft{}Cumple\guillemotright{} significa que el criterio se ha comprobado con el método de su ficha; \guillemotleft{}Pendiente\guillemotright{}, que falta la prueba manual descrita en este capítulo.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \small
 \setstretch{1.0}\renewcommand{\arraystretch}{1.1}
@@ -2839,7 +2821,7 @@ def test_rotaciones_control_negativo_sin_corregir():
 % Los cuadernillos se generan en Documentation/Docu_Final/Prueba_usuarios (compilar.sh) y se insertan aquí tal cual.
 \chapter{Material de la prueba con usuarios}
 \label{anexo:sus}
-Este anexo reproduce los dos cuadernillos de la prueba con usuarios descrita en la Sección~\ref{sec:val_diseno_prueba}, tal como se imprimen. Sus fuentes están en la carpeta \texttt{Prueba\_usuarios} de \texttt{Documentation/Docu\_Final}, en el repositorio.
+Este anexo reproduce los dos cuadernillos de la prueba con usuarios descrita en la Sección~\ref{sec:val_diseno_prueba}, tal como se imprimen. Sus fuentes están en la carpeta \texttt{Prueba\_usuarios} del repositorio.
 \begin{itemize}
     \item \textbf{Cuadernillo del participante} (Sección~\ref{sec:anexo_participante}): hoja de información y consentimiento, cuestionario inicial, dificultad de cada tarea (SEQ), cuestionario SUS con la valoración global y preguntas abiertas. Se imprime una copia por participante.
     \item \textbf{Cuadernillo de la moderadora} (Sección~\ref{sec:anexo_moderadora}): guion de la sesión, tareas con sus respuestas esperadas, hoja de registro, hoja de puntuación del SUS y resumen de los resultados. No se entrega al participante.
